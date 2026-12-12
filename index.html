@@ -175,31 +175,8 @@
   <!-- Main Content Wrapper -->
   <div class="relative z-10">
 
-  <!-- Test Mode Top Bar 
-  <div id="testBanner" class="bg-[#091626] text-slate-300 text-xs py-1.5 px-4 border-b border-white/10">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 font-semibold">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-          <span data-i18n="testBadge">TEST REJIMI</span>
-        </span>
-        <span class="hidden sm:inline text-slate-400" data-i18n="testDesc">Barcha tugmalar, kontaktlar va tezkor ariza oynasi sinov rejimida ishlamoqda.</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <button id="openBotSettingsBtn" type="button" class="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300 font-medium transition">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span data-i18n="botSettingsBtn">Bot sozlamalari</span>
-        </button>
-        <span class="text-white/20">|</span>
-        <button id="openRequestsBtn" type="button" class="text-amber-400 hover:text-amber-300 font-medium transition">
-          <span data-i18n="requestsLabel">Arizalar</span> (<span id="requestCount">0</span>)
-        </button>
-      </div>
-    </div>
-  </div>
-     --
   <!-- Header & Hero -->
-  <header class="bg-navy text-white border-b border-white/5">
+  <header class="bg-navy text-white border-b border-white/5 relative z-30">
     <nav class="max-w-6xl mx-auto px-4 sm:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-3 border-b border-white/5">
       <a href="#" class="flex items-center gap-2.5 font-extrabold tracking-wider text-base sm:text-lg text-white">
         <span class="w-7 h-7 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-brand" aria-hidden="true">
@@ -224,13 +201,13 @@
 
         <!-- 3-Language Switcher (UZ / RU / EN) -->
         <div class="inline-flex items-center p-0.5 rounded-lg bg-[#162c47] border border-white/10" role="group" aria-label="Tilni tanlash">
-          <button type="button" data-lang="uz" class="lang-btn px-2 py-1 rounded-md text-[11px] font-bold transition bg-[#ee9423] text-slate-950">UZ</button>
-          <button type="button" data-lang="ru" class="lang-btn px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">RU</button>
-          <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">EN</button>
+          <button type="button" data-lang="uz" class="lang-btn cursor-pointer px-2.5 py-1 rounded-md text-[11px] font-bold transition bg-[#ee9423] text-slate-950">UZ</button>
+          <button type="button" data-lang="ru" class="lang-btn cursor-pointer px-2.5 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">RU</button>
+          <button type="button" data-lang="en" class="lang-btn cursor-pointer px-2.5 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">EN</button>
         </div>
 
         <!-- Day / Night Theme Toggle -->
-        <button id="themeToggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#162c47] hover:bg-[#1f3b5e] border border-white/10 text-xs font-semibold text-slate-200 transition" title="Kun / Tun rejimi">
+        <button id="themeToggle" type="button" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#162c47] hover:bg-[#1f3b5e] border border-white/10 text-xs font-semibold text-slate-200 transition" title="Kun / Tun rejimi">
           <!-- Sun icon (shown in Dark mode to switch to Day) -->
           <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4" />
@@ -240,7 +217,7 @@
           <svg id="moonIcon" class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
-          <span id="themeLabel" class="hidden md:inline" data-i18n="themeNight">Tun</span>
+          <span id="themeLabel" data-i18n="themeNight">Tun</span>
         </button>
       </div>
     </nav>
@@ -550,8 +527,8 @@
                 </svg>
               </div>
               <div>
-                <h3 class="text-base font-bold text-[#0f2239] dark:text-white">Firdavs</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="s1Title">2 konturli qozon</p>
+                <h3 class="text-base font-extrabold text-[#0f2239] dark:text-white">Firdavs</h3>
+                <p class="text-sm font-bold text-[#b4690e] dark:text-amber-400 mt-0.5" data-i18n="s1Title">2 konturli qozon</p>
               </div>
             </div>
 
@@ -564,7 +541,7 @@
           </div>
 
           <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" data-master-id="firdavs" class="open-master-modal w-full text-xs font-semibold px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
+            <button type="button" data-master-id="firdavs" class="open-master-modal cursor-pointer w-full text-xs font-bold px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
               Ariza
             </button>
           </div>
@@ -585,8 +562,8 @@
                 </svg>
               </div>
               <div>
-                <h3 class="text-base font-bold text-[#0f2239] dark:text-white">Asadxo'ja</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="s2Title">Tarmoq muhandisi</p>
+                <h3 class="text-base font-extrabold text-[#0f2239] dark:text-white">Asadxo'ja</h3>
+                <p class="text-sm font-bold text-[#0d9488] dark:text-emerald-400 mt-0.5" data-i18n="s2Title">Tarmoq muhandisi</p>
               </div>
             </div>
 
@@ -599,7 +576,7 @@
           </div>
 
           <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" data-master-id="asadxoja" class="open-master-modal w-full text-xs font-semibold px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
+            <button type="button" data-master-id="asadxoja" class="open-master-modal cursor-pointer w-full text-xs font-bold px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
               Ariza
             </button>
           </div>
@@ -617,8 +594,8 @@
                 </svg>
               </div>
               <div>
-                <h3 class="text-base font-bold text-[#0f2239] dark:text-white">Asrorxo'ja</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="s3Title">Videokuzatuv kameralari</p>
+                <h3 class="text-base font-extrabold text-[#0f2239] dark:text-white">Asrorxo'ja</h3>
+                <p class="text-sm font-bold text-[#2563eb] dark:text-sky-400 mt-0.5" data-i18n="s3Title">Videokuzatuv kameralari</p>
               </div>
             </div>
 
@@ -631,7 +608,7 @@
           </div>
 
           <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" data-master-id="asrorxoja" class="open-master-modal w-full text-xs font-semibold px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
+            <button type="button" data-master-id="asrorxoja" class="open-master-modal cursor-pointer w-full text-xs font-bold px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
               Ariza
             </button>
           </div>
@@ -647,8 +624,8 @@
                 </svg>
               </div>
               <div>
-                <h3 class="text-base font-bold text-[#0f2239] dark:text-white" data-i18n="m4Name">Elektrik masteri</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="s4Title">Elektrik</p>
+                <h3 class="text-base font-extrabold text-[#0f2239] dark:text-white" data-i18n="m4Name">Elektrik masteri</h3>
+                <p class="text-sm font-bold text-[#7c3aed] dark:text-violet-400 mt-0.5" data-i18n="s4Title">Elektrik</p>
               </div>
             </div>
 
@@ -661,7 +638,7 @@
           </div>
 
           <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" data-master-id="elektrik" class="open-master-modal w-full text-xs font-semibold px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
+            <button type="button" data-master-id="elektrik" class="open-master-modal cursor-pointer w-full text-xs font-bold px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
               Ariza
             </button>
           </div>
@@ -675,23 +652,23 @@
   <footer class="bg-navy text-slate-400 py-5 px-5 sm:px-8 text-xs border-t border-white/5">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <span data-i18n="footerLeft">© OQIMTEX · Qozon, tarmoq, kamera va elektrik</span>
-      <span class="text-slate-500" data-i18n="footerRight">Test versiyasi</span>
+      <span class="text-slate-500" data-i18n="footerRight">24/7 Xizmat ko'rsatish</span>
     </div>
   </footer>
 
   </div>
 
-  <!-- Master Contact & Test Order Modal -->
+  <!-- Master Contact & Order Modal -->
   <div id="masterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
     <div class="bg-white dark:bg-[#102033] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
-      <button id="closeMasterModal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition" aria-label="Yopish">
+      <button id="closeMasterModal" type="button" class="cursor-pointer absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition" aria-label="Yopish">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
 
       <div class="mb-4 pr-8">
         <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-[#b4690e] dark:text-amber-400 text-[11px] font-bold mb-1.5" data-i18n="modalBadge">Tezkor ariza / Aloqa</span>
         <h3 id="modalMasterName" class="text-xl font-extrabold text-[#0f2239] dark:text-white">Firdavs</h3>
-        <p id="modalMasterRole" class="text-xs text-slate-500 dark:text-slate-400">2 konturli qozon</p>
+        <p id="modalMasterRole" class="text-sm font-bold text-[#ee9423]">2 konturli qozon</p>
       </div>
 
       <div class="mb-4">
@@ -706,47 +683,10 @@
         <input id="clientName" type="text" required placeholder="Ismingiz" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ee9423]" />
         <input id="clientPhone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ee9423]" />
         <textarea id="clientNote" rows="2" placeholder="Muammo yoki xizmat haqida qisqacha..." class="w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ee9423]"></textarea>
-        <button id="submitOrderBtn" type="submit" class="w-full py-2.5 rounded-lg bg-[#ee9423] hover:bg-[#d98216] text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
+        <button id="submitOrderBtn" type="submit" class="cursor-pointer w-full py-2.5 rounded-lg bg-[#ee9423] hover:bg-[#d98216] text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
           <span data-i18n="modalSubmit">Arizani Telegram botga yuborish</span>
         </button>
       </form>
-    </div>
-  </div>
-
-  <!-- Telegram Bot Settings Modal -->
-  <div id="botSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white dark:bg-[#102033] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
-      <button id="closeBotSettingsModal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition" aria-label="Yopish">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 class="text-lg font-extrabold text-[#0f2239] dark:text-white mb-1" data-i18n="botModalTitle">Telegram Bot Integratsiyasi</h3>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" data-i18n="botModalDesc">@BotFather dan olingan Token va arizalar tushadigan Chat ID (yoki kanal/guruh ID) ni kiriting.</p>
-
-      <form id="botSettingsForm" class="space-y-3">
-        <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Bot Token</label>
-          <input id="tgBotTokenInput" type="text" placeholder="123456789:AAHfiqksKZ8WmR2zSjiQ7_v3T..." class="w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#ee9423]" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Chat ID (Admin yoki Guruh ID)</label>
-          <input id="tgChatIdInput" type="text" placeholder="-1001234567890 yoki 987654321" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#ee9423]" />
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-lg bg-[#0f2239] hover:bg-[#193557] dark:bg-[#ee9423] dark:hover:bg-[#d98216] text-white dark:text-slate-950 font-bold text-sm transition" data-i18n="botSaveBtn">
-          Saqlash
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Submitted Test Requests Modal -->
-  <div id="requestsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white dark:bg-[#102033] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
-      <button id="closeRequestsModal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition" aria-label="Yopish">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-      <h3 class="text-lg font-extrabold text-[#0f2239] dark:text-white mb-1" data-i18n="reqListTitle">Test arizalar ro'yxati</h3>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" data-i18n="reqListDesc">Sinov rejimida yuborilgan murojaatlar shu yerda saqlanadi.</p>
-      <div id="requestsList" class="space-y-2.5 max-h-72 overflow-y-auto text-sm"></div>
     </div>
   </div>
 
@@ -759,9 +699,6 @@
   <script>
     const TRANSLATIONS = {
       uz: {
-        testBadge: "TEST REJIMI",
-        testDesc: "Barcha tugmalar, kontaktlar va tezkor ariza oynasi sinov rejimida ishlamoqda.",
-        requestsLabel: "Arizalar",
         navServices: "Xizmatlar",
         navContact: "Aloqa",
         themeDay: "Kun",
@@ -799,15 +736,9 @@
         m4Name: "Elektrik masteri",
         contactEyebrow: "ALOQA",
         contactTitle: "Masterlar bilan bog'lanish",
-        scanIg: "Instagram uchun skanerlang",
         orderBtn: "Ariza",
         footerLeft: "© OQIMTEX · Qozon, tarmoq, kamera va elektrik",
-        footerRight: "Test versiyasi",
-        botSettingsBtn: "Bot sozlamalari",
-        botModalTitle: "Telegram Bot Integratsiyasi",
-        botModalDesc: "@BotFather dan olingan Token va arizalar tushadigan Chat ID (yoki kanal/guruh ID) ni kiriting.",
-        botSaveBtn: "Saqlash",
-        botSavedToast: "Telegram bot sozlamalari saqlandi!",
+        footerRight: "24/7 Xizmat ko'rsatish",
         directTgBtn: "Masterga Telegramdan yozish",
         modalBadge: "Tezkor ariza / Aloqa",
         modalFormTitle: "Yoki Telegram bot orqali ariza qoldiring:",
@@ -815,17 +746,11 @@
         sendingText: "Yuborilmoqda...",
         placeholderName: "Ismingiz",
         placeholderNote: "Muammo yoki xizmat haqida qisqacha...",
-        reqListTitle: "Test arizalar ro'yxati",
-        reqListDesc: "Sinov rejimida yuborilgan murojaatlar shu yerda saqlanadi.",
-        reqEmpty: "Hozircha test arizalar yo'q. Istalgan usta tugmasini bosib ariza qoldiring.",
         toastSent: "Ariza Telegram botga yuborildi: ",
-        toastLocalOnly: "Ariza saqlandi (Bot Token/Chat ID kiritilmagan): ",
-        toastBotError: "Telegram botga yuborishda xatolik! Token va Chat ID ni tekshiring."
+        toastLocalOnly: "Ariza saqlandi: ",
+        toastBotError: "Telegram botga yuborishda xatolik! Qaytadan urinib ko'ring."
       },
       ru: {
-        testBadge: "ТЕСТОВЫЙ РЕЖИМ",
-        testDesc: "Все кнопки, контакты и окно быстрой заявки работают в тестовом режиме.",
-        requestsLabel: "Заявки",
         navServices: "Услуги",
         navContact: "Контакты",
         themeDay: "День",
@@ -863,15 +788,9 @@
         m4Name: "Мастер-электрик",
         contactEyebrow: "КОНТАКТЫ",
         contactTitle: "Связаться с мастерами",
-        scanIg: "Сканируйте для Instagram",
         orderBtn: "Заявка",
         footerLeft: "© OQIMTEX · Котлы, сети, камеры и электрика",
-        footerRight: "Тестовая версия",
-        botSettingsBtn: "Настройки бота",
-        botModalTitle: "Интеграция с Telegram Ботом",
-        botModalDesc: "Введите Token от @BotFather и Chat ID (админа или группы), куда будут приходить заявки.",
-        botSaveBtn: "Сохранить",
-        botSavedToast: "Настройки Telegram бота сохранены!",
+        footerRight: "Сервис 24/7",
         directTgBtn: "Написать мастеру в Telegram",
         modalBadge: "Быстрая заявка / Связь",
         modalFormTitle: "Или оставьте заявку через Telegram бота:",
@@ -879,17 +798,11 @@
         sendingText: "Отправка...",
         placeholderName: "Ваше имя",
         placeholderNote: "Кратко опишите проблему или услугу...",
-        reqListTitle: "Список тестовых заявок",
-        reqListDesc: "Обращения, отправленные в тестовом режиме, сохраняются здесь.",
-        reqEmpty: "Пока нет тестовых заявок. Нажмите на кнопку любого мастера, чтобы оставить заявку.",
         toastSent: "Заявка отправлена в Telegram бот: ",
-        toastLocalOnly: "Заявка сохранена (Token/Chat ID не указаны): ",
-        toastBotError: "Ошибка отправки в Telegram! Проверьте Token и Chat ID."
+        toastLocalOnly: "Заявка сохранена: ",
+        toastBotError: "Ошибка отправки в Telegram! Попробуйте снова."
       },
       en: {
-        testBadge: "TEST MODE",
-        testDesc: "All buttons, contacts, and the quick request form are operating in test mode.",
-        requestsLabel: "Requests",
         navServices: "Services",
         navContact: "Contact",
         themeDay: "Day",
@@ -927,15 +840,9 @@
         m4Name: "Master Electrician",
         contactEyebrow: "CONTACT",
         contactTitle: "Get in touch with specialists",
-        scanIg: "Scan for Instagram",
         orderBtn: "Request",
         footerLeft: "© OQIMTEX · Boilers, network, CCTV & electrical",
-        footerRight: "Test version",
-        botSettingsBtn: "Bot settings",
-        botModalTitle: "Telegram Bot Integration",
-        botModalDesc: "Enter your @BotFather Token and destination Chat ID (admin or group) to receive requests.",
-        botSaveBtn: "Save",
-        botSavedToast: "Telegram bot settings saved!",
+        footerRight: "24/7 Service",
         directTgBtn: "Message specialist on Telegram",
         modalBadge: "Quick request / Contact",
         modalFormTitle: "Or submit a request via Telegram bot:",
@@ -943,18 +850,13 @@
         sendingText: "Sending...",
         placeholderName: "Your name",
         placeholderNote: "Briefly describe the issue or service...",
-        reqListTitle: "Test requests list",
-        reqListDesc: "Requests submitted in test mode are stored here.",
-        reqEmpty: "No test requests yet. Click any specialist button to leave a request.",
         toastSent: "Request sent to Telegram bot: ",
-        toastLocalOnly: "Request saved locally (Token/Chat ID not set): ",
-        toastBotError: "Failed to send to Telegram! Please check Token and Chat ID."
+        toastLocalOnly: "Request saved: ",
+        toastBotError: "Failed to send to Telegram! Please try again."
       }
     };
 
-    // O'zingizning Telegram Bot Token va Chat ID ingizni shu yerga doimiy yozib qo'yishingiz mumkin:
-    const DEFAULT_TG_BOT_TOKEN = "9169807086:AAEmtVwEbZ-i03BYCdiVyaZLwoH5N2G8ymo";
-    const DEFAULT_TG_CHAT_ID = "5564631197";
+    const WORKER_ENDPOINT = "https://oqimtex-bot.asad4533.workers.dev";
 
     const MASTERS = {
       firdavs: {
@@ -982,49 +884,14 @@
     let currentLang = "uz";
     let isDark = false;
     let activeMasterId = "firdavs";
-    let testRequests = [];
     let toastTimer = null;
 
-    function getTelegramConfig() {
-      const savedToken = localStorage.getItem("oqimtex_tg_token") || "";
-      const savedChatId = localStorage.getItem("oqimtex_tg_chat_id") || "";
-      // Agar brauzerda eski token saqlanib qolgan bo'lsa, yangi DEFAULT_TG_BOT_TOKEN ishlatiladi
-      const activeToken = (savedToken && savedToken !== "7386137483:AAE1cJHTNUR0Wsb2CTmkGm5MSmNdGZrnLSs")
-        ? savedToken
-        : DEFAULT_TG_BOT_TOKEN;
-      return {
-        token: activeToken.trim(),
-        chatId: (savedChatId || DEFAULT_TG_CHAT_ID).trim()
-      };
-    }
-
     async function sendToTelegramBot(payload) {
-      const { token, chatId } = getTelegramConfig();
-      if (!token || !chatId) {
-        return { configured: false, ok: false };
-      }
-
-      const text = [
-        `🛠 <b>YANGI ARIZA — OQIMTEX</b>`,
-        ``,
-        `👨‍🔧 <b>Master:</b> ${payload.masterName}`,
-        `📌 <b>Yo'nalish:</b> ${payload.masterRole}`,
-        `👤 <b>Mijoz:</b> ${payload.clientName}`,
-        `📞 <b>Telefon:</b> ${payload.clientPhone}`,
-        `📝 <b>Izoh:</b> ${payload.note || "Ko'rsatilmagan"}`,
-        `🕒 <b>Vaqt:</b> ${payload.time}`
-      ].join("\n");
-
-      const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      const response = await fetch(WORKER_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: text,
-          parse_mode: "HTML"
-        })
+        body: JSON.stringify(payload)
       });
-
       const data = await response.json();
       return { configured: true, ok: Boolean(data && data.ok) };
     }
@@ -1038,14 +905,14 @@
 
       if (isDark) {
         htmlEl.classList.add("dark");
-        sunIcon.classList.remove("hidden");
-        moonIcon.classList.add("hidden");
-        themeLabel.textContent = dict.themeDay;
+        if (sunIcon) sunIcon.classList.remove("hidden");
+        if (moonIcon) moonIcon.classList.add("hidden");
+        if (themeLabel) themeLabel.textContent = dict.themeDay;
       } else {
         htmlEl.classList.remove("dark");
-        sunIcon.classList.add("hidden");
-        moonIcon.classList.remove("hidden");
-        themeLabel.textContent = dict.themeNight;
+        if (sunIcon) sunIcon.classList.add("hidden");
+        if (moonIcon) moonIcon.classList.remove("hidden");
+        if (themeLabel) themeLabel.textContent = dict.themeNight;
       }
     }
 
@@ -1062,8 +929,10 @@
         }
       });
 
-      document.getElementById("clientName").placeholder = dict.placeholderName;
-      document.getElementById("clientNote").placeholder = dict.placeholderNote;
+      const clientNameEl = document.getElementById("clientName");
+      const clientNoteEl = document.getElementById("clientNote");
+      if (clientNameEl) clientNameEl.placeholder = dict.placeholderName;
+      if (clientNoteEl) clientNoteEl.placeholder = dict.placeholderNote;
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         const isSelected = btn.getAttribute("data-lang") === lang;
@@ -1077,12 +946,12 @@
       });
 
       updateThemeUI();
-      renderRequests();
     }
 
     function showToast(msg) {
       const toast = document.getElementById("toast");
       const text = document.getElementById("toastText");
+      if (!toast || !text) return;
       text.textContent = msg;
       toast.classList.remove("hidden");
       toast.classList.add("flex");
@@ -1090,51 +959,7 @@
       toastTimer = setTimeout(() => {
         toast.classList.add("hidden");
         toast.classList.remove("flex");
-      }, 2800);
-    }
-
-    function copyText(value) {
-      const dict = TRANSLATIONS[currentLang];
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(() => {
-          showToast(dict.toastCopied + value);
-        }).catch(() => fallbackCopy(value));
-      } else {
-        fallbackCopy(value);
-      }
-    }
-
-    function fallbackCopy(value) {
-      const dict = TRANSLATIONS[currentLang];
-      const el = document.createElement("textarea");
-      el.value = value;
-      el.style.position = "fixed";
-      el.style.opacity = "0";
-      document.body.appendChild(el);
-      el.select();
-      try {
-        document.execCommand("copy");
-        showToast(dict.toastCopied + value);
-      } catch (e) {
-        showToast(value);
-      }
-      document.body.removeChild(el);
-    }
-
-    function renderQRCodes() {
-      document.querySelectorAll(".qr-box").forEach((box) => {
-        const url = box.getAttribute("data-qr-url");
-        try {
-          if (typeof qrcode === "function") {
-            const qr = qrcode(0, "M");
-            qr.addData(url);
-            qr.make();
-            box.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 0 });
-            return;
-          }
-        } catch (e) {}
-        box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#0f2239" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z"/></svg>';
-      });
+      }, 3000);
     }
 
     function openMasterModal(masterId) {
@@ -1158,54 +983,6 @@
       modal.classList.remove("flex");
     }
 
-    function renderRequests() {
-      const dict = TRANSLATIONS[currentLang];
-      document.getElementById("requestCount").textContent = String(testRequests.length);
-      const list = document.getElementById("requestsList");
-      if (testRequests.length === 0) {
-        list.innerHTML = `<div class="text-center py-6 text-slate-400">${dict.reqEmpty}</div>`;
-        return;
-      }
-      list.innerHTML = testRequests.map((req) => `
-        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-bold text-[#0f2239] dark:text-white">${req.masterName} (${req.masterRole})</span>
-            <span class="text-[11px] text-slate-400">${req.time}</span>
-          </div>
-          <p class="text-xs text-slate-700 dark:text-slate-300"><span class="font-semibold">${req.clientName}</span> · ${req.clientPhone}</p>
-          ${req.note ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${req.note}</p>` : ""}
-        </div>
-      `).join("");
-    }
-
-    function openRequestsModal() {
-      renderRequests();
-      const modal = document.getElementById("requestsModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeRequestsModal() {
-      const modal = document.getElementById("requestsModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function openBotSettingsModal() {
-      const { token, chatId } = getTelegramConfig();
-      document.getElementById("tgBotTokenInput").value = token;
-      document.getElementById("tgChatIdInput").value = chatId;
-      const modal = document.getElementById("botSettingsModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeBotSettingsModal() {
-      const modal = document.getElementById("botSettingsModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
     function escapeHtml(str) {
       return str.replace(/[&<>"']/g, (c) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1213,7 +990,6 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      renderQRCodes();
       applyLanguage("uz");
 
       document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -1222,10 +998,13 @@
         });
       });
 
-      document.getElementById("themeToggle").addEventListener("click", () => {
-        isDark = !isDark;
-        updateThemeUI();
-      });
+      const themeToggleBtn = document.getElementById("themeToggle");
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", () => {
+          isDark = !isDark;
+          updateThemeUI();
+        });
+      }
 
       document.querySelectorAll(".open-master-modal").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1233,83 +1012,65 @@
         });
       });
 
-      document.getElementById("closeMasterModal").addEventListener("click", closeMasterModal);
-      document.getElementById("masterModal").addEventListener("click", (e) => {
-        if (e.target.id === "masterModal") closeMasterModal();
-      });
+      const closeMasterBtn = document.getElementById("closeMasterModal");
+      if (closeMasterBtn) {
+        closeMasterBtn.addEventListener("click", closeMasterModal);
+      }
 
-      document.getElementById("openBotSettingsBtn").addEventListener("click", openBotSettingsModal);
-      document.getElementById("closeBotSettingsModal").addEventListener("click", closeBotSettingsModal);
-      document.getElementById("botSettingsModal").addEventListener("click", (e) => {
-        if (e.target.id === "botSettingsModal") closeBotSettingsModal();
-      });
+      const masterModalEl = document.getElementById("masterModal");
+      if (masterModalEl) {
+        masterModalEl.addEventListener("click", (e) => {
+          if (e.target.id === "masterModal") closeMasterModal();
+        });
+      }
 
-      document.getElementById("botSettingsForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const tokenVal = document.getElementById("tgBotTokenInput").value.trim();
-        const chatIdVal = document.getElementById("tgChatIdInput").value.trim();
-        localStorage.setItem("oqimtex_tg_token", tokenVal);
-        localStorage.setItem("oqimtex_tg_chat_id", chatIdVal);
-        closeBotSettingsModal();
-        showToast(TRANSLATIONS[currentLang].botSavedToast);
-      });
+      const orderForm = document.getElementById("testOrderForm");
+      if (orderForm) {
+        orderForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const m = MASTERS[activeMasterId];
+          const dict = TRANSLATIONS[currentLang];
+          const submitBtn = document.getElementById("submitOrderBtn");
+          const masterName = m.nameKey ? dict[m.nameKey] : m.name;
+          const masterRole = dict[m.roleKey];
+          const clientName = escapeHtml(document.getElementById("clientName").value.trim());
+          const clientPhone = escapeHtml(document.getElementById("clientPhone").value.trim());
+          const note = escapeHtml(document.getElementById("clientNote").value.trim());
+          const now = new Date();
+          const time = now.toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" });
 
-      document.getElementById("openRequestsBtn").addEventListener("click", openRequestsModal);
-      document.getElementById("closeRequestsModal").addEventListener("click", closeRequestsModal);
-      document.getElementById("requestsModal").addEventListener("click", (e) => {
-        if (e.target.id === "requestsModal") closeRequestsModal();
-      });
+          const reqPayload = {
+            masterName,
+            masterRole,
+            clientName,
+            clientPhone,
+            note,
+            time
+          };
 
-      document.getElementById("testOrderForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const m = MASTERS[activeMasterId];
-        const dict = TRANSLATIONS[currentLang];
-        const submitBtn = document.getElementById("submitOrderBtn");
-        const masterName = m.nameKey ? dict[m.nameKey] : m.name;
-        const masterRole = dict[m.roleKey];
-        const clientName = escapeHtml(document.getElementById("clientName").value.trim());
-        const clientPhone = escapeHtml(document.getElementById("clientPhone").value.trim());
-        const note = escapeHtml(document.getElementById("clientNote").value.trim());
-        const now = new Date();
-        const time = now.toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" });
+          submitBtn.disabled = true;
+          submitBtn.textContent = dict.sendingText;
 
-        const reqPayload = {
-          masterName,
-          masterRole,
-          clientName,
-          clientPhone,
-          note,
-          time
-        };
+          try {
+            const tgResult = await sendToTelegramBot(reqPayload);
+            e.target.reset();
+            closeMasterModal();
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = dict.sendingText;
-
-        try {
-          const tgResult = await sendToTelegramBot(reqPayload);
-          testRequests.unshift(reqPayload);
-          renderRequests();
-          e.target.reset();
-          closeMasterModal();
-
-          if (!tgResult.configured) {
-            showToast(dict.toastLocalOnly + masterName);
-          } else if (tgResult.ok) {
-            showToast(dict.toastSent + masterName);
-          } else {
+            if (tgResult.ok) {
+              showToast(dict.toastSent + masterName);
+            } else {
+              showToast(dict.toastBotError);
+            }
+          } catch (err) {
+            e.target.reset();
+            closeMasterModal();
             showToast(dict.toastBotError);
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `<span data-i18n="modalSubmit">${dict.modalSubmit}</span>`;
           }
-        } catch (err) {
-          testRequests.unshift(reqPayload);
-          renderRequests();
-          e.target.reset();
-          closeMasterModal();
-          showToast(dict.toastBotError);
-        } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span data-i18n="modalSubmit">${dict.modalSubmit}</span>`;
-        }
-      });
+        });
+      }
     });
   </script>
 </body>
