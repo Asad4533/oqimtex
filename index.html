@@ -3,1074 +3,730 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OQIMTEX — Qozon, tarmoq va videokuzatuv xizmatlari</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class'
-    };
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <title>OQIMTEX — Xizmatlar markazi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#0b1120',
+              900: '#0f172a',
+              800: '#1e293b',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    .bg-navy {
-      background-color: #0f2239;
-    }
-    .text-amber-brand {
-      color: #ee9423;
-    }
-    .bg-amber-brand {
-      background-color: #ee9423;
-    }
-    .bg-amber-brand:hover {
-      background-color: #d98216;
-    }
-    .qr-box svg {
-      width: 68px;
-      height: 68px;
-      display: block;
+      font-family: 'Inter', system-ui, sans-serif;
     }
 
-    /* Master Working Background Animations */
-    @keyframes wrenchTurn {
-      0%, 100% { transform: rotate(-18deg); }
-      50% { transform: rotate(22deg); }
+    /* Subtle grid background for services section */
+    .bg-subtle-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
-    @keyframes sparkPulse {
-      0%, 100% { opacity: 0.15; transform: scale(0.8); }
-      50% { opacity: 0.9; transform: scale(1.25); }
+
+    .dark .bg-subtle-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
     }
-    @keyframes gearSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+
+    /* Smooth card hover */
+    .service-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
     }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+    .service-card:hover {
+      transform: translateY(-6px);
     }
-    @keyframes signalWave {
-      0% { stroke-dashoffset: 48; }
-      100% { stroke-dashoffset: 0; }
+
+    /* Pulsing green dot */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
     }
-    @keyframes flameFlicker {
-      0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.9; }
-      50% { transform: scaleY(1.15) translateY(-2px); opacity: 1; }
+    .pulse-dot {
+      animation: pulseDot 2s infinite ease-in-out;
     }
-    @keyframes blinkDot {
-      0%, 100% { opacity: 0.25; }
-      50% { opacity: 1; }
-    }
-    @keyframes cameraScan {
-      0%, 100% { transform: rotate(-12deg); }
-      50% { transform: rotate(12deg); }
-    }
-    @keyframes electricBolt {
-      0%, 100% { opacity: 0.7; transform: scale(0.96); }
-      50% { opacity: 1; transform: scale(1.06); }
-    }
-    .anim-wrench {
-      transform-origin: 70px 62px;
-      animation: wrenchTurn 2.6s ease-in-out infinite;
-    }
-    .anim-gear {
-      transform-origin: 24px 24px;
-      animation: gearSpin 14s linear infinite;
-    }
-    .anim-spark-1 {
-      animation: sparkPulse 1.8s ease-in-out infinite;
-    }
-    .anim-spark-2 {
-      animation: sparkPulse 1.8s ease-in-out 0.6s infinite;
-    }
-    .anim-float {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-    .anim-wave {
-      stroke-dasharray: 12 12;
-      animation: signalWave 3s linear infinite;
-    }
-    .anim-flame {
-      transform-origin: center bottom;
-      animation: flameFlicker 1.4s ease-in-out infinite;
-    }
-    .anim-blink-1 { animation: blinkDot 1.2s ease-in-out infinite; }
-    .anim-blink-2 { animation: blinkDot 1.2s ease-in-out 0.4s infinite; }
-    .anim-blink-3 { animation: blinkDot 1.2s ease-in-out 0.8s infinite; }
-    .anim-cam {
-      transform-origin: 95px 52px;
-      animation: cameraScan 4s ease-in-out infinite;
-    }
-    .anim-bolt {
-      transform-origin: center;
-      animation: electricBolt 1.8s ease-in-out infinite;
+
+    /* Full-screen falling snow canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
     }
   </style>
 </head>
-<body class="relative antialiased bg-[#f3f5f8] text-[#0f2239] dark:bg-[#08121e] dark:text-slate-100 transition-colors duration-200 selection:bg-amber-500/20 selection:text-slate-900">
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-teal-500 selection:text-white">
 
-  <!-- Animated Master Working Background Layer -->
-  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-    <!-- Subtle Blueprint Grid -->
-    <div class="absolute inset-0 opacity-[0.04] dark:opacity-[0.06]" style="background-image: radial-gradient(#0f2239 1px, transparent 1px); background-size: 28px 28px;"></div>
+  <!-- Full-screen Falling Snow Canvas -->
+  <canvas id="snow-canvas"></canvas>
 
-    <!-- Animated Master Technician Illustration (Right Bottom) -->
-    <div class="absolute -bottom-6 right-2 sm:right-10 w-64 sm:w-80 opacity-[0.11] dark:opacity-[0.14] text-[#0f2239] dark:text-amber-400 anim-float">
-      <svg viewBox="0 0 220 200" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Spinning Background Gear -->
-        <g transform="translate(145, 25)">
-          <g class="anim-gear">
-            <circle cx="24" cy="24" r="10" />
-            <path d="M24 6v4M24 38v4M6 24h4M38 24h4M11.3 11.3l2.8 2.8M33.9 33.9l2.8 2.8M36.7 11.3l-2.8 2.8M14.1 33.9l-2.8 2.8" />
-          </g>
-        </g>
-
-        <!-- Boiler / Equipment Unit -->
-        <rect x="20" y="38" width="66" height="96" rx="10" />
-        <line x1="20" y1="62" x2="86" y2="62" />
-        <circle cx="36" cy="50" r="3" fill="currentColor" />
-        <circle cx="48" cy="50" r="3" />
-        <rect x="34" y="75" width="38" height="22" rx="4" />
-        <!-- Pipes -->
-        <path d="M38 134v32M53 134v40M68 134v32" />
-
-        <!-- Sparks while repairing -->
-        <g class="text-amber-500">
-          <path class="anim-spark-1" d="M96 74l6-6M102 82h8M94 64v-7" stroke="currentColor" stroke-width="2.5" />
-          <circle class="anim-spark-2" cx="92" cy="86" r="2.5" fill="currentColor" />
-        </g>
-
-        <!-- Master Technician Character -->
-        <!-- Hard Hat / Cap -->
-        <path d="M134 66c0-13 10-22 22-22s22 9 22 22" />
-        <path d="M127 66h56" />
-        <!-- Head -->
-        <circle cx="156" cy="80" r="13" />
-        <!-- Torso -->
-        <path d="M132 162v-36c0-11 9-20 20-20h8c11 0 20 9 20 20v36" />
-        <!-- Working Arm + Animated Wrench -->
-        <path d="M135 114l-26-14" />
-        <g class="anim-wrench" transform="translate(36, 36)">
-          <path d="M70 62l-26-16" stroke-width="3.5" />
-          <path d="M40 42a8 8 0 1 0 8 8l-5-3 2-4 5 3a8 8 0 0 0-10-4z" />
-        </g>
-      </svg>
-    </div>
-
-    <!-- Animated Signal / Circuit Waves (Left Top/Middle) -->
-    <div class="hidden md:block absolute top-56 left-6 w-52 opacity-[0.07] dark:opacity-[0.1] text-[#0f2239] dark:text-sky-400">
-      <svg viewBox="0 0 180 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path class="anim-wave" d="M10 30 H70 L90 50 H160" />
-        <path class="anim-wave" d="M10 75 H50 L75 55 H145" />
-        <circle cx="160" cy="50" r="4" fill="currentColor" />
-        <circle cx="145" cy="55" r="4" fill="currentColor" />
-      </svg>
-    </div>
-  </div>
-
-  <!-- Main Content Wrapper -->
-  <div class="relative z-10">
-
-  <!-- Header & Hero -->
-  <header class="bg-navy text-white border-b border-white/5 relative z-30">
-    <nav class="max-w-6xl mx-auto px-4 sm:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-3 border-b border-white/5">
-      <a href="#" class="flex items-center gap-2.5 font-extrabold tracking-wider text-base sm:text-lg text-white">
-        <span class="w-7 h-7 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-brand" aria-hidden="true">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Header / Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Logo -->
+      <a href="#asosiy" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-teal-500/20 group-hover:scale-105 transition">
+          <!-- Signal / Wave Icon -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
             <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
             <circle cx="12" cy="20" r="1" fill="currentColor" />
           </svg>
-        </span>
-        <span>OQIMTEX</span>
+        </div>
+        <div class="leading-tight">
+          <div class="text-white font-bold tracking-wide text-base">OQIMTEX</div>
+          <div class="text-[11px] text-slate-400 font-medium">Xizmatlar markazi</div>
+        </div>
       </a>
 
-      <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm font-medium text-slate-300">
-        <!-- 24/7 Badge -->
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 text-xs font-bold tracking-wide">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          24/7
-        </span>
+      <!-- Center Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#asosiy" class="hover:text-white transition">Asosiy</a>
+        <a href="#xizmatlar" class="hover:text-white transition">Xizmatlar</a>
+        <a href="#tariflar" class="hover:text-white transition">Tariflar</a>
+        <div class="relative group">
+          <a href="#aloqa" class="inline-flex items-center gap-1 hover:text-white transition">
+            Aloqa
+            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+      </nav>
 
-        <a href="#xizmatlar" class="hover:text-white transition" data-i18n="navServices">Xizmatlar</a>
-        <a href="#aloqa" class="hover:text-white transition" data-i18n="navContact">Aloqa</a>
-
-        <!-- 3-Language Switcher (UZ / RU / EN) -->
-        <div class="inline-flex items-center p-0.5 rounded-lg bg-[#162c47] border border-white/10" role="group" aria-label="Tilni tanlash">
-          <button type="button" data-lang="uz" class="lang-btn cursor-pointer px-2.5 py-1 rounded-md text-[11px] font-bold transition bg-[#ee9423] text-slate-950">UZ</button>
-          <button type="button" data-lang="ru" class="lang-btn cursor-pointer px-2.5 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">RU</button>
-          <button type="button" data-lang="en" class="lang-btn cursor-pointer px-2.5 py-1 rounded-md text-[11px] font-bold transition text-slate-300 hover:text-white">EN</button>
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 24/7 Active Badge -->
+        <div class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+          <span>24/7 faol</span>
         </div>
 
-        <!-- Day / Night Theme Toggle -->
-        <button id="themeToggle" type="button" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#162c47] hover:bg-[#1f3b5e] border border-white/10 text-xs font-semibold text-slate-200 transition" title="Kun / Tun rejimi">
-          <!-- Sun icon (shown in Dark mode to switch to Day) -->
-          <svg id="sunIcon" class="w-4 h-4 text-amber-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-          <!-- Moon icon (shown in Light mode to switch to Night) -->
-          <svg id="moonIcon" class="w-4 h-4 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-          <span id="themeLabel" data-i18n="themeNight">Tun</span>
-        </button>
-      </div>
-    </nav>
+        <!-- Language Switcher -->
+        <div class="hidden sm:flex items-center bg-slate-800/70 rounded-full p-0.5 border border-slate-700/80 text-xs font-semibold">
+          <button type="button" data-lang="UZ" class="lang-btn px-2.5 py-1 rounded-full bg-slate-700 text-white transition">UZ</button>
+          <button type="button" data-lang="RU" class="lang-btn px-2.5 py-1 rounded-full text-slate-400 hover:text-white transition">RU</button>
+          <button type="button" data-lang="EN" class="lang-btn px-2.5 py-1 rounded-full text-slate-400 hover:text-white transition">EN</button>
+        </div>
 
-    <!-- Hero Content -->
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5 sm:py-6 text-center">
-      <div class="max-w-2xl mx-auto space-y-2">
-        <p class="text-[11px] font-bold tracking-[0.22em] uppercase text-amber-brand" data-i18n="heroEyebrow">
-          QOZON · TARMOQ · KAMERA · ELEKTRIK
-        </p>
-        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-white" data-i18n="heroTitle">
-          Qozon, tarmoq, videokuzatuv va elektrik xizmatlari
-        </h1>
-        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto" data-i18n="heroSubtitle">
-          To'rtta asosiy yo'nalish. Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.
-        </p>
+        <!-- Theme Toggle Switch -->
+        <button id="theme-toggle" type="button" aria-label="Mavzuni o'zgartirish" class="relative w-12 h-6 rounded-full bg-slate-700 border border-slate-600 p-0.5 transition flex items-center">
+          <span id="theme-thumb" class="w-5 h-5 rounded-full bg-white shadow transform transition-transform duration-200 flex items-center justify-center translate-x-6">
+            <svg class="w-3 h-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="5"></circle>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </g>
+            </svg>
+          </span>
+        </button>
+
+        <!-- CTA Pill Button -->
+        <button type="button" onclick="openOrderModal('Umumiy konsultatsiya')" class="px-4 py-2 rounded-full bg-white text-navy-900 hover:bg-slate-100 font-semibold text-xs sm:text-sm shadow-sm transition whitespace-nowrap">
+          Konsultatsiya olish
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Services Section -->
-  <section id="xizmatlar" class="py-14 sm:py-16">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8">
-      <div class="text-center max-w-xl mx-auto mb-10 sm:mb-12">
-        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/15 text-[#b4690e] dark:text-amber-400 text-[11px] font-extrabold tracking-[0.18em] uppercase mb-3" data-i18n="servicesEyebrow">
-          XIZMATLAR
+  <!-- Hero Section -->
+  <section id="asosiy" class="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-navy-900 text-white py-20 sm:py-28 lg:py-32">
+    <!-- Ambient radial glows -->
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <!-- Category Pill Badge -->
+      <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-widest uppercase mb-7">
+        QOZON · TARMOQ · KAMERA · ELEKTRIK
+      </div>
+
+      <!-- Main H1 -->
+      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white mb-6">
+        Qozon, tarmoq,
+        <span class="bg-gradient-to-r from-cyan-300 via-teal-300 to-emerald-300 bg-clip-text text-transparent">videokuzatuv</span>
+        va <span class="text-white">elektrik xizmatlari</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed mb-9">
+        To'rtta asosiy yo'nalish. Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+        <a href="#xizmatlar" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white text-navy-900 hover:bg-slate-100 font-semibold text-sm shadow-lg shadow-white/10 transition">
+          Xizmatni tanlash
+        </a>
+        <button type="button" onclick="openOrderModal('Mutaxassis bilan bog\'lanish')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-slate-600/80 text-white font-semibold text-sm transition">
+          Mutaxassis bilan bog'lanish
+        </button>
+      </div>
+
+      <!-- Trust Badges -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-6 px-5 py-2.5 rounded-full bg-slate-900/60 border border-slate-700/60 text-xs sm:text-sm text-slate-300">
+        <span class="inline-flex items-center gap-2">
+          <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          15+ daqiqada yetib borish
         </span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0f2239] dark:text-white tracking-tight mb-2.5" data-i18n="servicesTitle">
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <strong class="text-white font-semibold">4.9/5</strong> mijozlar reytingi
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="xizmatlar" class="relative bg-subtle-grid bg-slate-50 dark:bg-navy-950 py-16 sm:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold tracking-wider uppercase mb-4">
+          XIZMATLAR
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
           To'rtta asosiy yo'nalish
         </h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="servicesSubtitle">
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
           Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.
         </p>
       </div>
 
-      <div class="overflow-x-auto pb-2">
-        <div class="grid grid-cols-4 gap-4 lg:gap-6 min-w-[920px]">
-        <!-- Service 1: 2 konturli qozon -->
-        <article id="service-qozon" class="group relative overflow-hidden bg-white/95 dark:bg-[#102033]/95 backdrop-blur-xs rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-[#ee9423]"></div>
-          <div class="w-full h-36 rounded-xl overflow-hidden bg-gradient-to-br from-amber-50 to-orange-100/70 dark:from-slate-800 dark:to-slate-900 mb-5 flex items-center justify-center border border-amber-200/50 dark:border-slate-700/60">
-            <svg class="w-40 h-28 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 200 130" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Boiler Body -->
-              <rect x="64" y="16" width="72" height="86" rx="10" fill="#ffffff" stroke="#0f2239" stroke-width="2.5" />
-              <line x1="64" y1="38" x2="136" y2="38" stroke="#cbd5e1" stroke-width="2" />
-              <circle cx="80" cy="27" r="3" fill="#22c55e" class="anim-blink-1" />
-              <circle cx="91" cy="27" r="3" fill="#ee9423" />
-              <rect x="108" y="23" width="18" height="8" rx="2" fill="#0f2239" />
-              <!-- Flame Window -->
-              <rect x="82" y="48" width="36" height="32" rx="6" fill="#fff7ed" stroke="#fed7aa" stroke-width="2" />
-              <path class="anim-flame" d="M100 54c4 5 7 9 7 13a7 7 0 1 1-14 0c0-3 2-6 4-8 0 2 1.5 3 3 3 0-3-1-5 0-8z" fill="#ee9423" />
-              <!-- Bottom Pipes -->
-              <path d="M80 102v18M93 102v22M107 102v22M120 102v18" stroke="#d97706" stroke-width="3" />
-            </svg>
+      <!-- 4-Column Service Cards Grid -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+
+        <!-- Card 1: 2 konturli qozon -->
+        <article data-category="isitish" class="service-card flex flex-col bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl overflow-hidden">
+          <!-- Top Orange Header + SVG Illustration -->
+          <div class="relative h-40 bg-gradient-to-b from-orange-100 via-amber-50 to-white dark:from-orange-950/50 dark:via-amber-950/20 dark:to-navy-900 border-b border-orange-100/80 dark:border-slate-800 flex items-center justify-center p-4">
+            <div class="h-full w-full flex items-center justify-center">
+              <!-- Boiler SVG Illustration -->
+              <svg class="w-28 h-28 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                <rect x="28" y="14" width="64" height="86" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5"/>
+                <rect x="36" y="24" width="48" height="44" rx="6" fill="#FFEDD5" stroke="#FB923C" stroke-width="1.5"/>
+                <path d="M60 32C60 32 50 42 50 50C50 55.5228 54.4772 60 60 60C65.5228 60 70 55.5228 70 50C70 42 60 32 60 32Z" fill="#F97316"/>
+                <path d="M60 41C60 41 55 46.5 55 51C55 53.7614 57.2386 56 60 56C62.7614 56 65 53.7614 65 51C65 46.5 60 41 60 41Z" fill="#FDE047"/>
+                <rect x="38" y="76" width="24" height="10" rx="3" fill="#E2E8F0"/>
+                <circle cx="74" cy="81" r="4" fill="#94A3B8"/>
+                <circle cx="84" cy="81" r="3" fill="#F97316"/>
+                <rect x="44" y="100" width="6" height="10" rx="2" fill="#94A3B8"/>
+                <rect x="70" y="100" width="6" height="10" rx="2" fill="#94A3B8"/>
+              </svg>
+            </div>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-[#ee9423] text-slate-950 flex items-center justify-center mb-4 shadow-xs">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-            </svg>
+
+          <div class="p-5 flex flex-col flex-1">
+            <!-- Icon & Badge Row -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-md shadow-orange-500/25">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                </svg>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[11px] font-semibold">
+                Mashhur
+              </span>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">2 konturli qozon</h3>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6 flex-1">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Konditsioner o'rnatish</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Konditsioner sozlash</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Ta'mirlash va sozlash</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Isitish va issiq suv tizimlari</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button type="button" onclick="openOrderModal('2 konturli qozon')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-orange-400 hover:text-orange-600 dark:hover:text-orange-400 text-xs font-semibold transition inline-flex items-center gap-1.5">
+                Buyurtma berish <span>→</span>
+              </button>
+              <div class="flex items-center gap-1 text-xs">
+                <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="font-bold text-slate-900 dark:text-white">4.9</span>
+                <span class="text-slate-400">(124)</span>
+              </div>
+            </div>
           </div>
-          <h3 class="text-lg font-extrabold text-[#0f2239] dark:text-white mb-4" data-i18n="s1Title">2 konturli qozon</h3>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-amber-100 dark:bg-amber-500/20 text-[#ee9423] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s1Item4">Konditsioner o'rnatish</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-amber-100 dark:bg-amber-500/20 text-[#ee9423] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s1Item5">Konditsioner sozlash</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-amber-100 dark:bg-amber-500/20 text-[#ee9423] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s1Item2">Ta'mirlash va sozlash</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-amber-100 dark:bg-amber-500/20 text-[#ee9423] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s1Item3">Isitish va issiq suv tizimlari</span>
-            </li>
-          </ul>
         </article>
 
-        <!-- Service 2: Tarmoq muhandisi -->
-        <article id="service-tarmoq" class="group relative overflow-hidden bg-white/95 dark:bg-[#102033]/95 backdrop-blur-xs rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-[#24c6a3]"></div>
-          <div class="w-full h-36 rounded-xl overflow-hidden bg-gradient-to-br from-emerald-50 to-teal-100/70 dark:from-slate-800 dark:to-slate-900 mb-5 flex items-center justify-center border border-emerald-200/50 dark:border-slate-700/60">
-            <svg class="w-40 h-28 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 200 130" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Server Rack -->
-              <rect x="52" y="20" width="96" height="24" rx="5" fill="#0f2239" />
-              <circle cx="64" cy="32" r="2.5" fill="#24c6a3" class="anim-blink-1" />
-              <circle cx="73" cy="32" r="2.5" fill="#38bdf8" class="anim-blink-2" />
-              <circle cx="82" cy="32" r="2.5" fill="#24c6a3" class="anim-blink-3" />
-              <line x1="102" y1="32" x2="136" y2="32" stroke="#334155" stroke-width="3" />
+        <!-- Card 2: Tarmoq muhandisi (Highlighted) -->
+        <article data-category="tarmoq" class="service-card relative flex flex-col bg-white dark:bg-navy-900 rounded-2xl border-2 border-teal-500 shadow-lg shadow-teal-500/10 hover:shadow-xl overflow-hidden">
+          <!-- Floating Tanlangan Pill Badge -->
+          <div class="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 dark:bg-navy-900/95 border border-teal-200 dark:border-teal-700 text-teal-600 dark:text-teal-300 text-[11px] font-semibold shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+            Tanlangan
+          </div>
 
-              <rect x="52" y="50" width="96" height="24" rx="5" fill="#0f2239" />
-              <circle cx="64" cy="62" r="2.5" fill="#38bdf8" class="anim-blink-2" />
-              <circle cx="73" cy="62" r="2.5" fill="#24c6a3" class="anim-blink-1" />
-              <line x1="102" y1="62" x2="136" y2="62" stroke="#334155" stroke-width="3" />
-
-              <!-- Animated Data Flow Lines -->
-              <path class="anim-wave" d="M75 74v26H45" stroke="#24c6a3" stroke-width="2.5" />
-              <path class="anim-wave" d="M125 74v26h30" stroke="#0d9488" stroke-width="2.5" />
-              <circle cx="45" cy="100" r="5" fill="#24c6a3" />
-              <circle cx="155" cy="100" r="5" fill="#24c6a3" />
+          <!-- Top Teal Header + SVG Illustration -->
+          <div class="relative h-40 bg-gradient-to-b from-teal-100 via-cyan-50 to-white dark:from-teal-950/60 dark:via-cyan-950/20 dark:to-navy-900 border-b border-teal-100/80 dark:border-slate-800 flex items-center justify-center p-4">
+            <svg class="w-32 h-28 drop-shadow-md" viewBox="0 0 140 110" fill="none">
+              <!-- Server rack -->
+              <rect x="24" y="18" width="44" height="68" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2"/>
+              <rect x="30" y="26" width="32" height="10" rx="2" fill="#475569"/>
+              <circle cx="36" cy="31" r="2" fill="#2DD4BF"/>
+              <circle cx="43" cy="31" r="2" fill="#38BDF8"/>
+              <rect x="30" y="42" width="32" height="10" rx="2" fill="#475569"/>
+              <circle cx="36" cy="47" r="2" fill="#2DD4BF"/>
+              <rect x="30" y="58" width="32" height="10" rx="2" fill="#475569"/>
+              <circle cx="36" cy="63" r="2" fill="#FACC15"/>
+              <!-- Wi-Fi Router -->
+              <line x1="88" y1="54" x2="88" y2="28" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+              <line x1="108" y1="54" x2="108" y2="32" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+              <path d="M81 26a10 10 0 0 1 14 0" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="74" y="54" width="48" height="24" rx="5" fill="#1E293B" stroke="#14B8A6" stroke-width="2"/>
+              <circle cx="84" cy="66" r="2.5" fill="#2DD4BF"/>
+              <circle cx="93" cy="66" r="2.5" fill="#2DD4BF"/>
+              <circle cx="102" cy="66" r="2.5" fill="#38BDF8"/>
             </svg>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-[#24c6a3] text-slate-950 flex items-center justify-center mb-4 shadow-xs">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="5" r="2" />
-              <circle cx="5" cy="19" r="2" />
-              <circle cx="19" cy="19" r="2" />
-              <path d="M11 6.7 6 17.3" />
-              <path d="M13 6.7 18 17.3" />
-              <path d="M7 19h10" />
-            </svg>
+
+          <div class="p-5 flex flex-col flex-1">
+            <!-- Icon & Badge Row -->
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-9 h-9 rounded-xl bg-teal-500 text-white flex items-center justify-center shadow-md shadow-teal-500/25">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="5" r="2.5"/>
+                  <circle cx="5" cy="18" r="2.5"/>
+                  <circle cx="19" cy="18" r="2.5"/>
+                  <path d="M10.5 7.2L6.5 15.8M13.5 7.2l4 8.6M7.5 18h9"/>
+                </svg>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 text-[11px] font-semibold">
+                Kafolatlangan
+              </span>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Tarmoq muhandisi</h3>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6 flex-1">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>LAN va Wi-Fi tarmoqlari</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Server va tarmoq jihozlarini sozlash</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Kompyuter xizmati</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Firewall sozlash</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>MikroTik sozlash</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button type="button" onclick="openOrderModal('Tarmoq muhandisi')" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-semibold shadow-md shadow-teal-500/20 transition inline-flex items-center gap-1.5">
+                Mutaxassisni chaqirish <span>→</span>
+              </button>
+              <div class="flex items-center gap-1 text-xs">
+                <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="font-bold text-slate-900 dark:text-white">5.0</span>
+                <span class="text-slate-400">(156)</span>
+              </div>
+            </div>
           </div>
-          <h3 class="text-lg font-extrabold text-[#0f2239] dark:text-white mb-4" data-i18n="s2Title">Tarmoq muhandisi</h3>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-[#24c6a3] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s2Item1">LAN va Wi-Fi tarmoqlari</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-[#24c6a3] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s2Item2">Server va tarmoq jihozlarini sozlash</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-[#24c6a3] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s2Item3">Kompyuter xizmati</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-[#24c6a3] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s2Item4">Firewall sozlash</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-[#24c6a3] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s2Item5">MikroTik sozlash</span>
-            </li>
-          </ul>
         </article>
 
-        <!-- Service 3: Videokuzatuv kameralari -->
-        <article id="service-kamera" class="group relative overflow-hidden bg-white/95 dark:bg-[#102033]/95 backdrop-blur-xs rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-[#2563eb]"></div>
-          <div class="w-full h-36 rounded-xl overflow-hidden bg-gradient-to-br from-blue-50 to-sky-100/70 dark:from-slate-800 dark:to-slate-900 mb-5 flex items-center justify-center border border-blue-200/50 dark:border-slate-700/60">
-            <svg class="w-40 h-28 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 200 130" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Wall Mount -->
-              <rect x="44" y="34" width="10" height="36" rx="3" fill="#0f2239" />
-              <path d="M54 52h26v14h15" stroke="#475569" stroke-width="4" />
-              <!-- Rotating CCTV Camera Body -->
-              <g class="anim-cam">
-                <rect x="78" y="36" width="56" height="28" rx="6" fill="#ffffff" stroke="#0f2239" stroke-width="2.5" />
-                <path d="M74 34h64l-6 6H74z" fill="#2563eb" />
-                <circle cx="134" cy="50" r="7" fill="#0f2239" />
-                <circle cx="134" cy="50" r="3" fill="#38bdf8" />
-                <!-- Recording Red LED -->
-                <circle cx="88" cy="44" r="2.5" fill="#ef4444" class="anim-blink-1" />
-                <!-- Scan Beam -->
-                <path d="M142 46l28-10v28l-28-10z" fill="#3b82f6" fill-opacity="0.18" />
+        <!-- Card 3: Videokuzatuv kameralari -->
+        <article data-category="xavfsizlik" class="service-card flex flex-col bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl overflow-hidden">
+          <!-- Top Blue Header + SVG Illustration -->
+          <div class="relative h-40 bg-gradient-to-b from-blue-100 via-sky-50 to-white dark:from-blue-950/50 dark:via-sky-950/20 dark:to-navy-900 border-b border-blue-100/80 dark:border-slate-800 flex items-center justify-center p-4">
+            <svg class="w-32 h-28 drop-shadow-md" viewBox="0 0 140 110" fill="none">
+              <!-- Mount -->
+              <rect x="98" y="34" width="12" height="44" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+              <path d="M74 68 L98 58 L98 66 L76 76 Z" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+              <!-- Camera Body -->
+              <g transform="rotate(-14 60 52)">
+                <rect x="28" y="32" width="60" height="36" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="2.5"/>
+                <rect x="20" y="38" width="12" height="24" rx="3" fill="#1E293B"/>
+                <circle cx="26" cy="50" r="6" fill="#3B82F6" stroke="#93C5FD" stroke-width="2"/>
+                <circle cx="26" cy="50" r="2.5" fill="#0F172A"/>
+                <circle cx="76" cy="42" r="2.5" fill="#EF4444"/>
               </g>
             </svg>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-[#2563eb] text-white flex items-center justify-center mb-4 shadow-xs">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="7" />
-              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-              <circle cx="18" cy="6" r="1.5" fill="currentColor" stroke="none" />
-            </svg>
+
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-9 h-9 rounded-xl bg-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/25">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Videokuzatuv kameralari</h3>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6 flex-1">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Kameralarni o'rnatish va sozlash</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>DVR/NVR yozuv tizimi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Telefondan masofadan ko'rish</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Domofon xizmatlari</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Yong'in xavfsizligi tizimi</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Aqlli uy (Smart Home)</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button type="button" onclick="openOrderModal('Videokuzatuv kameralari')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 text-xs font-semibold transition inline-flex items-center gap-1.5">
+                Buyurtma berish <span>→</span>
+              </button>
+              <div class="flex items-center gap-1 text-xs">
+                <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="font-bold text-slate-900 dark:text-white">4.8</span>
+                <span class="text-slate-400">(142)</span>
+              </div>
+            </div>
           </div>
-          <h3 class="text-lg font-extrabold text-[#0f2239] dark:text-white mb-4" data-i18n="s3Title">Videokuzatuv kameralari</h3>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#2563eb] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s3Item1">Kameralarni o'rnatish va sozlash</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#2563eb] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s3Item2">DVR/NVR yozuv tizimi</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#2563eb] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s3Item3">Telefondan masofadan ko'rish</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#2563eb] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s3Item4">Damafon</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#2563eb] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s3Item5">Yong'in xavfsizligi</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#2563eb] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s3Item6">Aqlli uy</span>
-            </li>
-          </ul>
         </article>
 
-        <!-- Service 4: Elektrik -->
-        <article id="service-elektrik" class="group relative overflow-hidden bg-white/95 dark:bg-[#102033]/95 backdrop-blur-xs rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md">
-          <div class="absolute top-0 inset-x-0 h-1.5 bg-[#8b5cf6]"></div>
-          <div class="w-full h-36 rounded-xl overflow-hidden bg-gradient-to-br from-purple-50 to-violet-100/70 dark:from-slate-800 dark:to-slate-900 mb-5 flex items-center justify-center border border-purple-200/50 dark:border-slate-700/60">
-            <svg class="w-40 h-28 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 200 130" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <!-- Electrical Panel Box -->
-              <rect x="58" y="18" width="84" height="94" rx="8" fill="#ffffff" stroke="#0f2239" stroke-width="2.5" />
-              <!-- Circuit Breakers -->
-              <rect x="70" y="30" width="60" height="22" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
-              <line x1="85" y1="30" x2="85" y2="52" stroke="#cbd5e1" stroke-width="1.5" />
-              <line x1="100" y1="30" x2="100" y2="52" stroke="#cbd5e1" stroke-width="1.5" />
-              <line x1="115" y1="30" x2="115" y2="52" stroke="#cbd5e1" stroke-width="1.5" />
-              <rect x="74" y="38" width="7" height="5" rx="1" fill="#8b5cf6" />
-              <rect x="89" y="38" width="7" height="5" rx="1" fill="#8b5cf6" />
-              <rect x="104" y="38" width="7" height="5" rx="1" fill="#22c55e" />
-              <rect x="119" y="38" width="7" height="5" rx="1" fill="#8b5cf6" />
+        <!-- Card 4: Elektrik -->
+        <article data-category="elektrik" class="service-card flex flex-col bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl overflow-hidden">
+          <!-- Top Purple Header + SVG Illustration -->
+          <div class="relative h-40 bg-gradient-to-b from-purple-100 via-violet-50 to-white dark:from-purple-950/50 dark:via-violet-950/20 dark:to-navy-900 border-b border-purple-100/80 dark:border-slate-800 flex items-center justify-center p-4">
+            <svg class="w-28 h-28 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+              <rect x="24" y="18" width="72" height="84" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
+              <rect x="34" y="28" width="52" height="64" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+              <!-- Breakers -->
+              <rect x="42" y="38" width="10" height="22" rx="2" fill="#94A3B8"/>
+              <rect x="44" y="42" width="6" height="8" rx="1" fill="#A855F7"/>
+              <rect x="55" y="38" width="10" height="22" rx="2" fill="#94A3B8"/>
+              <rect x="57" y="42" width="6" height="8" rx="1" fill="#EF4444"/>
+              <rect x="68" y="38" width="10" height="22" rx="2" fill="#94A3B8"/>
+              <rect x="70" y="42" width="6" height="8" rx="1" fill="#3B82F6"/>
+              <!-- Lightning accent -->
+              <path d="M62 66L52 80H59L57 90L67 76H60L62 66Z" fill="#9333EA"/>
+            </svg>
+          </div>
 
-              <!-- Animated Lightning Bolt -->
-              <g class="anim-bolt">
-                <circle cx="100" cy="82" r="20" fill="#8b5cf6" fill-opacity="0.14" />
-                <path d="M103 66 90 84h10l-3 14 13-18h-10l3-14z" fill="#8b5cf6" />
-              </g>
-            </svg>
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-500/25">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+            </div>
+
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Elektrik</h3>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6 flex-1">
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Montaj va o'rnatish ishlari</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Ta'mirlash va diagnostika</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Himoya va xavfsizlik tizimlari</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                <span>Sanoat va tijorat obyektlari</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+              <button type="button" onclick="openOrderModal('Elektrik')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-400 text-xs font-semibold transition inline-flex items-center gap-1.5">
+                Buyurtma berish <span>→</span>
+              </button>
+              <div class="flex items-center gap-1 text-xs">
+                <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span class="font-bold text-slate-900 dark:text-white">4.9</span>
+                <span class="text-slate-400">(108)</span>
+              </div>
+            </div>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-[#8b5cf6] text-white flex items-center justify-center mb-4 shadow-xs">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-            </svg>
-          </div>
-          <h3 class="text-lg font-extrabold text-[#0f2239] dark:text-white mb-4" data-i18n="s4Title">Elektrik</h3>
-          <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-purple-100 dark:bg-purple-500/20 text-[#8b5cf6] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s4Item1">Montaj va o'rnatish ishlari</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-purple-100 dark:bg-purple-500/20 text-[#8b5cf6] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s4Item2">Ta'mirlash va diagnostika xizmatlari</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-purple-100 dark:bg-purple-500/20 text-[#8b5cf6] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s4Item3">Himoya va xavfsizlik tizimlari</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-4 h-4 rounded-full bg-purple-100 dark:bg-purple-500/20 text-[#8b5cf6] flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              </span>
-              <span data-i18n="s4Item4">Sanoat va tijorat obyektlari uchun xizmatlar</span>
-            </li>
-          </ul>
         </article>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact / Masters Section -->
-  <section id="aloqa" class="pt-4 pb-16 sm:pb-20">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8">
-      <div class="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-        <p class="text-[11px] font-bold tracking-[0.2em] uppercase text-slate-500 dark:text-slate-400 mb-2" data-i18n="contactEyebrow">ALOQA</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0f2239] dark:text-white tracking-tight" data-i18n="contactTitle">Masterlar bilan bog'lanish</h2>
+  <!-- Simple Footer -->
+  <footer id="aloqa" class="bg-navy-900 text-slate-400 border-t border-slate-800 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2 text-white font-semibold">
+        <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+        OQIMTEX — Xizmatlar markazi
       </div>
-
-      <div class="overflow-x-auto pb-2">
-        <div class="grid grid-cols-4 gap-4 lg:gap-6 min-w-[920px]">
-        <!-- Master 1: Firdavs -->
-        <div class="bg-white dark:bg-[#102033] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between transition-colors">
-          <div>
-            <div class="flex items-center gap-3.5 mb-6">
-              <div class="w-11 h-11 rounded-xl bg-[#ee9423] text-slate-950 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-base font-extrabold text-[#0f2239] dark:text-white">Firdavs</h3>
-                <p class="text-sm font-bold text-[#b4690e] dark:text-amber-400 mt-0.5" data-i18n="s1Title">2 konturli qozon</p>
-              </div>
-            </div>
-
-            <div class="space-y-4 text-sm">
-              <div>
-                <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400 mb-0.5">TELEGRAM</p>
-                <a href="https://t.me/Firdav_Sssss" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0f2239] dark:text-slate-100 hover:text-sky-500 transition">@Firdav_Sssss</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" data-master-id="firdavs" class="open-master-modal cursor-pointer w-full text-xs font-bold px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
-              Ariza
-            </button>
-          </div>
-        </div>
-
-        <!-- Master 2: Asadxo'ja -->
-        <div class="bg-white dark:bg-[#102033] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between transition-colors">
-          <div>
-            <div class="flex items-center gap-3.5 mb-6">
-              <div class="w-11 h-11 rounded-xl bg-[#24c6a3] text-slate-950 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="5" r="2" />
-                  <circle cx="5" cy="19" r="2" />
-                  <circle cx="19" cy="19" r="2" />
-                  <path d="M11 6.7 6 17.3" />
-                  <path d="M13 6.7 18 17.3" />
-                  <path d="M7 19h10" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-base font-extrabold text-[#0f2239] dark:text-white">Asadxo'ja</h3>
-                <p class="text-sm font-bold text-[#0d9488] dark:text-emerald-400 mt-0.5" data-i18n="s2Title">Tarmoq muhandisi</p>
-              </div>
-            </div>
-
-            <div class="space-y-4 text-sm">
-              <div>
-                <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400 mb-0.5">TELEGRAM</p>
-                <a href="https://t.me/akkmalof" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0f2239] dark:text-slate-100 hover:text-sky-500 transition">@akkmalof</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" data-master-id="asadxoja" class="open-master-modal cursor-pointer w-full text-xs font-bold px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
-              Ariza
-            </button>
-          </div>
-        </div>
-
-        <!-- Master 3: Asrorxo'ja -->
-        <div class="bg-white dark:bg-[#102033] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between transition-colors">
-          <div>
-            <div class="flex items-center gap-3.5 mb-6">
-              <div class="w-11 h-11 rounded-xl bg-[#2563eb] text-white flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="7" />
-                  <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-                  <circle cx="18" cy="6" r="1.5" fill="currentColor" stroke="none" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-base font-extrabold text-[#0f2239] dark:text-white">Asrorxo'ja</h3>
-                <p class="text-sm font-bold text-[#2563eb] dark:text-sky-400 mt-0.5" data-i18n="s3Title">Videokuzatuv kameralari</p>
-              </div>
-            </div>
-
-            <div class="space-y-4 text-sm">
-              <div>
-                <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400 mb-0.5">TELEGRAM</p>
-                <a href="https://t.me/asror_034" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0f2239] dark:text-slate-100 hover:text-sky-500 transition">@asror_034</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" data-master-id="asrorxoja" class="open-master-modal cursor-pointer w-full text-xs font-bold px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
-              Ariza
-            </button>
-          </div>
-        </div>
-
-        <!-- Master 4: Elektrik masteri -->
-        <div class="bg-white dark:bg-[#102033] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between transition-colors">
-          <div>
-            <div class="flex items-center gap-3.5 mb-6">
-              <div class="w-11 h-11 rounded-xl bg-[#8b5cf6] text-white flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-base font-extrabold text-[#0f2239] dark:text-white" data-i18n="m4Name">Elektrik masteri</h3>
-                <p class="text-sm font-bold text-[#7c3aed] dark:text-violet-400 mt-0.5" data-i18n="s4Title">Elektrik</p>
-              </div>
-            </div>
-
-            <div class="space-y-4 text-sm">
-              <div>
-                <p class="text-[10px] font-bold tracking-wider uppercase text-slate-400 mb-0.5">TELEGRAM</p>
-                <a href="https://t.me/oqimtex_uz" target="_blank" rel="noopener noreferrer" class="font-bold text-[#0f2239] dark:text-slate-100 hover:text-sky-500 transition">@oqimtex_uz</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-            <button type="button" data-master-id="elektrik" class="open-master-modal cursor-pointer w-full text-xs font-bold px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[#0f2239] dark:text-slate-200 transition" data-i18n="orderBtn">
-              Ariza
-            </button>
-          </div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-navy text-slate-400 py-5 px-5 sm:px-8 text-xs border-t border-white/5">
-    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span data-i18n="footerLeft">© OQIMTEX · Qozon, tarmoq, kamera va elektrik</span>
-      <span class="text-slate-500" data-i18n="footerRight">24/7 Xizmat ko'rsatish</span>
+      <div>© 2026 oqimtex.uz. Barcha huquqlar himoyalangan.</div>
     </div>
   </footer>
 
-  </div>
+  <!-- Floating Helper Widget -->
+  <button type="button" onclick="openOrderModal('Tezkor yordam')" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium shadow-xl border border-slate-700/80 transition hover:-translate-y-0.5">
+    <span>Sizga yordam kerakmi?</span>
+    <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg>
+  </button>
 
-  <!-- Master Contact & Order Modal -->
-  <div id="masterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white dark:bg-[#102033] rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
-      <button id="closeMasterModal" type="button" class="cursor-pointer absolute top-4 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition" aria-label="Yopish">
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  <!-- Order / Consultation Modal -->
+  <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-navy-950/70 backdrop-blur-sm">
+    <div class="relative w-full max-w-md bg-white dark:bg-navy-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7">
+      <!-- Close button -->
+      <button type="button" onclick="closeOrderModal()" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Yopish">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
       </button>
 
-      <div class="mb-4 pr-8">
-        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-[#b4690e] dark:text-amber-400 text-[11px] font-bold mb-1.5" data-i18n="modalBadge">Tezkor ariza / Aloqa</span>
-        <h3 id="modalMasterName" class="text-xl font-extrabold text-[#0f2239] dark:text-white">Firdavs</h3>
-        <p id="modalMasterRole" class="text-sm font-bold text-[#ee9423]">2 konturli qozon</p>
+      <div id="modal-form-view">
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">Buyurtma qoldirish</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Ro'yxatdan o'tish shart emas — mutaxassisimiz tez orada bog'lanadi.</p>
+
+        <form id="order-form" class="space-y-4">
+          <div>
+            <label for="service-select" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Xizmat turi</label>
+            <select id="service-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option>2 konturli qozon</option>
+              <option>Tarmoq muhandisi</option>
+              <option>Videokuzatuv kameralari</option>
+              <option>Elektrik</option>
+              <option>Umumiy konsultatsiya</option>
+              <option>Tezkor yordam</option>
+              <option>Mutaxassis bilan bog'lanish</option>
+            </select>
+          </div>
+          <div>
+            <label for="client-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Ismingiz</label>
+            <input id="client-name" type="text" required placeholder="Masalan: Sardor" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="client-phone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Telefon raqamingiz</label>
+            <input id="client-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="client-msg" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Qisqacha izoh (ixtiyoriy)</label>
+            <textarea id="client-msg" rows="2" placeholder="Muammo yoki manzil haqida..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-600 text-white font-semibold text-sm shadow-lg shadow-teal-500/20 transition">
+            So'rov yuborish
+          </button>
+        </form>
       </div>
 
-      <div class="mb-4">
-        <a id="modalTgLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-semibold hover:bg-sky-100 transition">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-          <span data-i18n="directTgBtn">Masterga Telegramdan yozish</span>
-        </a>
-      </div>
-
-      <form id="testOrderForm" class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
-        <p class="text-xs font-semibold text-slate-600 dark:text-slate-300" data-i18n="modalFormTitle">Yoki Telegram bot orqali ariza qoldiring:</p>
-        <input id="clientName" type="text" required placeholder="Ismingiz" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ee9423]" />
-        <input id="clientPhone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ee9423]" />
-        <textarea id="clientNote" rows="2" placeholder="Muammo yoki xizmat haqida qisqacha..." class="w-full px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#ee9423]"></textarea>
-        <button id="submitOrderBtn" type="submit" class="cursor-pointer w-full py-2.5 rounded-lg bg-[#ee9423] hover:bg-[#d98216] text-slate-950 font-bold text-sm transition flex items-center justify-center gap-2">
-          <span data-i18n="modalSubmit">Arizani Telegram botga yuborish</span>
+      <!-- Success State -->
+      <div id="modal-success-view" class="hidden text-center py-6">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Arizangiz qabul qilindi!</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Mutaxassisimiz 15 daqiqa ichida siz bilan bog'lanadi.</p>
+        <button type="button" onclick="closeOrderModal()" class="px-6 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-navy-900 text-sm font-semibold transition">
+          Yopish
         </button>
-      </form>
+      </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-[#0f2239] text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-white/10">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toastText"></span>
-  </div>
-
   <script>
-    const TRANSLATIONS = {
-      uz: {
-        navServices: "Xizmatlar",
-        navContact: "Aloqa",
-        themeDay: "Kun",
-        themeNight: "Tun",
-        heroEyebrow: "QOZON · TARMOQ · KAMERA · ELEKTRIK",
-        heroTitle: "Qozon, tarmoq, videokuzatuv va elektrik xizmatlari",
-        heroSubtitle: "To'rtta asosiy yo'nalish. Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.",
-        servicesEyebrow: "XIZMATLAR",
-        servicesTitle: "To'rtta asosiy yo'nalish",
-        servicesSubtitle: "Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.",
-        s1Title: "2 konturli qozon",
-        s1Item1: "O'rnatish",
-        s1Item2: "Ta'mirlash va sozlash",
-        s1Item3: "Isitish va issiq suv tizimlari",
-        s1Item4: "Konditsioner o'rnatish",
-        s1Item5: "Konditsioner sozlash",
-        s2Title: "Tarmoq muhandisi",
-        s2Item1: "LAN va Wi-Fi tarmoqlari",
-        s2Item2: "Server va tarmoq jihozlarini sozlash",
-        s2Item3: "Kompyuter xizmati",
-        s2Item4: "Firewall sozlash",
-        s2Item5: "MikroTik sozlash",
-        s3Title: "Videokuzatuv kameralari",
-        s3Item1: "Kameralarni o'rnatish va sozlash",
-        s3Item2: "DVR/NVR yozuv tizimi",
-        s3Item3: "Telefondan masofadan ko'rish",
-        s3Item4: "Damafon",
-        s3Item5: "Yong'in xavfsizligi",
-        s3Item6: "Aqlli uy",
-        s4Title: "Elektrik",
-        s4Item1: "Montaj va o'rnatish ishlari",
-        s4Item2: "Ta'mirlash va diagnostika xizmatlari",
-        s4Item3: "Himoya va xavfsizlik tizimlari",
-        s4Item4: "Sanoat va tijorat obyektlari uchun xizmatlar",
-        m4Name: "Elektrik masteri",
-        contactEyebrow: "ALOQA",
-        contactTitle: "Masterlar bilan bog'lanish",
-        orderBtn: "Ariza",
-        footerLeft: "© OQIMTEX · Qozon, tarmoq, kamera va elektrik",
-        footerRight: "24/7 Xizmat ko'rsatish",
-        directTgBtn: "Masterga Telegramdan yozish",
-        modalBadge: "Tezkor ariza / Aloqa",
-        modalFormTitle: "Yoki Telegram bot orqali ariza qoldiring:",
-        modalSubmit: "Arizani Telegram botga yuborish",
-        sendingText: "Yuborilmoqda...",
-        placeholderName: "Ismingiz",
-        placeholderNote: "Muammo yoki xizmat haqida qisqacha...",
-        toastSent: "Ariza Telegram botga yuborildi: ",
-        toastLocalOnly: "Ariza saqlandi: ",
-        toastBotError: "Telegram botga yuborishda xatolik! Qaytadan urinib ko'ring."
-      },
-      ru: {
-        navServices: "Услуги",
-        navContact: "Контакты",
-        themeDay: "День",
-        themeNight: "Ночь",
-        heroEyebrow: "КОТЛЫ · СЕТИ · КАМЕРЫ · ЭЛЕКТРИКА",
-        heroTitle: "Услуги по котлам, сетям, видеонаблюдению и электрике",
-        heroSubtitle: "Четыре основных направления. Обращайтесь напрямую к мастеру своего дела.",
-        servicesEyebrow: "УСЛУГИ",
-        servicesTitle: "Четыре основных направления",
-        servicesSubtitle: "Обращайтесь напрямую к мастеру своего дела по каждому направлению.",
-        s1Title: "Двухконтурные котлы",
-        s1Item1: "Установка и монтаж",
-        s1Item2: "Ремонт и настройка",
-        s1Item3: "Системы отопления и горячей воды",
-        s1Item4: "Установка кондиционеров",
-        s1Item5: "Настройка кондиционеров",
-        s2Title: "Сетевой инженер",
-        s2Item1: "Сети LAN и Wi-Fi",
-        s2Item2: "Настройка серверов и оборудования",
-        s2Item3: "Компьютерный сервис",
-        s2Item4: "Настройка Firewall",
-        s2Item5: "Настройка MikroTik",
-        s3Title: "Камеры видеонаблюдения",
-        s3Item1: "Установка и настройка камер",
-        s3Item2: "Системы записи DVR/NVR",
-        s3Item3: "Удалённый просмотр с телефона",
-        s3Item4: "Домофон",
-        s3Item5: "Пожарная безопасность",
-        s3Item6: "Умный дом",
-        s4Title: "Электрик",
-        s4Item1: "Монтажные и установочные работы",
-        s4Item2: "Ремонт и диагностика",
-        s4Item3: "Системы защиты и безопасности",
-        s4Item4: "Услуги для промышленных и коммерческих объектов",
-        m4Name: "Мастер-электрик",
-        contactEyebrow: "КОНТАКТЫ",
-        contactTitle: "Связаться с мастерами",
-        orderBtn: "Заявка",
-        footerLeft: "© OQIMTEX · Котлы, сети, камеры и электрика",
-        footerRight: "Сервис 24/7",
-        directTgBtn: "Написать мастеру в Telegram",
-        modalBadge: "Быстрая заявка / Связь",
-        modalFormTitle: "Или оставьте заявку через Telegram бота:",
-        modalSubmit: "Отправить заявку в Telegram бот",
-        sendingText: "Отправка...",
-        placeholderName: "Ваше имя",
-        placeholderNote: "Кратко опишите проблему или услугу...",
-        toastSent: "Заявка отправлена в Telegram бот: ",
-        toastLocalOnly: "Заявка сохранена: ",
-        toastBotError: "Ошибка отправки в Telegram! Попробуйте снова."
-      },
-      en: {
-        navServices: "Services",
-        navContact: "Contact",
-        themeDay: "Day",
-        themeNight: "Night",
-        heroEyebrow: "BOILERS · NETWORK · CAMERAS · ELECTRICAL",
-        heroTitle: "Boiler, network, CCTV, and electrical services",
-        heroSubtitle: "Four main directions. Contact the right specialist directly.",
-        servicesEyebrow: "SERVICES",
-        servicesTitle: "Four main directions",
-        servicesSubtitle: "Connect directly with a dedicated specialist for each direction.",
-        s1Title: "2-circuit boilers",
-        s1Item1: "Installation",
-        s1Item2: "Repair and tuning",
-        s1Item3: "Heating and hot water systems",
-        s1Item4: "Air conditioner installation",
-        s1Item5: "Air conditioner tuning",
-        s2Title: "Network engineer",
-        s2Item1: "LAN and Wi-Fi networks",
-        s2Item2: "Server and network equipment setup",
-        s2Item3: "Computer service",
-        s2Item4: "Firewall configuration",
-        s2Item5: "MikroTik configuration",
-        s3Title: "CCTV cameras",
-        s3Item1: "Camera installation and setup",
-        s3Item2: "DVR/NVR recording systems",
-        s3Item3: "Remote viewing from phone",
-        s3Item4: "Intercom",
-        s3Item5: "Fire safety",
-        s3Item6: "Smart home",
-        s4Title: "Electrical",
-        s4Item1: "Installation and wiring works",
-        s4Item2: "Repair and diagnostics",
-        s4Item3: "Protection and safety systems",
-        s4Item4: "Industrial and commercial services",
-        m4Name: "Master Electrician",
-        contactEyebrow: "CONTACT",
-        contactTitle: "Get in touch with specialists",
-        orderBtn: "Request",
-        footerLeft: "© OQIMTEX · Boilers, network, CCTV & electrical",
-        footerRight: "24/7 Service",
-        directTgBtn: "Message specialist on Telegram",
-        modalBadge: "Quick request / Contact",
-        modalFormTitle: "Or submit a request via Telegram bot:",
-        modalSubmit: "Send request to Telegram bot",
-        sendingText: "Sending...",
-        placeholderName: "Your name",
-        placeholderNote: "Briefly describe the issue or service...",
-        toastSent: "Request sent to Telegram bot: ",
-        toastLocalOnly: "Request saved: ",
-        toastBotError: "Failed to send to Telegram! Please try again."
-      }
-    };
+    // ==========================================
+    // 1. Falling Snow Animation (HTML5 Canvas)
+    // ==========================================
+    const snowCanvas = document.getElementById('snow-canvas');
+    const ctx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+    const SNOW_COUNT = 95;
 
-    const WORKER_ENDPOINT = "https://oqimtex-bot.bekasad8038.workers.dev";
-
-    const MASTERS = {
-      firdavs: {
-        name: "Firdavs",
-        roleKey: "s1Title",
-        telegram: "https://t.me/Firdav_Sssss"
-      },
-      asadxoja: {
-        name: "Asadxo'ja",
-        roleKey: "s2Title",
-        telegram: "https://t.me/akkmalof"
-      },
-      asrorxoja: {
-        name: "Asrorxo'ja",
-        roleKey: "s3Title",
-        telegram: "https://t.me/asror_034"
-      },
-      elektrik: {
-        nameKey: "m4Name",
-        roleKey: "s4Title",
-        telegram: "https://t.me/oqimtex_uz"
-      }
-    };
-
-    let currentLang = "uz";
-    let isDark = false;
-    let activeMasterId = "firdavs";
-    let toastTimer = null;
-
-    async function sendToTelegramBot(payload) {
-      const response = await fetch(WORKER_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await response.json();
-      return { configured: true, ok: Boolean(data && data.ok) };
+    function resizeSnow() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
     }
 
-    function updateThemeUI() {
-      const htmlEl = document.documentElement;
-      const sunIcon = document.getElementById("sunIcon");
-      const moonIcon = document.getElementById("moonIcon");
-      const themeLabel = document.getElementById("themeLabel");
-      const dict = TRANSLATIONS[currentLang];
-
-      if (isDark) {
-        htmlEl.classList.add("dark");
-        if (sunIcon) sunIcon.classList.remove("hidden");
-        if (moonIcon) moonIcon.classList.add("hidden");
-        if (themeLabel) themeLabel.textContent = dict.themeDay;
-      } else {
-        htmlEl.classList.remove("dark");
-        if (sunIcon) sunIcon.classList.add("hidden");
-        if (moonIcon) moonIcon.classList.remove("hidden");
-        if (themeLabel) themeLabel.textContent = dict.themeNight;
+    function createSnowflakes() {
+      snowflakes = [];
+      for (let i = 0; i < SNOW_COUNT; i++) {
+        snowflakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: Math.random() * 2.8 + 1.1,
+          speedY: Math.random() * 1.1 + 0.45,
+          speedX: (Math.random() - 0.5) * 0.6,
+          opacity: Math.random() * 0.55 + 0.3,
+          swing: Math.random() * Math.PI * 2
+        });
       }
     }
 
-    function applyLanguage(lang) {
-      if (!TRANSLATIONS[lang]) return;
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      const dict = TRANSLATIONS[lang];
+    function animateSnow() {
+      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+      const isDark = document.documentElement.classList.contains('dark');
+      for (let i = 0; i < snowflakes.length; i++) {
+        const f = snowflakes[i];
+        f.swing += 0.01;
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.swing) * 0.3;
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) {
-          el.textContent = dict[key];
+        if (f.y > snowCanvas.height + 5) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
         }
-      });
+        if (f.x > snowCanvas.width + 5) f.x = -5;
+        if (f.x < -5) f.x = snowCanvas.width + 5;
 
-      const clientNameEl = document.getElementById("clientName");
-      const clientNoteEl = document.getElementById("clientNote");
-      if (clientNameEl) clientNameEl.placeholder = dict.placeholderName;
-      if (clientNoteEl) clientNoteEl.placeholder = dict.placeholderNote;
-
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        const isSelected = btn.getAttribute("data-lang") === lang;
-        if (isSelected) {
-          btn.classList.add("bg-[#ee9423]", "text-slate-950");
-          btn.classList.remove("text-slate-300", "hover:text-white");
-        } else {
-          btn.classList.remove("bg-[#ee9423]", "text-slate-950");
-          btn.classList.add("text-slate-300", "hover:text-white");
-        }
-      });
-
-      updateThemeUI();
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("toast");
-      const text = document.getElementById("toastText");
-      if (!toast || !text) return;
-      text.textContent = msg;
-      toast.classList.remove("hidden");
-      toast.classList.add("flex");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-        toast.classList.remove("flex");
-      }, 3000);
-    }
-
-    function openMasterModal(masterId) {
-      const m = MASTERS[masterId];
-      if (!m) return;
-      activeMasterId = masterId;
-      const dict = TRANSLATIONS[currentLang];
-      const roleText = dict[m.roleKey];
-      const masterName = m.nameKey ? dict[m.nameKey] : m.name;
-      document.getElementById("modalMasterName").textContent = masterName;
-      document.getElementById("modalMasterRole").textContent = roleText;
-      document.getElementById("modalTgLink").href = m.telegram;
-      const modal = document.getElementById("masterModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-    }
-
-    function closeMasterModal() {
-      const modal = document.getElementById("masterModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (c) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      applyLanguage("uz");
-
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          applyLanguage(btn.getAttribute("data-lang"));
-        });
-      });
-
-      const themeToggleBtn = document.getElementById("themeToggle");
-      if (themeToggleBtn) {
-        themeToggleBtn.addEventListener("click", () => {
-          isDark = !isDark;
-          updateThemeUI();
-        });
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        // Subtle blue-white tint so flakes are visible on both dark hero and light cards
+        ctx.fillStyle = isDark
+          ? `rgba(255, 255, 255, ${f.opacity})`
+          : `rgba(203, 213, 225, ${Math.min(f.opacity + 0.15, 0.85)})`;
+        ctx.fill();
       }
+      requestAnimationFrame(animateSnow);
+    }
 
-      document.querySelectorAll(".open-master-modal").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          openMasterModal(btn.getAttribute("data-master-id"));
+    window.addEventListener('resize', () => {
+      resizeSnow();
+    });
+
+    window.addEventListener('load', () => {
+      resizeSnow();
+      createSnowflakes();
+      animateSnow();
+    });
+
+    // ==========================================
+    // 2. Language Switcher (UI highlight)
+    // ==========================================
+    const langBtns = document.querySelectorAll('.lang-btn');
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        langBtns.forEach(b => {
+          b.classList.remove('bg-slate-700', 'text-white');
+          b.classList.add('text-slate-400');
         });
+        btn.classList.add('bg-slate-700', 'text-white');
+        btn.classList.remove('text-slate-400');
       });
+    });
 
-      const closeMasterBtn = document.getElementById("closeMasterModal");
-      if (closeMasterBtn) {
-        closeMasterBtn.addEventListener("click", closeMasterModal);
-      }
+    // ==========================================
+    // 4. Dark / Light Theme Toggle
+    // ==========================================
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeThumb = document.getElementById('theme-thumb');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeThumb.classList.toggle('translate-x-6', !isDark);
+      themeThumb.classList.toggle('translate-x-0', isDark);
+    });
 
-      const masterModalEl = document.getElementById("masterModal");
-      if (masterModalEl) {
-        masterModalEl.addEventListener("click", (e) => {
-          if (e.target.id === "masterModal") closeMasterModal();
-        });
-      }
+    // ==========================================
+    // 5. Order / Consultation Modal
+    // ==========================================
+    const modal = document.getElementById('order-modal');
+    const formView = document.getElementById('modal-form-view');
+    const successView = document.getElementById('modal-success-view');
+    const serviceSelect = document.getElementById('service-select');
+    const orderForm = document.getElementById('order-form');
 
-      const orderForm = document.getElementById("testOrderForm");
-      if (orderForm) {
-        orderForm.addEventListener("submit", async (e) => {
-          e.preventDefault();
-          const m = MASTERS[activeMasterId];
-          const dict = TRANSLATIONS[currentLang];
-          const submitBtn = document.getElementById("submitOrderBtn");
-          const masterName = m.nameKey ? dict[m.nameKey] : m.name;
-          const masterRole = dict[m.roleKey];
-          const clientName = escapeHtml(document.getElementById("clientName").value.trim());
-          const clientPhone = escapeHtml(document.getElementById("clientPhone").value.trim());
-          const note = escapeHtml(document.getElementById("clientNote").value.trim());
-          const now = new Date();
-          const time = now.toLocaleTimeString("uz-UZ", { hour: "2-digit", minute: "2-digit" });
-
-          const reqPayload = {
-            masterName,
-            masterRole,
-            clientName,
-            clientPhone,
-            note,
-            time
-          };
-
-          submitBtn.disabled = true;
-          submitBtn.textContent = dict.sendingText;
-
-          try {
-            const tgResult = await sendToTelegramBot(reqPayload);
-            e.target.reset();
-            closeMasterModal();
-
-            if (tgResult.ok) {
-              showToast(dict.toastSent + masterName);
-            } else {
-              showToast(dict.toastBotError);
-            }
-          } catch (err) {
-            e.target.reset();
-            closeMasterModal();
-            showToast(dict.toastBotError);
-          } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = `<span data-i18n="modalSubmit">${dict.modalSubmit}</span>`;
+    function openOrderModal(serviceName) {
+      formView.classList.remove('hidden');
+      successView.classList.add('hidden');
+      if (serviceName) {
+        for (let i = 0; i < serviceSelect.options.length; i++) {
+          if (serviceSelect.options[i].text === serviceName) {
+            serviceSelect.selectedIndex = i;
+            break;
           }
-        });
+        }
       }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      orderForm.reset();
+    }
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeOrderModal();
+    });
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formView.classList.add('hidden');
+      successView.classList.remove('hidden');
     });
   </script>
 </body>
