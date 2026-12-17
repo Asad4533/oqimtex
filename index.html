@@ -34,7 +34,6 @@
       font-family: 'Inter', system-ui, sans-serif;
     }
 
-    /* Animated Aurora Mesh Background for Hero */
     @keyframes auroraDrift1 {
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(45px, 25px) scale(1.18); }
@@ -56,7 +55,6 @@
     .light-blob-1 { animation: lightAuroraFloat 14s infinite ease-in-out; }
     .light-blob-2 { animation: lightAuroraFloat2 17s infinite ease-in-out; }
 
-    /* Modern 2026 Spatial Surface for White & Dark Sections */
     .bg-spatial-light {
       background-color: #f8fafc;
       background-image:
@@ -73,7 +71,6 @@
         linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
     }
 
-    /* Smooth card hover */
     .service-card, .shop-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
@@ -81,7 +78,16 @@
       transform: translateY(-6px);
     }
 
-    /* Pulsing green dot */
+    /* Subtle accent for featured card — stands out softly without breaking harmony */
+    .service-card-featured {
+      border-color: rgba(20, 184, 166, 0.42);
+      box-shadow: 0 10px 28px rgba(20, 184, 166, 0.10);
+    }
+    .dark .service-card-featured {
+      border-color: rgba(45, 212, 191, 0.35);
+      box-shadow: 0 10px 28px rgba(20, 184, 166, 0.12);
+    }
+
     @keyframes pulseDot {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.5; transform: scale(1.25); }
@@ -90,7 +96,6 @@
       animation: pulseDot 2s infinite ease-in-out;
     }
 
-    /* Full-screen falling snow canvas */
     #snow-canvas {
       position: fixed;
       inset: 0;
@@ -103,13 +108,11 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-teal-500 selection:text-white">
 
-  <!-- Full-screen Falling Snow Canvas -->
   <canvas id="snow-canvas"></canvas>
 
-  <!-- Header / Navigation Bar -->
+  <!-- Header -->
   <header class="sticky top-0 z-50 bg-navy-900/90 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Left: Logo -->
       <a href="#asosiy" class="flex items-center gap-3 shrink-0 group">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-teal-500/20 group-hover:scale-105 transition">
           <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -125,7 +128,6 @@
         </div>
       </a>
 
-      <!-- Center Nav Links (Desktop) -->
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#asosiy" class="hover:text-white transition" data-i18n="nav_home">Asosiy</a>
         <a href="#xizmatlar" class="hover:text-white transition" data-i18n="nav_services">Xizmatlar</a>
@@ -133,22 +135,18 @@
         <a href="#aloqa" class="hover:text-white transition" data-i18n="nav_contact">Aloqa</a>
       </nav>
 
-      <!-- Right Controls -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- 24/7 Active Badge -->
         <div class="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-medium">
           <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
           <span data-i18n="badge_247">24/7 faol</span>
         </div>
 
-        <!-- Language Switcher -->
         <div class="hidden sm:flex items-center bg-slate-800/70 rounded-full p-0.5 border border-slate-700/80 text-xs font-semibold">
           <button type="button" data-lang="UZ" class="lang-btn px-2.5 py-1 rounded-full bg-slate-700 text-white transition">UZ</button>
           <button type="button" data-lang="RU" class="lang-btn px-2.5 py-1 rounded-full text-slate-400 hover:text-white transition">RU</button>
           <button type="button" data-lang="EN" class="lang-btn px-2.5 py-1 rounded-full text-slate-400 hover:text-white transition">EN</button>
         </div>
 
-        <!-- Theme Toggle Switch -->
         <button id="theme-toggle" type="button" aria-label="Mavzuni o'zgartirish" class="relative w-11 h-6 rounded-full bg-slate-700 border border-slate-600 p-0.5 transition flex items-center shrink-0">
           <span id="theme-thumb" class="w-5 h-5 rounded-full bg-white shadow transform transition-transform duration-200 flex items-center justify-center translate-x-5">
             <svg class="w-3 h-3 text-amber-500" viewBox="0 0 24 24" fill="currentColor">
@@ -167,7 +165,6 @@
           </span>
         </button>
 
-        <!-- CTA Pill Button -->
         <button type="button" onclick="openOrderModal('Umumiy konsultatsiya')" class="px-3.5 sm:px-4 py-2 rounded-full bg-white text-navy-900 hover:bg-slate-100 font-semibold text-xs sm:text-sm shadow-sm transition whitespace-nowrap" data-i18n="btn_consult">
           Konsultatsiya olish
         </button>
@@ -175,35 +172,29 @@
     </div>
   </header>
 
-  <!-- Compact Hero Section with Live Neural Network & Aurora Animation -->
+  <!-- Hero Section -->
   <section id="asosiy" class="relative overflow-hidden bg-navy-950 text-white py-10 md:py-14 border-b border-slate-800/80">
-    <!-- Animated Aurora Orbs -->
     <div class="pointer-events-none absolute -top-20 left-1/4 w-96 h-96 bg-teal-500/25 rounded-full blur-3xl aurora-blob-1"></div>
     <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl aurora-blob-2"></div>
     <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-indigo-500/15 rounded-full blur-3xl"></div>
 
-    <!-- Interactive Constellation / Neural Network Canvas -->
     <canvas id="hero-network-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
 
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-      <!-- Category Pill Badge -->
       <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[11px] font-semibold tracking-widest uppercase mb-4" data-i18n="hero_pill">
         QOZON · TARMOQ · KAMERA · ELEKTRIK
       </div>
 
-      <!-- Main H1 -->
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white mb-3.5" data-i18n="hero_title">
         Qozon, tarmoq,
         <span class="bg-gradient-to-r from-cyan-300 via-teal-300 to-emerald-300 bg-clip-text text-transparent">videokuzatuv</span>
         va <span class="text-white">elektrik xizmatlari</span>
       </h1>
 
-      <!-- Subtitle -->
       <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed mb-6" data-i18n="hero_sub">
         To'rtta asosiy yo'nalish. Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.
       </p>
 
-      <!-- Action Buttons -->
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-5">
         <a href="#xizmatlar" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-white text-navy-900 hover:bg-slate-100 font-semibold text-sm shadow-lg shadow-white/10 transition" data-i18n="btn_choose">
           Xizmatni tanlash
@@ -213,7 +204,6 @@
         </button>
       </div>
 
-      <!-- Trust Badges -->
       <div class="inline-flex flex-wrap items-center justify-center gap-4 sm:gap-5 px-4 py-2 rounded-full bg-slate-900/60 backdrop-blur-md border border-slate-700/60 text-xs text-slate-300">
         <span class="inline-flex items-center gap-1.5">
           <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -232,9 +222,8 @@
     </div>
   </section>
 
-  <!-- Main Content Wrapper with Modern 2026 Ambient Mesh Background -->
+  <!-- Main Content -->
   <div class="relative overflow-hidden bg-spatial-light">
-    <!-- Soft Animated Ambient Glows Behind Light/Dark Cards -->
     <div class="pointer-events-none absolute top-10 -left-32 w-[500px] h-[500px] rounded-full bg-cyan-300/30 dark:bg-teal-500/15 blur-[100px] light-blob-1"></div>
     <div class="pointer-events-none absolute top-1/3 -right-32 w-[520px] h-[520px] rounded-full bg-amber-200/35 dark:bg-indigo-500/15 blur-[110px] light-blob-2"></div>
     <div class="pointer-events-none absolute bottom-10 left-1/4 w-[480px] h-[480px] rounded-full bg-violet-200/30 dark:bg-cyan-500/10 blur-[100px] light-blob-1"></div>
@@ -242,7 +231,6 @@
     <!-- Services Section -->
     <section id="xizmatlar" class="relative z-10 py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Heading -->
         <div class="text-center max-w-2xl mx-auto mb-10">
           <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold tracking-wider uppercase mb-3 backdrop-blur-sm" data-i18n="sec_services_pill">
             XIZMATLAR
@@ -255,7 +243,6 @@
           </p>
         </div>
 
-        <!-- 4-Column Service Cards Grid -->
         <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
 
           <!-- Card 1: 2 konturli qozon -->
@@ -284,13 +271,13 @@
               </div>
               <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4" data-i18n="s1_title">2 konturli qozon</h3>
               <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6 flex-1">
-                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i1">Konditsioner o'rnatish</span></li>
-                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i2">Konditsioner sozlash</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i1">Gaz qozonlarini o'rnatish</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i2">Qozonlarni tozalash va profilaktika</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i3">Ta'mirlash va sozlash</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i4">Isitish va issiq suv tizimlari</span></li>
               </ul>
               <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('2 konturli qozon')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-orange-400 hover:text-orange-600 dark:hover:text-orange-400 text-xs font-semibold transition inline-flex items-center gap-1.5">
+                <button type="button" onclick="openOrderModal('2 konturli qozon')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-orange-400 hover:text-orange-600 dark:hover:text-orange-400 text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
@@ -302,12 +289,8 @@
             </div>
           </article>
 
-          <!-- Card 2: Tarmoq muhandisi -->
-          <article class="service-card relative flex flex-col bg-white/85 dark:bg-navy-900/80 backdrop-blur-xl rounded-2xl border-2 border-teal-500 shadow-lg shadow-teal-500/15 hover:shadow-xl overflow-hidden">
-            <div class="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 dark:bg-navy-900/95 border border-teal-200 dark:border-teal-700 text-teal-600 dark:text-teal-300 text-[11px] font-semibold shadow-sm">
-              <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
-              <span data-i18n="badge_selected">Tanlangan</span>
-            </div>
+          <!-- Card 2: Tarmoq muhandisi (Balanced, subtle teal accent) -->
+          <article class="service-card service-card-featured flex flex-col bg-white/80 dark:bg-navy-900/75 backdrop-blur-xl rounded-2xl border overflow-hidden">
             <div class="relative h-40 bg-gradient-to-b from-teal-100/90 via-cyan-50/70 to-transparent dark:from-teal-950/60 dark:via-cyan-950/20 dark:to-transparent border-b border-teal-100/80 dark:border-slate-800/80 flex items-center justify-center p-4">
               <svg class="w-32 h-28 drop-shadow-md" viewBox="0 0 140 110" fill="none">
                 <rect x="24" y="18" width="44" height="68" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2"/>
@@ -346,8 +329,8 @@
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s2_i5">MikroTik sozlash</span></li>
               </ul>
               <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('Tarmoq muhandisi')" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-semibold shadow-md shadow-teal-500/20 transition inline-flex items-center gap-1.5">
-                  <span data-i18n="btn_call_spec">Mutaxassisni chaqirish</span> <span>→</span>
+                <button type="button" onclick="openOrderModal('Tarmoq muhandisi')" class="px-3.5 py-2 rounded-xl border border-teal-400/70 bg-teal-500/10 text-teal-700 dark:text-teal-300 hover:bg-teal-500 hover:text-white text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
                   <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -391,7 +374,7 @@
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s3_i6">Aqlli uy (Smart Home)</span></li>
               </ul>
               <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('Videokuzatuv kameralari')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 text-xs font-semibold transition inline-flex items-center gap-1.5">
+                <button type="button" onclick="openOrderModal('Videokuzatuv kameralari')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
@@ -434,7 +417,7 @@
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s4_i4">Sanoat va tijorat obyektlari</span></li>
               </ul>
               <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('Elektrik')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-400 text-xs font-semibold transition inline-flex items-center gap-1.5">
+                <button type="button" onclick="openOrderModal('Elektrik')" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-400 text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
@@ -449,7 +432,7 @@
       </div>
     </section>
 
-    <!-- Equipment Shop Section (#dokon) -->
+    <!-- Equipment Shop Section -->
     <section id="dokon" class="relative z-10 border-t border-slate-200/60 dark:border-slate-800/80 py-14 sm:py-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
@@ -464,7 +447,6 @@
           </p>
         </div>
 
-        <!-- Dynamic Shop Grid (Approved items rendered by JS) -->
         <div id="shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
@@ -492,7 +474,7 @@
     </svg>
   </button>
 
-  <!-- Order / Consultation Modal (Connected to Telegram Cloudflare Worker) -->
+  <!-- Order Modal -->
   <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
     <div class="relative w-full max-w-md bg-white dark:bg-navy-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7">
       <button type="button" onclick="closeOrderModal()" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Yopish">
@@ -528,7 +510,6 @@
         </form>
       </div>
 
-      <!-- Success State -->
       <div id="modal-success-view" class="hidden text-center py-6">
         <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
           <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -544,7 +525,7 @@
     </div>
   </div>
 
-  <!-- Hidden Admin Dashboard Modal (kept in code for future use) -->
+  <!-- Hidden Admin Dashboard Modal -->
   <div id="admin-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md">
     <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-navy-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8">
       <button type="button" onclick="closeAdminModal()" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
@@ -599,7 +580,7 @@
 
   <script>
     // ==========================================
-    // 1. Falling Snow Animation (Full Screen)
+    // 1. Falling Snow Animation
     // ==========================================
     const snowCanvas = document.getElementById('snow-canvas');
     const ctx = snowCanvas.getContext('2d');
@@ -648,7 +629,7 @@
     }
 
     // ==========================================
-    // 2. Hero Interactive Neural Network Canvas
+    // 2. Hero Neural Network Canvas
     // ==========================================
     const netCanvas = document.getElementById('hero-network-canvas');
     const nctx = netCanvas.getContext('2d');
@@ -731,6 +712,8 @@
     // ==========================================
     // 3. Full Working UZ | RU | EN Translations
     // ==========================================
+    let currentLang = 'UZ';
+
     const i18n = {
       UZ: {
         brand_sub: "Xizmatlar markazi",
@@ -743,16 +726,24 @@
         trust_time: "15+ daqiqada yetib borish", trust_rating: "mijozlar reytingi",
         sec_services_pill: "XIZMATLAR", sec_services_title: "To'rtta asosiy yo'nalish",
         sec_services_sub: "Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.",
-        badge_popular: "Mashhur", badge_selected: "Tanlangan", badge_guaranteed: "Kafolatlangan",
-        btn_order: "Buyurtma berish", btn_call_spec: "Mutaxassisni chaqirish",
+        badge_popular: "Mashhur", badge_guaranteed: "Kafolatlangan",
+        btn_order: "Buyurtma berish",
+        s1_title: "2 konturli qozon",
+        s1_i1: "Gaz qozonlarini o'rnatish", s1_i2: "Qozonlarni tozalash va profilaktika", s1_i3: "Ta'mirlash va sozlash", s1_i4: "Isitish va issiq suv tizimlari",
+        s2_title: "Tarmoq muhandisi",
+        s2_i1: "LAN va Wi-Fi tarmoqlari", s2_i2: "Server va tarmoq jihozlarini sozlash", s2_i3: "Kompyuter xizmati", s2_i4: "Firewall sozlash", s2_i5: "MikroTik sozlash",
+        s3_title: "Videokuzatuv kameralari",
+        s3_i1: "Kameralarni o'rnatish va sozlash", s3_i2: "DVR/NVR yozuv tizimi", s3_i3: "Telefondan masofadan ko'rish", s3_i4: "Domofon xizmatlari", s3_i5: "Yong'in xavfsizligi tizimi", s3_i6: "Aqlli uy (Smart Home)",
+        s4_title: "Elektrik",
+        s4_i1: "Montaj va o'rnatish ishlari", s4_i2: "Ta'mirlash va diagnostika", s4_i3: "Himoya va xavfsizlik tizimlari", s4_i4: "Sanoat va tijorat obyektlari",
         shop_pill: "JIHOZLAR DO'KONI", shop_title: "Kamera, qozon va tarmoq jihozlari",
         shop_sub: "Kafolatlangan asl uskunalar — yetkazib berish va o'rnatib berish xizmati bilan.",
         footer_brand: "OQIMTEX — Xizmatlar markazi", float_help: "Sizga yordam kerakmi?",
         modal_title: "Buyurtma qoldirish", modal_sub: "Ro'yxatdan o'tish shart emas — mutaxassisimiz tez orada bog'lanadi.",
         lbl_service: "Xizmat yoki jihoz", lbl_name: "Ismingiz", lbl_phone: "Telefon raqamingiz",
-        lbl_msg: "Qisqacha izoh (ixtiyoriy)", btn_send: "So'rov yuborish",
+        lbl_msg: "Qisqacha izoh (ixtiyoriy)", btn_send: "So'rov yuborish", btn_sending: "Yuborilmoqda...",
         success_title: "Arizangiz qabul qilindi!", success_sub: "Mutaxassisimiz 15 daqiqa ichida siz bilan bog'lanadi.",
-        btn_close: "Yopish"
+        btn_close: "Yopish", currency: "so'm"
       },
       RU: {
         brand_sub: "Сервисный центр",
@@ -765,16 +756,24 @@
         trust_time: "Выезд за 15+ минут", trust_rating: "рейтинг клиентов",
         sec_services_pill: "УСЛУГИ", sec_services_title: "Четыре основных направления",
         sec_services_sub: "Свяжитесь напрямую с опытным специалистом по каждому направлению.",
-        badge_popular: "Популярно", badge_selected: "Выбор клиентов", badge_guaranteed: "С гарантией",
-        btn_order: "Заказать", btn_call_spec: "Вызвать мастера",
+        badge_popular: "Популярно", badge_guaranteed: "С гарантией",
+        btn_order: "Заказать",
+        s1_title: "Двухконтурные котлы",
+        s1_i1: "Установка газовых котлов", s1_i2: "Чистка и профилактика котлов", s1_i3: "Ремонт и настройка", s1_i4: "Системы отопления и ГВС",
+        s2_title: "Сетевой инженер",
+        s2_i1: "Сети LAN и Wi-Fi", s2_i2: "Настройка серверов и оборудования", s2_i3: "Компьютерный сервис", s2_i4: "Настройка Firewall", s2_i5: "Настройка MikroTik",
+        s3_title: "Камеры видеонаблюдения",
+        s3_i1: "Установка и настройка камер", s3_i2: "Системы записи DVR/NVR", s3_i3: "Удалённый просмотр с телефона", s3_i4: "Услуги домофонии", s3_i5: "Пожарная сигнализация", s3_i6: "Умный дом (Smart Home)",
+        s4_title: "Электрик",
+        s4_i1: "Монтажные и установочные работы", s4_i2: "Ремонт и диагностика", s4_i3: "Системы защиты и безопасности", s4_i4: "Промышленные и коммерческие объекты",
         shop_pill: "МАГАЗИН ОБОРУДОВАНИЯ", shop_title: "Камеры, котлы и сетевое оборудование",
         shop_sub: "Оригинальная техника с гарантией — доставка и профессиональная установка.",
         footer_brand: "OQIMTEX — Сервисный центр", float_help: "Вам нужна помощь?",
         modal_title: "Оставить заявку", modal_sub: "Регистрация не требуется — специалист скоро свяжется с вами.",
         lbl_service: "Услуга или товар", lbl_name: "Ваше имя", lbl_phone: "Номер телефона",
-        lbl_msg: "Краткий комментарий", btn_send: "Отправить заявку",
+        lbl_msg: "Краткий комментарий", btn_send: "Отправить заявку", btn_sending: "Отправка...",
         success_title: "Заявка принята!", success_sub: "Наш специалист свяжется с вами в течение 15 минут.",
-        btn_close: "Закрыть"
+        btn_close: "Закрыть", currency: "сум"
       },
       EN: {
         brand_sub: "Service Center",
@@ -787,23 +786,32 @@
         trust_time: "15+ min arrival", trust_rating: "customer rating",
         sec_services_pill: "SERVICES", sec_services_title: "Four Core Directions",
         sec_services_sub: "Connect directly with a certified specialist in every direction.",
-        badge_popular: "Popular", badge_selected: "Recommended", badge_guaranteed: "Guaranteed",
-        btn_order: "Order Now", btn_call_spec: "Call Specialist",
+        badge_popular: "Popular", badge_guaranteed: "Guaranteed",
+        btn_order: "Order Now",
+        s1_title: "Dual-Circuit Boilers",
+        s1_i1: "Gas boiler installation", s1_i2: "Boiler cleaning & maintenance", s1_i3: "Repair and configuration", s1_i4: "Heating & hot water systems",
+        s2_title: "Network Engineer",
+        s2_i1: "LAN and Wi-Fi networks", s2_i2: "Server & network gear setup", s2_i3: "Computer service", s2_i4: "Firewall configuration", s2_i5: "MikroTik configuration",
+        s3_title: "CCTV Cameras",
+        s3_i1: "Camera installation & setup", s3_i2: "DVR/NVR recording systems", s3_i3: "Remote mobile viewing", s3_i4: "Intercom services", s3_i5: "Fire safety systems", s3_i6: "Smart Home solutions",
+        s4_title: "Electrician",
+        s4_i1: "Installation & wiring works", s4_i2: "Repair and diagnostics", s4_i3: "Protection & safety systems", s4_i4: "Industrial & commercial sites",
         shop_pill: "EQUIPMENT SHOP", shop_title: "Cameras, Boilers & Network Gear",
         shop_sub: "Genuine warranted equipment with delivery and professional installation.",
         footer_brand: "OQIMTEX — Service Center", float_help: "Need help?",
         modal_title: "Leave a Request", modal_sub: "No registration required — our specialist will contact you shortly.",
         lbl_service: "Service or item", lbl_name: "Your Name", lbl_phone: "Phone Number",
-        lbl_msg: "Short note (optional)", btn_send: "Send Request",
+        lbl_msg: "Short note (optional)", btn_send: "Send Request", btn_sending: "Sending...",
         success_title: "Request Received!", success_sub: "Our specialist will contact you within 15 minutes.",
-        btn_close: "Close"
+        btn_close: "Close", currency: "UZS"
       }
     };
 
     const langBtns = document.querySelectorAll('.lang-btn');
     langBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const lang = btn.dataset.lang;
+        currentLang = btn.dataset.lang;
+        document.documentElement.lang = currentLang.toLowerCase();
         langBtns.forEach(b => {
           b.classList.remove('bg-slate-700', 'text-white');
           b.classList.add('text-slate-400');
@@ -812,8 +820,11 @@
         btn.classList.remove('text-slate-400');
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.getAttribute('data-i18n');
-          if (i18n[lang] && i18n[lang][key]) el.innerHTML = i18n[lang][key];
+          if (i18n[currentLang] && i18n[currentLang][key]) {
+            el.innerHTML = i18n[currentLang][key];
+          }
         });
+        renderShop();
       });
     });
 
@@ -829,42 +840,100 @@
     });
 
     // ==========================================
-    // 5. Equipment Shop & Hidden Admin Logic
+    // 5. Equipment Shop (Multi-language) & Admin
     // ==========================================
     const defaultProducts = [
-      { id: 1, name: "2 konturli gaz qozoni (Baxi / Navien)", cat: "ISITISH TIZIMI", price: "6 450 000 so'm", desc: "24 kVt · 240 m² gacha · Avtomatik himoya va 2 yil kafolat", status: "approved" },
-      { id: 2, name: "IP Videokuzatuv kamerasi (4MP, PoE)", cat: "VIDEOKUZATUV", price: "580 000 so'm", desc: "Tungi ko'rish 30m · IP67 namlikdan himoya · Ovoz yozish", status: "approved" },
-      { id: 3, name: "Wi-Fi / MikroTik Router", cat: "TARMOQ USKUNALARI", price: "890 000 so'm", desc: "Dual-Band 2.4/5 GHz · Gigabit portlar · Barqaror signal", status: "approved" },
-      { id: 4, name: "NVR yozuv qurilmasi (8 kanalli)", cat: "VIDEOKUZATUV", price: "1 250 000 so'm", desc: "8 ta IP kamera · HDMI 4K · Telefondan onlayn kuzatish", status: "approved" },
-      { id: 5, name: "Avtomatik o'chirgich va elektrik shiti", cat: "ELEKTRIKA", price: "740 000 so'm", desc: "12 modulli boks · UZO himoya · Qisqa tutashuvga qarshi", status: "approved" },
-      { id: 6, name: "Smart Home / Domofon to'plami", cat: "AQLLI UY", price: "1 690 000 so'm", desc: "7\" sensor ekran · Wi-Fi orqali boshqaruv · HD videoqo'ng'iroq", status: "approved" }
+      {
+        id: 1,
+        name: { UZ: "2 konturli gaz qozoni (Baxi / Navien)", RU: "Двухконтурный газовый котёл (Baxi / Navien)", EN: "Dual-Circuit Gas Boiler (Baxi / Navien)" },
+        cat: { UZ: "ISITISH TIZIMI", RU: "ОТОПЛЕНИЕ", EN: "HEATING SYSTEM" },
+        priceNum: "6 450 000",
+        desc: { UZ: "24 kVt · 240 m² gacha · Avtomatik himoya va 2 yil kafolat", RU: "24 кВт · до 240 м² · Автозащита и гарантия 2 года", EN: "24 kW · up to 240 m² · Auto protection & 2-year warranty" },
+        status: "approved"
+      },
+      {
+        id: 2,
+        name: { UZ: "IP Videokuzatuv kamerasi (4MP, PoE)", RU: "IP-камера видеонаблюдения (4MP, PoE)", EN: "IP CCTV Camera (4MP, PoE)" },
+        cat: { UZ: "VIDEOKUZATUV", RU: "ВИДЕОНАБЛЮДЕНИЕ", EN: "CCTV" },
+        priceNum: "580 000",
+        desc: { UZ: "Tungi ko'rish 30m · IP67 namlikdan himoya · Ovoz yozish", RU: "Ночное видение 30м · Защита IP67 · Запись звука", EN: "30m night vision · IP67 weatherproof · Audio recording" },
+        status: "approved"
+      },
+      {
+        id: 3,
+        name: { UZ: "Wi-Fi / MikroTik Router", RU: "Роутер Wi-Fi / MikroTik", EN: "Wi-Fi / MikroTik Router" },
+        cat: { UZ: "TARMOQ USKUNALARI", RU: "СЕТЕВОЕ ОБОРУДОВАНИЕ", EN: "NETWORK GEAR" },
+        priceNum: "890 000",
+        desc: { UZ: "Dual-Band 2.4/5 GHz · Gigabit portlar · Barqaror signal", RU: "Dual-Band 2.4/5 ГГц · Гигабитные порты · Стабильный сигнал", EN: "Dual-Band 2.4/5 GHz · Gigabit ports · Stable signal" },
+        status: "approved"
+      },
+      {
+        id: 4,
+        name: { UZ: "NVR yozuv qurilmasi (8 kanalli)", RU: "Видеорегистратор NVR (8 каналов)", EN: "NVR Recorder (8-Channel)" },
+        cat: { UZ: "VIDEOKUZATUV", RU: "ВИДЕОНАБЛЮДЕНИЕ", EN: "CCTV" },
+        priceNum: "1 250 000",
+        desc: { UZ: "8 ta IP kamera · HDMI 4K · Telefondan onlayn kuzatish", RU: "8 IP-камер · HDMI 4K · Онлайн-просмотр с телефона", EN: "8 IP cameras · HDMI 4K · Live mobile viewing" },
+        status: "approved"
+      },
+      {
+        id: 5,
+        name: { UZ: "Avtomatik o'chirgich va elektrik shiti", RU: "Автоматический выключатель и электрощит", EN: "Circuit Breaker & Electrical Panel" },
+        cat: { UZ: "ELEKTRIKA", RU: "ЭЛЕКТРИКА", EN: "ELECTRICAL" },
+        priceNum: "740 000",
+        desc: { UZ: "12 modulli boks · UZO himoya · Qisqa tutashuvga qarshi", RU: "Бокс на 12 модулей · УЗО защита · От короткого замыкания", EN: "12-module box · RCD protection · Short-circuit guard" },
+        status: "approved"
+      },
+      {
+        id: 6,
+        name: { UZ: "Smart Home / Domofon to'plami", RU: "Комплект Smart Home / Домофон", EN: "Smart Home / Intercom Kit" },
+        cat: { UZ: "AQLLI UY", RU: "УМНЫЙ ДОМ", EN: "SMART HOME" },
+        priceNum: "1 690 000",
+        desc: { UZ: "7\" sensor ekran · Wi-Fi orqali boshqaruv · HD videoqo'ng'iroq", RU: "Сенсорный экран 7\" · Управление по Wi-Fi · HD видеозвонок", EN: "7\" touch screen · Wi-Fi control · HD video call" },
+        status: "approved"
+      }
     ];
 
-    let products = JSON.parse(localStorage.getItem('oqimtex_products')) || defaultProducts;
+    let products = JSON.parse(localStorage.getItem('oqimtex_products_v2')) || defaultProducts;
     let currentRole = null;
 
+    function getField(val) {
+      if (typeof val === 'object' && val !== null) {
+        return val[currentLang] || val.UZ || '';
+      }
+      return val || '';
+    }
+
     function saveProducts() {
-      localStorage.setItem('oqimtex_products', JSON.stringify(products));
+      localStorage.setItem('oqimtex_products_v2', JSON.stringify(products));
     }
 
     function renderShop() {
       const grid = document.getElementById('shop-grid');
       const approved = products.filter(p => p.status === 'approved');
-      grid.innerHTML = approved.map(p => `
-        <div class="shop-card flex flex-col bg-white/80 dark:bg-navy-900/75 backdrop-blur-xl rounded-2xl border border-white/80 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-          <div class="h-24 bg-gradient-to-br from-slate-100/90 to-white/60 dark:from-slate-800/80 dark:to-navy-900/40 flex items-center justify-center border-b border-slate-200/60 dark:border-slate-800/80">
-            <span class="px-3 py-1 rounded-full bg-white/90 dark:bg-navy-950/70 text-[11px] font-bold tracking-wider text-teal-600 dark:text-teal-400 shadow-sm">${p.cat}</span>
-          </div>
-          <div class="p-5 flex flex-col flex-1">
-            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">${p.name}</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-5 flex-1">${p.desc}</p>
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/60 dark:border-slate-800">
-              <span class="text-base font-extrabold text-slate-900 dark:text-white">${p.price}</span>
-              <button type="button" onclick="openOrderModal('${p.name.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-semibold transition">Buyurtma berish</button>
+      const currency = i18n[currentLang].currency;
+      const btnText = i18n[currentLang].btn_order;
+
+      grid.innerHTML = approved.map(p => {
+        const name = getField(p.name);
+        const cat = getField(p.cat);
+        const desc = getField(p.desc);
+        const priceDisplay = p.priceNum ? `${p.priceNum} ${currency}` : p.price;
+        return `
+          <div class="shop-card flex flex-col bg-white/80 dark:bg-navy-900/75 backdrop-blur-xl rounded-2xl border border-white/80 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
+            <div class="h-24 bg-gradient-to-br from-slate-100/90 to-white/60 dark:from-slate-800/80 dark:to-navy-900/40 flex items-center justify-center border-b border-slate-200/60 dark:border-slate-800/80">
+              <span class="px-3 py-1 rounded-full bg-white/90 dark:bg-navy-950/70 text-[11px] font-bold tracking-wider text-teal-600 dark:text-teal-400 shadow-sm">${cat}</span>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">${name}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-5 flex-1">${desc}</p>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/60 dark:border-slate-800">
+                <span class="text-base font-extrabold text-slate-900 dark:text-white">${priceDisplay}</span>
+                <button type="button" onclick="openOrderModal('${name.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-semibold transition whitespace-nowrap">${btnText}</button>
+              </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function openAdminModal() {
@@ -923,8 +992,8 @@
         }
         return `
           <tr>
-            <td class="py-2.5 pr-3 font-medium text-slate-900 dark:text-white">${p.name}<div class="text-[11px] text-slate-400">${p.cat}</div></td>
-            <td class="py-2.5 pr-3 whitespace-nowrap">${p.price}</td>
+            <td class="py-2.5 pr-3 font-medium text-slate-900 dark:text-white">${getField(p.name)}<div class="text-[11px] text-slate-400">${getField(p.cat)}</div></td>
+            <td class="py-2.5 pr-3 whitespace-nowrap">${p.priceNum || p.price}</td>
             <td class="py-2.5 pr-3">${statusBadge}</td>
             <td class="py-2.5 text-right whitespace-nowrap">${actions}</td>
           </tr>
@@ -959,7 +1028,7 @@
     }
 
     // ==========================================
-    // 6. Order / Consultation Modal + Telegram Bot
+    // 6. Order Modal + Telegram Worker (Exact Keys)
     // ==========================================
     const modal = document.getElementById('order-modal');
     const formView = document.getElementById('modal-form-view');
@@ -990,13 +1059,23 @@
       e.preventDefault();
       const btn = document.getElementById('order-submit-btn');
       btn.disabled = true;
-      btn.textContent = 'Yuborilmoqda...';
+      btn.textContent = i18n[currentLang].btn_sending;
 
+      const selectedService = serviceSelect.value.trim();
+      const nowTime = new Date().toLocaleTimeString('uz-UZ', {
+        timeZone: 'Asia/Tashkent',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      // Exact keys expected by your Cloudflare Worker
       const payload = {
-        service: serviceSelect.value,
-        name: document.getElementById('client-name').value.trim(),
-        phone: document.getElementById('client-phone').value.trim(),
-        message: document.getElementById('client-msg').value.trim()
+        masterName: selectedService,
+        masterRole: selectedService,
+        clientName: document.getElementById('client-name').value.trim(),
+        clientPhone: document.getElementById('client-phone').value.trim(),
+        note: document.getElementById('client-msg').value.trim() || "Ko'rsatilmagan",
+        time: nowTime
       };
 
       try {
@@ -1010,7 +1089,7 @@
       }
 
       btn.disabled = false;
-      btn.textContent = "So'rov yuborish";
+      btn.textContent = i18n[currentLang].btn_send;
       formView.classList.add('hidden');
       successView.classList.remove('hidden');
     });
