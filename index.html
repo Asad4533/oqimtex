@@ -4,14 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OQIMTEX — Xizmatlar markazi</title>
-  <!-- OQIMTEX Favicon (brauzer vkladkasi ikonkasi) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%232dd4bf' stroke-width='4' stroke-dasharray='118 45' transform='rotate(135 32 32)'/%3E%3Cpath d='M35 16L22 34h10l-3 14 13-18H32z' fill='%232dd4bf'/%3E%3Cpath d='M42 18a10 10 0 0 1 8 8' fill='none' stroke='%232dd4bf' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M42 12a16 10 0 0 1 14 14' fill='none' stroke='%232dd4bf' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0b1220" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -83,7 +80,7 @@
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      opacity: 0.12;
+      opacity: 0.13;
     }
     .dark .worker-bg-anim {
       opacity: 0.09;
@@ -117,20 +114,33 @@
     }
     button:not(#theme-toggle):not(.lang-btn):hover,
     a[href^="#"]:hover {
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.28);
       backdrop-filter: blur(14px) saturate(165%);
       -webkit-backdrop-filter: blur(14px) saturate(165%);
-      border-color: rgba(255, 255, 255, 0.65);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.75);
       transform: translateY(-1px);
     }
-    .bg-spatial-light button:not(#theme-toggle):not(.lang-btn):not(.help-fab):hover,
-    .bg-spatial-light a[href^="#"]:hover {
-      color: #0f172a;
+
+    .glass-buy-btn {
+      background: rgba(20, 184, 166, 0.18);
+      color: #0f766e;
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
     }
-    .dark .bg-spatial-light button:not(#theme-toggle):not(.lang-btn):not(.help-fab):hover,
-    .dark .bg-spatial-light a[href^="#"]:hover {
-      color: #ffffff;
+    .dark .glass-buy-btn {
+      background: rgba(45, 212, 191, 0.16);
+      color: #5eead4;
+      border-color: rgba(45, 212, 191, 0.35);
+    }
+    .glass-buy-btn:hover {
+      background: rgba(20, 184, 166, 0.32) !important;
+      color: #042f2e !important;
+    }
+    .dark .glass-buy-btn:hover {
+      background: rgba(45, 212, 191, 0.28) !important;
+      color: #ffffff !important;
     }
 
     /* Kichik dumaloq yordam tugmasi */
@@ -139,8 +149,8 @@
       right: 20px;
       bottom: 20px;
       z-index: 40;
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
@@ -148,7 +158,7 @@
       gap: 0;
       padding: 0;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.68);
       color: #0f172a;
       border: 1px solid rgba(15, 23, 42, 0.14);
       backdrop-filter: blur(14px) saturate(160%);
@@ -157,7 +167,7 @@
       transition: width 0.28s ease, padding 0.28s ease, gap 0.28s ease, background 0.25s ease, transform 0.2s ease;
     }
     .dark .help-fab {
-      background: rgba(11, 21, 40, 0.78);
+      background: rgba(11, 21, 40, 0.72);
       color: #ffffff;
       border-color: rgba(148, 163, 184, 0.35);
     }
@@ -166,24 +176,24 @@
       opacity: 0;
       white-space: nowrap;
       overflow: hidden;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       transition: max-width 0.28s ease, opacity 0.2s ease;
     }
     .help-fab:hover,
     .help-fab:focus-visible {
       width: auto;
-      padding: 0 18px;
+      padding: 0 16px;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.86);
     }
     .dark .help-fab:hover,
     .dark .help-fab:focus-visible {
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.9);
     }
     .help-fab:hover .help-label,
     .help-fab:focus-visible .help-label {
-      max-width: 220px;
+      max-width: 210px;
       opacity: 1;
     }
 
@@ -226,7 +236,7 @@
   <canvas id="snow-canvas"></canvas>
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-navy-900/90 backdrop-blur-md border-b border-slate-800/80">
+  <header class="sticky top-0 z-50 bg-navy-900/85 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#asosiy" class="flex items-center gap-3 shrink-0 group">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-teal-500/20 group-hover:scale-105 transition">
@@ -256,10 +266,11 @@
           <span data-i18n="badge_247">24/7 faol</span>
         </div>
 
-        <div class="hidden sm:flex items-center bg-slate-800/70 rounded-full p-0.5 border border-slate-700/80 text-xs font-semibold">
-          <button type="button" data-lang="UZ" class="lang-btn px-2.5 py-1 rounded-full bg-slate-700 text-white transition">UZ</button>
-          <button type="button" data-lang="RU" class="lang-btn px-2.5 py-1 rounded-full text-slate-400 hover:text-white transition">RU</button>
-          <button type="button" data-lang="EN" class="lang-btn px-2.5 py-1 rounded-full text-slate-400 hover:text-white transition">EN</button>
+        <!-- Kichik til tanlash tugmalari -->
+        <div class="hidden sm:flex items-center bg-slate-800/60 backdrop-blur-md rounded-full p-0.5 border border-slate-700/70 text-[10px] font-semibold">
+          <button type="button" data-lang="UZ" class="lang-btn px-1.5 py-0.5 rounded-full bg-slate-700 text-white transition">UZ</button>
+          <button type="button" data-lang="RU" class="lang-btn px-1.5 py-0.5 rounded-full text-slate-400 hover:text-white transition">RU</button>
+          <button type="button" data-lang="EN" class="lang-btn px-1.5 py-0.5 rounded-full text-slate-400 hover:text-white transition">EN</button>
         </div>
 
         <button id="theme-toggle" type="button" aria-label="Mavzuni o'zgartirish" class="relative w-11 h-6 rounded-full bg-slate-700 border border-slate-600 p-0.5 transition flex items-center shrink-0">
@@ -280,7 +291,7 @@
           </span>
         </button>
 
-        <button type="button" onclick="openOrderModal('Umumiy konsultatsiya')" class="px-3.5 sm:px-4 py-2 rounded-full bg-white text-navy-900 hover:bg-slate-100 font-semibold text-xs sm:text-sm shadow-sm transition whitespace-nowrap" data-i18n="btn_consult">
+        <button type="button" onclick="openOrderModal('Umumiy konsultatsiya')" class="px-3.5 sm:px-4 py-2 rounded-full bg-white/90 text-navy-900 hover:bg-white font-semibold text-xs sm:text-sm shadow-sm transition whitespace-nowrap" data-i18n="btn_consult">
           Konsultatsiya olish
         </button>
       </div>
@@ -381,8 +392,8 @@
         <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
 
           <!-- Card 1: 2 konturli qozon -->
-          <article class="service-card flex flex-col bg-white/80 dark:bg-navy-900/75 backdrop-blur-xl rounded-2xl border border-white/80 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-            <div class="relative h-40 bg-gradient-to-b from-orange-100/90 via-amber-50/70 to-transparent dark:from-orange-950/50 dark:via-amber-950/20 dark:to-transparent border-b border-orange-100/80 dark:border-slate-800/80 flex items-center justify-center p-4">
+          <article class="service-card flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border border-white/75 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
+            <div class="relative h-40 bg-gradient-to-b from-orange-100/75 via-amber-50/50 to-transparent dark:from-orange-950/45 dark:via-amber-950/20 dark:to-transparent border-b border-orange-100/70 dark:border-slate-800/80 flex items-center justify-center p-4">
               <svg class="w-28 h-28 drop-shadow-md" viewBox="0 0 120 120" fill="none">
                 <rect x="28" y="14" width="64" height="86" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5"/>
                 <rect x="36" y="24" width="48" height="44" rx="6" fill="#FFEDD5" stroke="#FB923C" stroke-width="1.5"/>
@@ -402,7 +413,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
                   </svg>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[11px] font-semibold" data-i18n="badge_popular">Mashhur</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100/90 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[11px] font-semibold" data-i18n="badge_popular">Mashhur</span>
               </div>
               <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4" data-i18n="s1_title">2 konturli qozon</h3>
               <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6 flex-1">
@@ -425,8 +436,8 @@
           </article>
 
           <!-- Card 2: Tarmoq muhandisi -->
-          <article class="service-card service-card-featured flex flex-col bg-white/80 dark:bg-navy-900/75 backdrop-blur-xl rounded-2xl border overflow-hidden">
-            <div class="relative h-40 bg-gradient-to-b from-teal-100/90 via-cyan-50/70 to-transparent dark:from-teal-950/60 dark:via-cyan-950/20 dark:to-transparent border-b border-teal-100/80 dark:border-slate-800/80 flex items-center justify-center p-4">
+          <article class="service-card service-card-featured flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border overflow-hidden">
+            <div class="relative h-40 bg-gradient-to-b from-teal-100/75 via-cyan-50/50 to-transparent dark:from-teal-950/55 dark:via-cyan-950/20 dark:to-transparent border-b border-teal-100/70 dark:border-slate-800/80 flex items-center justify-center p-4">
               <svg class="w-32 h-28 drop-shadow-md" viewBox="0 0 140 110" fill="none">
                 <rect x="24" y="18" width="44" height="68" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2"/>
                 <rect x="30" y="26" width="32" height="10" rx="2" fill="#475569"/>
@@ -453,7 +464,7 @@
                     <path d="M10.5 7.2L6.5 15.8M13.5 7.2l4 8.6M7.5 18h9"/>
                   </svg>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 text-[11px] font-semibold" data-i18n="badge_guaranteed">Kafolatlangan</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-50/90 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 text-[11px] font-semibold" data-i18n="badge_guaranteed">Kafolatlangan</span>
               </div>
               <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4" data-i18n="s2_title">Tarmoq muhandisi</h3>
               <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 mb-6 flex-1">
@@ -464,7 +475,7 @@
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s2_i5">MikroTik sozlash</span></li>
               </ul>
               <div class="pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('Tarmoq muhandisi')" class="px-3.5 py-2 rounded-xl border border-teal-400/70 bg-teal-500/10 text-teal-700 dark:text-teal-300 hover:bg-teal-500 hover:text-white text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+                <button type="button" onclick="openOrderModal('Tarmoq muhandisi')" class="glass-buy-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
@@ -477,8 +488,8 @@
           </article>
 
           <!-- Card 3: Videokuzatuv kameralari -->
-          <article class="service-card flex flex-col bg-white/80 dark:bg-navy-900/75 backdrop-blur-xl rounded-2xl border border-white/80 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-            <div class="relative h-40 bg-gradient-to-b from-blue-100/90 via-sky-50/70 to-transparent dark:from-blue-950/50 dark:via-sky-950/20 dark:to-transparent border-b border-blue-100/80 dark:border-slate-800/80 flex items-center justify-center p-4">
+          <article class="service-card flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border border-white/75 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
+            <div class="relative h-40 bg-gradient-to-b from-blue-100/75 via-sky-50/50 to-transparent dark:from-blue-950/45 dark:via-sky-950/20 dark:to-transparent border-b border-blue-100/70 dark:border-slate-800/80 flex items-center justify-center p-4">
               <svg class="w-32 h-28 drop-shadow-md" viewBox="0 0 140 110" fill="none">
                 <rect x="98" y="34" width="12" height="44" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
                 <path d="M74 68 L98 58 L98 66 L76 76 Z" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
@@ -522,8 +533,8 @@
           </article>
 
           <!-- Card 4: Elektrik -->
-          <article class="service-card flex flex-col bg-white/80 dark:bg-navy-900/75 backdrop-blur-xl rounded-2xl border border-white/80 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-            <div class="relative h-40 bg-gradient-to-b from-purple-100/90 via-violet-50/70 to-transparent dark:from-purple-950/50 dark:via-violet-950/20 dark:to-transparent border-b border-purple-100/80 dark:border-slate-800/80 flex items-center justify-center p-4">
+          <article class="service-card flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border border-white/75 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
+            <div class="relative h-40 bg-gradient-to-b from-purple-100/75 via-violet-50/50 to-transparent dark:from-purple-950/45 dark:via-violet-950/20 dark:to-transparent border-b border-purple-100/70 dark:border-slate-800/80 flex items-center justify-center p-4">
               <svg class="w-28 h-28 drop-shadow-md" viewBox="0 0 120 120" fill="none">
                 <rect x="24" y="18" width="72" height="84" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
                 <rect x="34" y="28" width="52" height="64" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
@@ -977,9 +988,45 @@
     // ==========================================
     // 5. Equipment Shop (Multi-language) & Admin
     // ==========================================
+    const shopVisuals = {
+      heating: `
+        <svg class="w-10 h-10 text-orange-500" viewBox="0 0 64 64" fill="none">
+          <rect x="16" y="8" width="32" height="48" rx="6" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M32 20c0 0-7 7-7 12a7 7 0 0 0 14 0c0-5-7-12-7-12Z" fill="#f97316"/>
+          <rect x="22" y="45" width="20" height="5" rx="2" fill="currentColor" fill-opacity="0.35"/>
+        </svg>`,
+      cctv: `
+        <svg class="w-11 h-10 text-blue-500" viewBox="0 0 64 64" fill="none">
+          <path d="M44 36l12-5v14l-12-5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <rect x="10" y="22" width="34" height="20" rx="5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="20" cy="32" r="4.5" fill="#3b82f6"/>
+          <circle cx="37" cy="28" r="2" fill="#ef4444"/>
+        </svg>`,
+      network: `
+        <svg class="w-11 h-10 text-teal-500" viewBox="0 0 64 64" fill="none">
+          <path d="M22 25V13M42 25V15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="10" y="25" width="44" height="17" rx="5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="20" cy="33.5" r="2.2" fill="#14b8a6"/>
+          <circle cx="28" cy="33.5" r="2.2" fill="#38bdf8"/>
+          <circle cx="36" cy="33.5" r="2.2" fill="#22c55e"/>
+        </svg>`,
+      electrical: `
+        <svg class="w-10 h-10 text-purple-600 dark:text-purple-400" viewBox="0 0 64 64" fill="none">
+          <rect x="14" y="10" width="36" height="44" rx="5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M35 20L24 35h7l-2 11 11-15h-7z" fill="#9333ea"/>
+        </svg>`,
+      smart: `
+        <svg class="w-10 h-10 text-cyan-600 dark:text-cyan-400" viewBox="0 0 64 64" fill="none">
+          <rect x="12" y="13" width="40" height="32" rx="5" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="2.4"/>
+          <circle cx="32" cy="29" r="6" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M24 51h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>`
+    };
+
     const defaultProducts = [
       {
         id: 1,
+        visual: "heating",
         name: { UZ: "2 konturli gaz qozoni (Baxi / Navien)", RU: "Двухконтурный газовый котёл (Baxi / Navien)", EN: "Dual-Circuit Gas Boiler (Baxi / Navien)" },
         cat: { UZ: "ISITISH TIZIMI", RU: "ОТОПЛЕНИЕ", EN: "HEATING SYSTEM" },
         priceNum: "6 450 000",
@@ -988,6 +1035,7 @@
       },
       {
         id: 2,
+        visual: "cctv",
         name: { UZ: "IP Videokuzatuv kamerasi (4MP, PoE)", RU: "IP-камера видеонаблюдения (4MP, PoE)", EN: "IP CCTV Camera (4MP, PoE)" },
         cat: { UZ: "VIDEOKUZATUV", RU: "ВИДЕОНАБЛЮДЕНИЕ", EN: "CCTV" },
         priceNum: "580 000",
@@ -996,6 +1044,7 @@
       },
       {
         id: 3,
+        visual: "network",
         name: { UZ: "Wi-Fi / MikroTik Router", RU: "Роутер Wi-Fi / MikroTik", EN: "Wi-Fi / MikroTik Router" },
         cat: { UZ: "TARMOQ USKUNALARI", RU: "СЕТЕВОЕ ОБОРУДОВАНИЕ", EN: "NETWORK GEAR" },
         priceNum: "890 000",
@@ -1004,6 +1053,7 @@
       },
       {
         id: 4,
+        visual: "cctv",
         name: { UZ: "NVR yozuv qurilmasi (8 kanalli)", RU: "Видеорегистратор NVR (8 каналов)", EN: "NVR Recorder (8-Channel)" },
         cat: { UZ: "VIDEOKUZATUV", RU: "ВИДЕОНАБЛЮДЕНИЕ", EN: "CCTV" },
         priceNum: "1 250 000",
@@ -1012,6 +1062,7 @@
       },
       {
         id: 5,
+        visual: "electrical",
         name: { UZ: "Avtomatik o'chirgich va elektrik shiti", RU: "Автоматический выключатель и электрощит", EN: "Circuit Breaker & Electrical Panel" },
         cat: { UZ: "ELEKTRIKA", RU: "ЭЛЕКТРИКА", EN: "ELECTRICAL" },
         priceNum: "740 000",
@@ -1020,6 +1071,7 @@
       },
       {
         id: 6,
+        visual: "smart",
         name: { UZ: "Smart Home / Domofon to'plami", RU: "Комплект Smart Home / Домофон", EN: "Smart Home / Intercom Kit" },
         cat: { UZ: "AQLLI UY", RU: "УМНЫЙ ДОМ", EN: "SMART HOME" },
         priceNum: "1 690 000",
@@ -1053,17 +1105,21 @@
         const cat = getField(p.cat);
         const desc = getField(p.desc);
         const priceDisplay = p.priceNum ? `${p.priceNum} ${currency}` : p.price;
+        const iconSvg = shopVisuals[p.visual] || shopVisuals.network;
         return `
-          <div class="shop-card flex flex-col bg-white/80 dark:bg-navy-900/75 backdrop-blur-xl rounded-2xl border border-white/80 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-            <div class="h-24 bg-gradient-to-br from-slate-100/90 to-white/60 dark:from-slate-800/80 dark:to-navy-900/40 flex items-center justify-center border-b border-slate-200/60 dark:border-slate-800/80">
-              <span class="px-3 py-1 rounded-full bg-white/90 dark:bg-navy-950/70 text-[11px] font-bold tracking-wider text-teal-600 dark:text-teal-400 shadow-sm">${cat}</span>
+          <div class="shop-card flex flex-col bg-white/45 dark:bg-navy-900/45 backdrop-blur-md rounded-2xl border border-white/75 dark:border-slate-700/65 shadow-sm hover:shadow-xl overflow-hidden">
+            <div class="h-24 bg-gradient-to-br from-white/55 to-transparent dark:from-slate-800/45 dark:to-transparent flex items-center justify-center gap-3 px-4 border-b border-slate-200/50 dark:border-slate-800/70">
+              <div class="w-12 h-12 rounded-xl bg-white/65 dark:bg-navy-950/60 border border-white/80 dark:border-slate-700/70 flex items-center justify-center shadow-sm">
+                ${iconSvg}
+              </div>
+              <span class="px-3 py-1 rounded-full bg-white/70 dark:bg-navy-950/65 text-[11px] font-bold tracking-wider text-teal-700 dark:text-teal-300 border border-white/70 dark:border-slate-700/60">${cat}</span>
             </div>
             <div class="p-5 flex flex-col flex-1">
               <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">${name}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mb-5 flex-1">${desc}</p>
-              <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/60 dark:border-slate-800">
+              <p class="text-xs text-slate-600 dark:text-slate-300 mb-5 flex-1">${desc}</p>
+              <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/50 dark:border-slate-800/70">
                 <span class="text-base font-extrabold text-slate-900 dark:text-white">${priceDisplay}</span>
-                <button type="button" onclick="openOrderModal('${name.replace(/'/g, "\\'")}')" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-600 text-white text-xs font-semibold transition whitespace-nowrap">${btnText}</button>
+                <button type="button" onclick="openOrderModal('${name.replace(/'/g, "\\'")}')" class="glass-buy-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap">${btnText}</button>
               </div>
             </div>
           </div>
@@ -1140,6 +1196,7 @@
       e.preventDefault();
       const newItem = {
         id: Date.now(),
+        visual: "network",
         name: document.getElementById('p-name').value.trim(),
         cat: document.getElementById('p-cat').value.trim().toUpperCase(),
         price: document.getElementById('p-price').value.trim(),
