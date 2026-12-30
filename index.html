@@ -4,10 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OQIMTEX — Xizmatlar markazi</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%232dd4bf' stroke-width='4' stroke-dasharray='118 45' transform='rotate(135 32 32)'/%3E%3Cpath d='M35 16L22 34h10l-3 14 13-18H32z' fill='%232dd4bf'/%3E%3Cpath d='M42 18a10 10 0 0 1 8 8' fill='none' stroke='%232dd4bf' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M42 12a16 10 0 0 1 14 14' fill='none' stroke='%232dd4bf' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%232dd4bf' stroke-width='4' stroke-dasharray='118 45' transform='rotate(135 32 32)'/%3E%3Cpath d='M35 16L22 34h10l-3 14 13-18H32z' fill='%232dd4bf'/%3E%3Cpath d='M42 18a10 10 0 0 1 8 8' fill='none' stroke='%232dd4bf' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M42 12a16 16 0 0 1 14 14' fill='none' stroke='%232dd4bf' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#0b1220" />
 
+  <script>
+    // Oxirgi tanlangan rejim (kunduzgi/tungi) sahifa chizilishidan oldin tiklanadi
+    try { if (localStorage.getItem('oqimtex_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -108,270 +112,234 @@
     }
 
     /* =====================================================
-       Videodagidek Liquid Glass (3D oynali) tugmalar
+       SHISHA USLUBI (videodagi oyna asosida)
+       Tugmalar:  .liquid-btn  rangsiz shisha
+                  .glass-btn   rangli shisha
+       Oynalar:   .glass-pane  xizmat kartochkalari, do'kon, buyurtma oynasi
+       Rang:      --a: R G B   (tayyor ranglar: .tint-orange, .tint-teal ...)
        ===================================================== */
+    :root {
+      --a: 100 116 139;
+      --g-ink: #0f172a;
+      --g-top: .95;   --g-tint: .20;  --g-low: .70;   /* shisha qatlamlari: tepa yorug'i, tanasi, past yorug'i */
+      --g-rim: 1;     --g-rim-dim: .60;               /* qirradagi yorug' chiziq */
+      --g-edge: .34;  --g-line: .16;  --g-drop: .34;  /* yon soya, tashqi kontur, tagidagi soya */
+      --p-top: .76;   --p-body: 206 218 232;  --p-mid: .38;  --p-low: .52;  --p-pool: .26;  --p-bevel: .55;
+    }
+    .dark,
+    .on-dark {
+      --a: 148 163 184;
+      --g-ink: #f8fafc;
+      --g-top: .26;   --g-tint: .12;  --g-low: .10;
+      --g-rim: .80;   --g-rim-dim: .20;
+      --g-edge: .60;  --g-line: .40;  --g-drop: .70;
+      --p-top: .13;   --p-body: 6 12 26;     --p-mid: .46;  --p-low: .07;  --p-pool: .24;  --p-bevel: .05;
+    }
+    .tint-orange  { --a: 249 115 22; }
+    .tint-teal    { --a: 20 184 166; }
+    .tint-blue    { --a: 59 130 246; }
+    .tint-purple  { --a: 147 51 234; }
+    .tint-cyan    { --a: 6 182 212; }
+    .tint-emerald { --a: 16 185 129; }
+    .tint-rose    { --a: 244 63 94; }
+
+    /* --- Tugmalar --- */
     .liquid-btn,
-    button:not(#theme-toggle):not(.lang-btn):not(.glass-btn):not(.help-fab),
-    a.hero-cta {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.16));
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        0 8px 24px rgba(15, 23, 42, 0.10),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-        inset 0 -1.5px 2px rgba(15, 23, 42, 0.08);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.25s ease,
-                  background 0.25s ease,
-                  border-color 0.25s ease;
-    }
-    .dark .liquid-btn,
-    .dark button:not(#theme-toggle):not(.lang-btn):not(.glass-btn):not(.help-fab),
-    .dark a.hero-cta {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.03));
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.35),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
-        inset 0 -1.5px 3px rgba(0, 0, 0, 0.45);
-    }
-    .liquid-btn:hover,
-    button:not(#theme-toggle):not(.lang-btn):not(.glass-btn):not(.help-fab):hover,
-    a.hero-cta:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.95);
-      box-shadow:
-        0 14px 32px rgba(15, 23, 42, 0.16),
-        inset 0 2px 2px rgba(255, 255, 255, 1),
-        inset 0 -2px 3px rgba(15, 23, 42, 0.12);
-    }
-
-    /* === Videodagidek 3D oynali Theme Toggle (Quyosh / Oy) === */
-    .liquid-theme-toggle {
+    .glass-btn,
+    .help-fab,
+    .lang-switch,
+    #mobile-lang-btn {
       position: relative;
-      width: 68px;
-      height: 32px;
-      padding: 3px;
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      flex-shrink: 0;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(226, 232, 240, 0.32));
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      isolation: isolate;
+      color: var(--g-ink);
+      background:
+        radial-gradient(58% 62% at 76% 0%, rgb(255 255 255 / calc(var(--g-top) * .55)), transparent 100%),
+        linear-gradient(176deg,
+          rgb(255 255 255 / var(--g-top)) 0%,
+          rgb(var(--a) / var(--g-tint)) 40%,
+          rgb(var(--a) / calc(var(--g-tint) * 1.35)) 66%,
+          rgb(255 255 255 / var(--g-low)) 100%);
+      -webkit-backdrop-filter: blur(8px) saturate(170%);
+      backdrop-filter: blur(8px) saturate(170%);
       box-shadow:
-        inset 0 2px 5px rgba(15, 23, 42, 0.12),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.85),
-        0 4px 14px rgba(15, 23, 42, 0.14);
-      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+        inset 0 0 0 1px rgb(255 255 255 / var(--g-rim-dim)),
+        inset 0 1px 1px rgb(255 255 255 / var(--g-rim)),
+        inset 4px 0 5px -4px rgb(15 23 42 / var(--g-edge)),
+        inset -4px 0 5px -4px rgb(15 23 42 / var(--g-edge)),
+        0 0 0 1px rgb(15 23 42 / var(--g-line)),
+        0 2px 3px rgb(15 23 42 / .10),
+        0 9px 18px -9px rgb(15 23 42 / var(--g-drop));
+      transition: transform .22s cubic-bezier(.22, 1, .36, 1), box-shadow .22s ease, filter .22s ease;
     }
-    .dark .liquid-theme-toggle {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.65), rgba(30, 41, 59, 0.35));
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow:
-        inset 0 2px 6px rgba(0, 0, 0, 0.65),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.16),
-        0 4px 16px rgba(0, 0, 0, 0.45);
-    }
+    .glass-btn { --a: 20 184 166; --g-tint: .52; }
+    .dark .glass-btn { --g-tint: .42; }
+    .glass-btn.tint-rose { --a: 244 63 94; --g-tint: .34; }
+    .glass-btn.tint-emerald { --a: 16 185 129; }
 
-    .liquid-theme-thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 34px;
-      height: 26px;
-      border-radius: 9999px;
-      pointer-events: none;
-      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.28) 60%, rgba(148, 163, 184, 0.18));
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow:
-        0 4px 10px rgba(15, 23, 42, 0.18),
-        inset 0 1.5px 2px rgba(255, 255, 255, 1),
-        inset 0 -2px 3px rgba(15, 23, 42, 0.14);
-      transition: transform 0.45s cubic-bezier(0.34, 1.35, 0.64, 1),
-                  background 0.45s ease,
-                  border-color 0.45s ease,
-                  box-shadow 0.45s ease;
-    }
-    .dark .liquid-theme-thumb {
-      transform: translateX(28px);
-      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(15, 23, 42, 0.45) 65%, rgba(255, 255, 255, 0.08));
-      border-color: rgba(255, 255, 255, 0.55);
-      box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.65),
-        inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.6);
-    }
-
-    @media (max-width: 640px) {
-      .liquid-theme-toggle {
-        width: 56px;
-        height: 28px;
-      }
-      .liquid-theme-thumb {
-        width: 26px;
-        height: 22px;
-      }
-      .dark .liquid-theme-thumb {
-        transform: translateX(24px);
-      }
-    }
-
-    .liquid-theme-icon {
-      position: relative;
-      z-index: 2;
-      width: 28px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    /* =====================================================
-       iPhone shaffof shisha (liquid glass) — kartochka
-       ===================================================== */
-    .glass-card {
-      position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.16) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.70);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      box-shadow:
-        0 8px 28px rgba(15, 23, 42, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.90),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.25);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .glass-card::before {
+    /* Qirradagi nur: chap-tepa va o'ng-pastda kuchli, o'rtada so'nik */
+    .liquid-btn::before,
+    .glass-btn::before,
+    .help-fab::before,
+    .glass-pane::before {
       content: "";
       position: absolute;
       inset: 0;
+      z-index: 1;
+      padding: 1.25px;
       border-radius: inherit;
       pointer-events: none;
-      background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.55), transparent 55%);
-      opacity: 0.55;
+      background: linear-gradient(128deg,
+        rgb(255 255 255 / var(--g-rim)) 0%,
+        rgb(255 255 255 / 0) 34%,
+        rgb(255 255 255 / 0) 64%,
+        rgb(255 255 255 / var(--g-rim)) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
     }
-    .glass-card > * { position: relative; }
-    .glass-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.95);
+    .liquid-btn:hover,
+    .glass-btn:hover,
+    #mobile-lang-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .liquid-btn:active,
+    .glass-btn:active,
+    #mobile-lang-btn:active { transform: scale(.97); }
+    .liquid-btn:disabled,
+    .glass-btn:disabled { opacity: .65; cursor: progress; transform: none; }
+    /* Shisha ichidagi shisha uchun orqa fonni qayta xiralashtirish shart emas (telefon uchun yengilroq) */
+    .glass-pane .liquid-btn,
+    .glass-pane .glass-btn,
+    header .liquid-btn,
+    header .lang-switch,
+    header #mobile-lang-btn { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+    :where(button, a, input, textarea):focus-visible { outline: 2px solid #14b8a6; outline-offset: 3px; }
+
+    /* --- Til almashtirgich --- */
+    .lang-switch { border-radius: 9999px; padding: 3px; }
+    .lang-switch .lang-btn {
+      min-width: 32px;
+      height: 28px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgb(203 213 225);
+      transition: color .2s ease;
+    }
+    .lang-switch .lang-btn:hover { color: #fff; }
+    .lang-switch .lang-btn[aria-pressed="true"] {
+      color: #fff;
+      background: linear-gradient(174deg, rgb(255 255 255 / .34), rgb(255 255 255 / .10) 55%, rgb(255 255 255 / .22));
       box-shadow:
-        0 16px 40px rgba(15, 23, 42, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+        inset 0 0 0 1px rgb(255 255 255 / .28),
+        inset 0 1px 1px rgb(255 255 255 / .75),
+        0 2px 6px rgb(2 6 23 / .45);
     }
-    .dark .glass-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
-      border-color: rgba(255, 255, 255, 0.16);
+
+    /* --- Oynalar --- */
+    .glass-pane {
+      position: relative;
+      isolation: isolate;
+      border-radius: 24px;
+      background:
+        radial-gradient(90% 38% at 100% 100%, rgb(var(--a) / var(--p-pool)), transparent 100%),
+        radial-gradient(70% 30% at 12% 0%, rgb(255 255 255 / calc(var(--p-top) * .8)), transparent 100%),
+        linear-gradient(160deg,
+          rgb(255 255 255 / var(--p-top)) 0%,
+          rgb(var(--p-body) / var(--p-mid)) 36%,
+          rgb(var(--p-body) / var(--p-mid)) 70%,
+          rgb(255 255 255 / var(--p-low)) 100%);
+      -webkit-backdrop-filter: blur(8px) saturate(140%);
+      backdrop-filter: blur(8px) saturate(140%);
       box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+        inset 0 0 0 1px rgb(255 255 255 / var(--g-rim-dim)),
+        inset 0 1.5px 1px rgb(255 255 255 / var(--g-rim)),
+        inset 0 0 20px rgb(255 255 255 / var(--p-bevel)),
+        0 0 0 1px rgb(15 23 42 / calc(var(--g-line) * .6)),
+        0 2px 4px rgb(15 23 42 / .06),
+        0 26px 44px -26px rgb(15 23 42 / var(--g-drop));
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
     }
-    .dark .glass-card::before { opacity: 0.16; }
-    .dark .glass-card:hover {
-      border-color: rgba(255, 255, 255, 0.30);
-      box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    .service-card:hover,
+    .shop-card:hover { transform: translateY(-4px); }
+    .dark .glass-pane { --g-rim: .58; --g-rim-dim: .13; }
+    /* Shishaga o'yilgan chiziq */
+    .glass-rule { height: 1px; background: rgb(15 23 42 / .10); box-shadow: 0 1px 0 rgb(255 255 255 / .75); }
+    .dark .glass-rule { background: rgb(0 0 0 / .45); box-shadow: 0 1px 0 rgb(255 255 255 / .09); }
+
+    /* "Oqim": xizmat oynalari orqasidagi nur oqimi. Shisha tashqarisida aniq, ichida xira ko'rinadi */
+    .oqim {
+      position: absolute;
+      z-index: -1;
+      top: -46px;
+      left: 50%;
+      width: 100vw;
+      height: calc(100% + 92px);
+      transform: translateX(-50%);
+      pointer-events: none;
+      -webkit-mask: linear-gradient(transparent, #000 84px, #000 calc(100% - 84px), transparent);
+      mask: linear-gradient(transparent, #000 84px, #000 calc(100% - 84px), transparent);
     }
+    .oqim path { vector-effect: non-scaling-stroke; }
+    .oqim-lines { stroke-width: 1.5; opacity: .60; }
+    .oqim-glow { stroke-width: 130; opacity: .22; filter: blur(26px); }
+    .dark .oqim-lines { opacity: .85; }
+    .dark .oqim-glow { opacity: .34; }
 
     /* Kichik shisha elementlar (ikonka, kategoriya yorlig'i) */
     .glass-chip {
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px) saturate(160%);
-      -webkit-backdrop-filter: blur(10px) saturate(160%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(15, 23, 42, 0.06);
+      background: rgb(255 255 255 / .55);
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / .85), inset 0 1px 0 rgb(255 255 255 / .95), 0 2px 8px rgb(15 23 42 / .06);
     }
     .dark .glass-chip {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      background: rgb(255 255 255 / .08);
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), inset 0 1px 0 rgb(255 255 255 / .20);
     }
     .shop-ico svg { width: 24px; height: 24px; }
 
-    /* =====================================================
-       iPhone shaffof shisha — tugma
-       ===================================================== */
-    .glass-btn {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      color: #ffffff;
-      background: linear-gradient(180deg, rgba(94, 234, 212, 0.60) 0%, rgba(13, 148, 136, 0.72) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.60);
-      backdrop-filter: blur(12px) saturate(170%);
-      -webkit-backdrop-filter: blur(12px) saturate(170%);
+    /* Buyurtma oynasi: matn o'qilishi uchun shisha quyuqroq */
+    .glass-pane--dialog {
+      --p-top: .90; --p-body: 241 245 249; --p-mid: .74; --p-low: .84; --p-pool: .20;
+      -webkit-backdrop-filter: blur(22px) saturate(170%);
+      backdrop-filter: blur(22px) saturate(170%);
+    }
+    .dark .glass-pane--dialog { --p-top: .16; --p-body: 11 21 40; --p-mid: .66; --p-low: .10; --p-pool: .22; }
+    .glass-field {
+      width: 100%;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: #0f172a;
+      background: rgb(255 255 255 / .62);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.75),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.06),
-        0 6px 16px rgba(13, 148, 136, 0.28);
-      text-shadow: 0 1px 1px rgba(4, 47, 46, 0.35);
-      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        inset 0 0 0 1px rgb(15 23 42 / .16),
+        inset 0 2px 4px rgb(15 23 42 / .10),
+        0 1px 0 rgb(255 255 255 / .90);
+      transition: box-shadow .2s ease;
     }
-    .glass-btn::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; top: 0;
-      height: 50%;
-      z-index: -1;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+    .glass-field::placeholder { color: #64748b; }
+    .dark .glass-field {
+      color: #fff;
+      background: rgb(2 6 23 / .42);
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), inset 0 2px 5px rgb(0 0 0 / .45), 0 1px 0 rgb(255 255 255 / .08);
     }
-    .glass-btn:hover {
-      background: linear-gradient(180deg, rgba(94, 234, 212, 0.78) 0%, rgba(13, 148, 136, 0.88) 100%);
-      border-color: rgba(255, 255, 255, 0.85);
-      transform: translateY(-1px);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 10px 22px rgba(13, 148, 136, 0.36);
-    }
-    .glass-btn:active { transform: scale(0.96); }
-    .dark .glass-btn {
-      background: linear-gradient(180deg, rgba(45, 212, 191, 0.38) 0%, rgba(13, 148, 136, 0.55) 100%);
-      border-color: rgba(255, 255, 255, 0.28);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.40),
-        0 6px 16px rgba(0, 0, 0, 0.35);
-    }
-    .dark .glass-btn:hover {
-      background: linear-gradient(180deg, rgba(45, 212, 191, 0.55) 0%, rgba(13, 148, 136, 0.75) 100%);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
+    .dark .glass-field::placeholder { color: #94a3b8; }
+    .glass-field:focus { outline: none; box-shadow: inset 0 0 0 2px #14b8a6, inset 0 2px 4px rgb(15 23 42 / .10); }
 
-    /* Kichik dumaloq yordam tugmasi */
+    /* Kichik dumaloq yordam tugmasi. Kengligi hech qachon 54px dan kichraymaydi:
+       aks holda sichqoncha ustiga borganda tugma qisqarib, bosilmay qoladi */
     .help-fab {
       position: fixed;
       right: 20px;
       bottom: 20px;
       z-index: 40;
-      width: 52px;
-      height: 52px;
+      min-width: 54px;
+      height: 54px;
+      padding: 0 17px;
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0;
-      padding: 0;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.68);
-      color: #0f172a;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
-      transition: width 0.28s ease, padding 0.28s ease, gap 0.28s ease, background 0.25s ease, transform 0.2s ease;
-    }
-    .dark .help-fab {
-      background: rgba(11, 21, 40, 0.72);
-      color: #ffffff;
-      border-color: rgba(148, 163, 184, 0.35);
     }
     .help-fab .help-label {
       max-width: 0;
@@ -380,30 +348,114 @@
       overflow: hidden;
       font-size: 12px;
       font-weight: 600;
-      transition: max-width 0.28s ease, opacity 0.2s ease;
-    }
-    .help-fab:hover,
-    .help-fab:focus-visible {
-      width: auto;
-      padding: 0 16px;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.86);
-    }
-    .dark .help-fab:hover,
-    .dark .help-fab:focus-visible {
-      background: rgba(15, 23, 42, 0.9);
+      transition: max-width .3s ease, margin .3s ease, opacity .2s ease;
     }
     .help-fab:hover .help-label,
-    .help-fab:focus-visible .help-label {
-      max-width: 210px;
-      opacity: 1;
+    .help-fab:focus-visible .help-label { max-width: 210px; margin-left: 8px; opacity: 1; }
+
+    /* =====================================================
+       KUN / TUN TUGMASI: quyosh tutiladi va oyga aylanadi
+       O'lchami font-size bilan boshqariladi (balandligi = 1em)
+       --x: dumaloqning joyi (0..1), --d: qorong'ilik (0..1)
+       ===================================================== */
+    .eclipse {
+      --x: 0; --d: 0; --hint-moon: 1; --hint-sun: 0; --gloss: 0;
+      position: relative;
+      flex-shrink: 0;
+      width: 2.33em;
+      height: 1em;
+      font-size: 36px;
+      border-radius: 9999px;
+      cursor: pointer;
+      isolation: isolate;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .eclipse > span,
+    .eclipse-thumb > span { position: absolute; inset: 0; border-radius: inherit; }
+    .eclipse-day {
+      background: linear-gradient(172deg, #d9d4cf 0%, #e9e5e1 46%, #f5f2ef 74%, #ded8d2 100%);
+      box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / .95),
+        inset 0 0 0 2px rgb(92 80 70 / .20),
+        inset 0 2px 4px rgb(70 58 48 / .28),
+        0 3px 10px rgb(2 6 23 / .35);
+    }
+    .eclipse-night {
+      opacity: var(--d);
+      background:
+        radial-gradient(60% 120% at 12% 118%, rgb(154 134 116 / .42), transparent 72%),
+        linear-gradient(168deg, #15110e 0%, #060505 48%, #17130f 100%);
+      box-shadow:
+        inset 0 0 0 1px rgb(236 224 210 / .62),
+        inset 0 0 0 2px rgb(0 0 0 / .55),
+        0 3px 12px rgb(0 0 0 / .55);
+    }
+    .eclipse-hint {
+      position: absolute;
+      top: 50%;
+      width: .46em;
+      height: .46em;
+      margin-top: -.23em;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .eclipse-hint--moon { right: .39em; stroke: #4b4540; opacity: var(--hint-moon); }
+    .eclipse-hint--sun  { left: .39em; stroke: #d8d0c7; opacity: var(--hint-sun); }
+    .eclipse > .eclipse-thumb {
+      inset: .066em auto .066em .066em;
+      width: 1.1em;
+      transform: translateX(calc(var(--x) * 1.098em));
+      will-change: transform;
+    }
+    .eclipse-thumb-day {
+      background:
+        radial-gradient(62% 46% at 74% 8%, rgb(255 255 255 / .62), transparent 100%),
+        linear-gradient(164deg, #cbc4be 0%, #b3aba4 40%, #a9a19a 62%, #c9c1ba 100%);
+      box-shadow:
+        inset 0 0 0 .8px rgb(255 255 255 / .95),
+        inset 0 1px 1px #fff,
+        inset 0 -1px 1px rgb(255 255 255 / .85),
+        inset 0 0 0 2.2px rgb(120 108 98 / .34),
+        inset 3px 0 4px -2px rgb(48 38 30 / .50),
+        inset -3px 0 4px -2px rgb(48 38 30 / .50),
+        0 0 0 .5px rgb(60 50 42 / .45),
+        0 2px 5px rgb(30 22 16 / .45);
+    }
+    .eclipse-thumb-night {
+      opacity: var(--d);
+      background:
+        radial-gradient(70% 42% at 26% 4%, rgb(255 248 238 / .30), transparent 100%),
+        radial-gradient(46% 38% at 80% 100%, rgb(196 176 156 / calc(var(--gloss) * .62)), transparent 100%),
+        linear-gradient(166deg, #211d1a 0%, #0a0908 46%, #141110 100%);
+      box-shadow:
+        inset 0 0 0 .7px rgb(240 230 218 / .34),
+        inset .8px 1px .8px rgb(255 250 243 / .78),
+        inset -.8px -1px .8px rgb(255 224 184 / .74),
+        inset 0 0 5px rgb(255 238 218 / .16),
+        0 2px 6px rgb(0 0 0 / .70);
+    }
+    .eclipse-thumb > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+    /* Tutilish paytida sahifaga tushadigan soya */
+    #eclipse-shade {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(130vmax 110vmax at 82% 0%, rgb(12 10 12 / .55) 0%, rgb(3 5 12 / .96) 62%);
     }
 
-    .service-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    @media (max-width: 640px) {
+      .eclipse { font-size: 31px; }
     }
-    .service-card:hover {
-      transform: translateY(-4px);
+    @media (max-width: 359px) {
+      .eclipse { font-size: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .liquid-btn, .glass-btn, .glass-pane, .help-fab { transition: none; }
     }
 
     @keyframes pulseDot {
@@ -427,9 +479,10 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-teal-500 selection:text-white">
 
   <canvas id="snow-canvas"></canvas>
+  <div id="eclipse-shade" aria-hidden="true"></div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-50 bg-navy-900/85 backdrop-blur-md border-b border-slate-800/80">
+  <header class="on-dark sticky top-0 z-50 bg-navy-900/85 backdrop-blur-md border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
       <a href="#asosiy" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-teal-500/20 group-hover:scale-105 transition">
@@ -446,7 +499,7 @@
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+      <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-slate-300">
         <a href="#asosiy" class="hover:text-white transition" data-i18n="nav_home">Asosiy</a>
         <a href="#xizmatlar" class="hover:text-white transition" data-i18n="nav_services">Xizmatlar</a>
         <a href="#dokon" class="hover:text-white transition" data-i18n="nav_shop">Do'kon</a>
@@ -460,51 +513,73 @@
         </div>
 
         <!-- Kompyuterda: UZ | RU | EN, Telefonda: bitta ixcham tugma -->
-        <div class="hidden sm:flex items-center bg-slate-800/60 backdrop-blur-md rounded-full p-0.5 border border-slate-700/70 text-[10px] font-semibold">
-          <button type="button" data-lang="UZ" class="lang-btn px-1.5 py-0.5 rounded-full bg-slate-700 text-white transition">UZ</button>
-          <button type="button" data-lang="RU" class="lang-btn px-1.5 py-0.5 rounded-full text-slate-400 hover:text-white transition">RU</button>
-          <button type="button" data-lang="EN" class="lang-btn px-1.5 py-0.5 rounded-full text-slate-400 hover:text-white transition">EN</button>
+        <div class="lang-switch hidden sm:flex items-center">
+          <button type="button" data-lang="UZ" aria-pressed="true" class="lang-btn">UZ</button>
+          <button type="button" data-lang="RU" aria-pressed="false" class="lang-btn">RU</button>
+          <button type="button" data-lang="EN" aria-pressed="false" class="lang-btn">EN</button>
         </div>
 
-        <button id="mobile-lang-btn" type="button" class="sm:hidden lang-btn px-2.5 py-1 rounded-full bg-slate-800/70 border border-slate-700/70 text-[11px] font-bold text-white shrink-0">
+        <button id="mobile-lang-btn" type="button" aria-label="Tilni almashtirish" class="sm:hidden lang-btn h-[31px] px-2.5 rounded-full text-[11px] font-bold shrink-0">
           UZ
         </button>
 
-        <!-- Videodagidek 3D oynali Theme Toggle -->
-        <button id="theme-toggle" type="button" aria-label="Mavzuni o'zgartirish" class="liquid-theme-toggle">
-          <span id="theme-thumb" class="liquid-theme-thumb"></span>
-          <span class="liquid-theme-icon text-slate-900 dark:text-slate-400">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-              <circle cx="12" cy="12" r="4.5"></circle>
-              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <line x1="12" y1="2" x2="12" y2="4.5"></line>
-                <line x1="12" y1="19.5" x2="12" y2="22"></line>
-                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
-                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
-                <line x1="2" y1="12" x2="4.5" y2="12"></line>
-                <line x1="19.5" y1="12" x2="22" y2="12"></line>
-                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
-                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
-              </g>
-            </svg>
-          </span>
-          <span class="liquid-theme-icon text-slate-500 dark:text-white">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+        <!-- Kun / tun tugmasi: videodagidek quyosh tutilib, oyga aylanadi -->
+        <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Tungi rejim" class="eclipse">
+          <span class="eclipse-day"></span>
+          <span class="eclipse-night"></span>
+          <svg class="eclipse-hint eclipse-hint--sun" viewBox="-12 -12 24 24" aria-hidden="true">
+            <circle r="4.6" />
+            <path d="M0-8V-10.4M0 8V10.4M-8 0H-10.4M8 0H10.4M-5.66-5.66-7.35-7.35M5.66 5.66 7.35 7.35M-5.66 5.66-7.35 7.35M5.66-5.66 7.35-7.35" />
+          </svg>
+          <svg class="eclipse-hint eclipse-hint--moon" viewBox="-12 -12 24 24" aria-hidden="true">
+            <path d="M-.54-8.98A9 9 0 1 0 8.88 1.48 8 8 0 0 1-.54-8.98Z" />
+          </svg>
+          <span class="eclipse-thumb">
+            <span class="eclipse-thumb-day"></span>
+            <span class="eclipse-thumb-night"></span>
+            <svg viewBox="-55 -50 110 100" aria-hidden="true">
+              <defs>
+                <mask id="ec-mask" maskUnits="userSpaceOnUse" x="-60" y="-60" width="120" height="120">
+                  <rect x="-60" y="-60" width="120" height="120" fill="#fff" />
+                  <circle id="ec-cut" r="22" fill="#000" />
+                </mask>
+                <linearGradient id="ec-gold" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#c08f55" />
+                  <stop offset=".55" stop-color="#f6d49c" />
+                  <stop offset="1" stop-color="#fffaf0" />
+                </linearGradient>
+                <radialGradient id="ec-corona">
+                  <stop offset=".50" stop-color="#ffcf87" stop-opacity=".55" />
+                  <stop offset=".72" stop-color="#e9b26a" stop-opacity=".16" />
+                  <stop offset="1" stop-color="#e9b26a" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="ec-flare">
+                  <stop offset="0" stop-color="#fff" />
+                  <stop offset=".24" stop-color="#fff5dc" />
+                  <stop offset=".5" stop-color="#ffd996" stop-opacity=".5" />
+                  <stop offset="1" stop-color="#ffc56b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle id="ec-halo" r="46" fill="url(#ec-corona)" opacity="0" />
+              <path id="ec-rays" fill="none" stroke="#1c1713" stroke-width="4.8" stroke-linecap="round" d="M0-21.5V-28.5M0 21.5V28.5M-21.5 0H-28.5M21.5 0H28.5M-15.2-15.2-20.2-20.2M15.2 15.2 20.2 20.2M-15.2 15.2-20.2 20.2M15.2-15.2 20.2-20.2" />
+              <circle id="ec-body" r="14" fill="#1c1713" />
+              <circle id="ec-moon" r="23.5" fill="#fff" mask="url(#ec-mask)" opacity="0" />
+              <circle id="ec-ring" r="23.5" fill="none" stroke="url(#ec-gold)" stroke-width="2.6" opacity="0" />
+              <circle id="ec-spark" cx="18.2" cy="-14.8" r="15" fill="url(#ec-flare)" opacity="0" />
             </svg>
           </span>
         </button>
 
-        <button type="button" onclick="openOrderModal('Umumiy konsultatsiya')" class="liquid-btn px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-white font-semibold text-[11px] sm:text-sm whitespace-nowrap shrink-0">
-          <span class="hidden sm:inline" data-i18n="btn_consult">Konsultatsiya olish</span>
-          <span class="sm:hidden" data-i18n="btn_consult_short">Aloqa</span>
+        <button type="button" onclick="openOrderModal('Umumiy konsultatsiya')" class="liquid-btn h-[31px] sm:h-9 px-3 sm:px-4 rounded-full text-white font-semibold text-[11px] sm:text-sm whitespace-nowrap shrink-0">
+          <span class="hidden sm:inline md:hidden lg:inline" data-i18n="btn_consult">Konsultatsiya olish</span>
+          <span class="sm:hidden md:inline lg:hidden" data-i18n="btn_consult_short">Aloqa</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section id="asosiy" class="relative overflow-hidden bg-navy-950 text-white py-6 md:py-7 border-b border-slate-800/80">
+  <section id="asosiy" class="on-dark relative overflow-hidden bg-navy-950 text-white py-6 md:py-7 border-b border-slate-800/80">
     <div class="pointer-events-none absolute -top-20 left-1/4 w-96 h-96 bg-teal-500/25 rounded-full blur-3xl aurora-blob-1"></div>
     <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl aurora-blob-2"></div>
     <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-indigo-500/15 rounded-full blur-3xl"></div>
@@ -525,10 +600,10 @@
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 mb-3">
-        <a href="#xizmatlar" class="hero-cta w-full sm:w-auto px-5 py-2 rounded-xl text-white font-semibold text-xs sm:text-sm" data-i18n="btn_choose">
+        <a href="#xizmatlar" class="hero-cta liquid-btn w-full sm:w-auto px-6 py-2.5 rounded-full text-white font-semibold text-xs sm:text-sm" data-i18n="btn_choose">
           Xizmatni tanlash
         </a>
-        <button type="button" onclick="openOrderModal('Mutaxassis bilan bog\'lanish')" class="liquid-btn w-full sm:w-auto px-5 py-2 rounded-xl text-white font-semibold text-xs sm:text-sm" data-i18n="btn_contact">
+        <button type="button" onclick="openOrderModal('Mutaxassis bilan bog\'lanish')" class="liquid-btn w-full sm:w-auto px-6 py-2.5 rounded-full text-white font-semibold text-xs sm:text-sm" data-i18n="btn_contact">
           Mutaxassis bilan bog'lanish
         </button>
       </div>
@@ -592,11 +667,53 @@
           </p>
         </div>
 
+        <div class="relative z-0">
+        <!-- "Oqim": xizmat oynalari orqasidan o'tadigan nur oqimi (kompyuterda gorizontal, telefonda tik) -->
+        <svg class="oqim hidden lg:block" viewBox="0 0 1440 560" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs><linearGradient id="oqim-h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0"><stop offset="0.02" stop-color="#f97316" /><stop offset="0.17" stop-color="#f97316" /><stop offset="0.25" stop-color="#eda23a" /><stop offset="0.31" stop-color="#4fb98a" /><stop offset="0.38" stop-color="#14b8a6" /><stop offset="0.62" stop-color="#3b82f6" /><stop offset="0.86" stop-color="#9333ea" /><stop offset="0.98" stop-color="#9333ea" /></linearGradient></defs>
+          <path class="oqim-glow" stroke="url(#oqim-h)" d="M-20 385C25 360 70 328 115 295S204 229 249 202S339 155 384 146S473 138 518 150S608 184 653 212S742 274 787 307S877 371 922 395S1012 434 1056 438S1146 437 1191 420S1281 378 1325 348S1415 283 1460 251" />
+          <g class="oqim-lines" stroke="url(#oqim-h)">
+            <path d="M-20 333C25 298 70 256 115 216S204 136 249 105S339 51 384 43S473 42 518 64S608 121 653 165S742 259 787 306S877 397 922 428S1012 478 1056 481S1146 474 1191 450S1281 393 1325 353S1415 269 1460 226" />
+            <path d="M-20 341C25 306 70 266 115 226S204 148 249 118S339 66 384 58S473 57 518 77S608 131 653 172S742 261 787 306S877 392 922 422S1012 471 1056 475S1146 469 1191 447S1281 391 1325 353S1415 271 1460 230" />
+            <path d="M-20 348C25 315 70 276 115 237S204 161 249 131S339 81 384 73S473 71 518 90S608 140 653 179S742 263 787 305S877 388 922 417S1012 464 1056 469S1146 464 1191 443S1281 390 1325 353S1415 273 1460 233" />
+            <path d="M-20 356C25 324 70 286 115 248S204 174 249 145S339 96 384 88S473 85 518 102S608 150 653 186S742 265 787 305S877 384 922 412S1012 458 1056 463S1146 459 1191 439S1281 388 1325 352S1415 275 1460 237" />
+            <path d="M-20 363C25 333 70 296 115 260S204 187 249 159S339 111 384 102S473 99 518 115S608 159 653 193S742 267 787 306S877 380 922 407S1012 452 1056 457S1146 454 1191 435S1281 386 1325 352S1415 277 1460 240" />
+            <path d="M-20 371C25 342 70 306 115 271S204 201 249 173S339 125 384 117S473 112 518 127S608 167 653 200S742 270 787 306S877 377 922 403S1012 446 1056 450S1146 448 1191 430S1281 384 1325 351S1415 279 1460 244" />
+            <path d="M-20 378C25 351 70 317 115 283S204 215 249 188S339 140 384 132S473 125 518 139S608 176 653 206S742 272 787 306S877 374 922 399S1012 440 1056 444S1146 442 1191 425S1281 381 1325 349S1415 281 1460 248" />
+            <path d="M-20 385C25 360 70 328 115 295S204 229 249 202S339 155 384 146S473 138 518 150S608 184 653 212S742 274 787 307S877 371 922 395S1012 434 1056 438S1146 437 1191 420S1281 378 1325 348S1415 283 1460 251" />
+            <path d="M-20 393C25 369 70 339 115 307S204 243 249 217S339 171 384 161S473 151 518 161S608 192 653 219S742 277 787 308S877 369 922 391S1012 428 1056 433S1146 431 1191 415S1281 375 1325 346S1415 285 1460 255" />
+            <path d="M-20 400C25 378 70 350 115 319S204 258 249 232S339 186 384 175S473 163 518 172S608 200 653 225S742 280 787 309S877 366 922 388S1012 423 1056 427S1146 425 1191 410S1281 372 1325 344S1415 287 1460 259" />
+            <path d="M-20 407C25 388 70 361 115 332S204 273 249 247S339 201 384 189S473 175 518 183S608 208 653 231S742 282 787 310S877 365 922 385S1012 418 1056 421S1146 418 1191 404S1281 368 1325 342S1415 288 1460 263" />
+            <path d="M-20 414C25 397 70 372 115 345S204 289 249 263S339 216 384 204S473 187 518 193S608 215 653 236S742 285 787 311S877 363 922 382S1012 412 1056 415S1146 412 1191 398S1281 364 1325 340S1415 290 1460 267" />
+            <path d="M-20 421C25 406 70 384 115 358S204 304 249 279S339 231 384 218S473 199 518 203S608 222 653 242S742 288 787 313S877 362 922 379S1012 407 1056 410S1146 405 1191 392S1281 359 1325 337S1415 292 1460 271" />
+            <path d="M-20 428C25 416 70 396 115 372S204 320 249 295S339 247 384 232S473 210 518 213S608 229 653 247S742 290 787 314S877 361 922 377S1012 403 1056 404S1146 398 1191 386S1281 354 1325 335S1415 293 1460 275" />
+            <path d="M-20 435C25 425 70 408 115 385S204 336 249 311S339 262 384 246S473 221 518 223S608 235 653 253S742 293 787 316S877 360 922 375S1012 398 1056 398S1146 391 1191 379S1281 349 1325 331S1415 295 1460 279" />
+          </g>
+        </svg>
+        <svg class="oqim lg:hidden" viewBox="0 0 400 1900" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs><linearGradient id="oqim-v" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1900"><stop offset="0.02" stop-color="#f97316" /><stop offset="0.17" stop-color="#f97316" /><stop offset="0.25" stop-color="#eda23a" /><stop offset="0.31" stop-color="#4fb98a" /><stop offset="0.38" stop-color="#14b8a6" /><stop offset="0.62" stop-color="#3b82f6" /><stop offset="0.86" stop-color="#9333ea" /><stop offset="0.98" stop-color="#9333ea" /></linearGradient></defs>
+          <path class="oqim-glow" stroke="url(#oqim-v)" d="M231 -20C264 20 292 61 307 101S324 182 312 222S273 303 242 344S174 425 144 465S92 546 83 586S82 667 101 708S151 788 185 829S253 910 279 950S319 1031 320 1071S306 1152 281 1192S222 1273 188 1314S123 1395 103 1435S76 1516 83 1556S111 1637 141 1678S206 1758 238 1799S297 1880 310 1920" />
+          <g class="oqim-lines" stroke="url(#oqim-v)">
+            <path d="M163 -20C187 20 210 61 226 101S251 182 249 222S234 303 217 344S176 425 156 465S120 546 112 586S106 667 116 708S145 788 165 829S205 910 220 950S243 1031 241 1071S229 1152 212 1192S172 1273 151 1314S114 1395 105 1435S98 1516 108 1556S139 1637 162 1678S210 1758 230 1799S262 1880 263 1920" />
+            <path d="M174 -20C199 20 224 61 239 101S262 182 258 222S240 303 220 344S175 425 154 465S116 546 108 586S103 667 115 708S147 788 169 829S214 910 230 950S255 1031 254 1071S241 1152 222 1192S179 1273 157 1314S115 1395 105 1435S95 1516 105 1556S135 1637 159 1678S211 1758 232 1799S268 1880 271 1920" />
+            <path d="M186 -20C212 20 237 61 252 101S274 182 268 222S246 303 224 344S175 425 152 465S111 546 104 586S100 667 113 708S148 788 172 829S222 910 240 950S268 1031 267 1071S253 1152 233 1192S187 1273 163 1314S116 1395 105 1435S91 1516 101 1556S131 1637 156 1678S210 1758 234 1799S274 1880 278 1920" />
+            <path d="M197 -20C225 20 250 61 266 101S286 182 278 222S252 303 228 344S174 425 150 465S106 546 99 586S96 667 111 708S150 788 176 829S230 910 249 950S280 1031 279 1071S266 1152 245 1192S195 1273 169 1314S118 1395 104 1435S88 1516 97 1556S127 1637 153 1678S210 1758 235 1799S280 1880 286 1920" />
+            <path d="M209 -20C238 20 264 61 279 101S298 182 289 222S259 303 232 344S174 425 148 465S102 546 94 586S92 667 108 708S151 788 179 829S238 910 259 950S293 1031 293 1071S279 1152 256 1192S204 1273 175 1314S119 1395 104 1435S84 1516 92 1556S122 1637 149 1678S209 1758 236 1799S285 1880 294 1920" />
+            <path d="M220 -20C251 20 278 61 293 101S311 182 300 222S266 303 237 344S174 425 146 465S97 546 89 586S87 667 105 708S151 788 182 829S245 910 269 950S306 1031 306 1071S292 1152 269 1192S213 1273 181 1314S121 1395 103 1435S80 1516 88 1556S117 1637 145 1678S208 1758 238 1799S291 1880 302 1920" />
+            <path d="M231 -20C264 20 292 61 307 101S324 182 312 222S273 303 242 344S174 425 144 465S92 546 83 586S82 667 101 708S151 788 185 829S253 910 279 950S319 1031 320 1071S306 1152 281 1192S222 1273 188 1314S123 1395 103 1435S76 1516 83 1556S111 1637 141 1678S206 1758 238 1799S297 1880 310 1920" />
+            <path d="M242 -20C277 20 306 61 321 101S338 182 324 222S281 303 247 344S174 425 142 465S86 546 78 586S77 667 97 708S151 788 187 829S261 910 288 950S333 1031 334 1071S320 1152 294 1192S231 1273 195 1314S125 1395 103 1435S71 1516 77 1556S105 1637 136 1678S205 1758 239 1799S303 1880 318 1920" />
+            <path d="M253 -20C290 20 320 61 336 101S351 182 336 222S289 303 252 344S174 425 140 465S81 546 72 586S71 667 93 708S151 788 189 829S268 910 298 950S347 1031 348 1071S335 1152 308 1192S241 1273 202 1314S127 1395 102 1435S66 1516 72 1556S99 1637 131 1678S202 1758 239 1799S309 1880 327 1920" />
+            <path d="M264 -20C303 20 335 61 351 101S366 182 348 222S298 303 258 344S174 425 138 465S75 546 66 586S65 667 88 708S150 788 191 829S276 910 308 950S361 1031 363 1071S350 1152 321 1192S251 1273 210 1314S129 1395 102 1435S61 1516 66 1556S92 1637 125 1678S200 1758 239 1799S314 1880 335 1920" />
+            <path d="M275 -20C316 20 350 61 366 101S380 182 361 222S306 303 264 344S174 425 136 465S69 546 59 586S58 667 83 708S149 788 193 829S283 910 318 950S375 1031 378 1071S365 1152 335 1192S262 1273 218 1314S131 1395 101 1435S56 1516 60 1556S85 1637 119 1678S197 1758 239 1799S320 1880 343 1920" />
+            <path d="M286 -20C329 20 364 61 381 101S395 182 375 222S316 303 271 344S175 425 134 465S63 546 52 586S51 667 77 708S147 788 194 829S290 910 327 950S389 1031 393 1071S381 1152 350 1192S273 1273 226 1314S133 1395 101 1435S51 1516 53 1556S78 1637 112 1678S194 1758 239 1799S325 1880 351 1920" />
+            <path d="M297 -20C342 20 379 61 396 101S411 182 389 222S325 303 277 344S176 425 132 465S57 546 45 586S44 667 72 708S145 788 195 829S297 910 337 950S403 1031 409 1071S397 1152 365 1192S284 1273 234 1314S135 1395 100 1435S45 1516 46 1556S70 1637 106 1678S191 1758 238 1799S331 1880 360 1920" />
+          </g>
+        </svg>
         <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
 
           <!-- Card 1: 2 konturli qozon -->
-          <article class="service-card flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border border-white/75 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-            <div class="relative h-28 bg-gradient-to-b from-orange-100/75 via-amber-50/50 to-transparent dark:from-orange-950/45 dark:via-amber-950/20 dark:to-transparent border-b border-orange-100/70 dark:border-slate-800/80 flex items-center justify-center p-3">
+          <article class="service-card glass-pane tint-orange flex flex-col">
+            <div class="relative h-28 flex items-center justify-center p-3">
               <svg class="w-20 h-20 drop-shadow-md" viewBox="0 0 120 120" fill="none">
                 <rect x="28" y="14" width="64" height="86" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5"/>
                 <rect x="36" y="24" width="48" height="44" rx="6" fill="#FFEDD5" stroke="#FB923C" stroke-width="1.5"/>
@@ -609,38 +726,40 @@
                 <rect x="70" y="100" width="6" height="10" rx="2" fill="#94A3B8"/>
               </svg>
             </div>
+            <div class="glass-rule mx-4"></div>
             <div class="p-4 flex flex-col flex-1">
               <div class="flex items-center justify-between mb-3">
                 <div class="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-md shadow-orange-500/25">
                   <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
                   </svg>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100/90 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[11px] font-semibold" data-i18n="badge_popular">Mashhur</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100/90 dark:bg-amber-500/20 text-amber-800 dark:text-amber-200 text-[11px] font-semibold" data-i18n="badge_popular">Mashhur</span>
               </div>
               <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3" data-i18n="s1_title">2 konturli qozon</h3>
-              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-4 flex-1">
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-4 flex-1">
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i1">Gaz qozonlarini o'rnatish</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i2">Qozonlarni tozalash va profilaktika</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i3">Ta'mirlash va sozlash</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i4">Isitish va issiq suv tizimlari</span></li>
               </ul>
-              <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('2 konturli qozon')" class="liquid-btn px-3.5 py-2 rounded-xl text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
+              <div class="glass-rule mb-3"></div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="openOrderModal('2 konturli qozon')" class="liquid-btn px-4 py-2 rounded-full text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
                   <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <span class="font-bold text-slate-900 dark:text-white">4.9</span>
-                  <span class="text-slate-400">(124)</span>
+                  <span class="text-slate-600 dark:text-slate-300">(124)</span>
                 </div>
               </div>
             </div>
           </article>
 
           <!-- Card 2: Tarmoq muhandisi -->
-          <article class="service-card flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border border-white/75 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-            <div class="relative h-28 bg-gradient-to-b from-teal-100/75 via-cyan-50/50 to-transparent dark:from-teal-950/55 dark:via-cyan-950/20 dark:to-transparent border-b border-teal-100/70 dark:border-slate-800/80 flex items-center justify-center p-3">
+          <article class="service-card glass-pane tint-teal flex flex-col">
+            <div class="relative h-28 flex items-center justify-center p-3">
               <svg class="w-24 h-20 drop-shadow-md" viewBox="0 0 140 110" fill="none">
                 <rect x="24" y="18" width="44" height="68" rx="6" fill="#334155" stroke="#0F172A" stroke-width="2"/>
                 <rect x="30" y="26" width="32" height="10" rx="2" fill="#475569"/>
@@ -650,8 +769,8 @@
                 <circle cx="36" cy="47" r="2" fill="#2DD4BF"/>
                 <rect x="30" y="58" width="32" height="10" rx="2" fill="#475569"/>
                 <circle cx="36" cy="63" r="2" fill="#FACC15"/>
-                <line x1="88" y1="54" x2="88" y2="28" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
-                <line x1="108" y1="54" x2="108" y2="32" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+                <line x1="88" y1="54" x2="88" y2="28" class="stroke-slate-900 dark:stroke-slate-300" stroke-width="3" stroke-linecap="round"/>
+                <line x1="108" y1="54" x2="108" y2="32" class="stroke-slate-900 dark:stroke-slate-300" stroke-width="3" stroke-linecap="round"/>
                 <path d="M81 26a10 10 0 0 1 14 0" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round"/>
                 <rect x="74" y="54" width="48" height="24" rx="5" fill="#1E293B" stroke="#14B8A6" stroke-width="2"/>
                 <circle cx="84" cy="66" r="2.5" fill="#2DD4BF"/>
@@ -659,6 +778,7 @@
                 <circle cx="102" cy="66" r="2.5" fill="#38BDF8"/>
               </svg>
             </div>
+            <div class="glass-rule mx-4"></div>
             <div class="p-4 flex flex-col flex-1">
               <div class="flex items-center justify-between mb-3">
                 <div class="w-9 h-9 rounded-xl bg-teal-500 text-white flex items-center justify-center shadow-md shadow-teal-500/25">
@@ -670,29 +790,30 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-teal-50/90 dark:bg-teal-500/20 text-teal-700 dark:text-teal-300 text-[11px] font-semibold" data-i18n="badge_guaranteed">Kafolatlangan</span>
               </div>
               <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3" data-i18n="s2_title">Tarmoq muhandisi</h3>
-              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-4 flex-1">
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-4 flex-1">
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s2_i1">LAN va Wi-Fi tarmoqlari</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s2_i2">Server va tarmoq jihozlarini sozlash</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s2_i3">Kompyuter xizmati</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s2_i4">Firewall sozlash</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-teal-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s2_i5">MikroTik sozlash</span></li>
               </ul>
-              <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('Tarmoq muhandisi')" class="liquid-btn px-3.5 py-2 rounded-xl text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
+              <div class="glass-rule mb-3"></div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="openOrderModal('Tarmoq muhandisi')" class="liquid-btn px-4 py-2 rounded-full text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
                   <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <span class="font-bold text-slate-900 dark:text-white">5.0</span>
-                  <span class="text-slate-400">(156)</span>
+                  <span class="text-slate-600 dark:text-slate-300">(156)</span>
                 </div>
               </div>
             </div>
           </article>
 
           <!-- Card 3: Videokuzatuv kameralari -->
-          <article class="service-card flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border border-white/75 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-            <div class="relative h-28 bg-gradient-to-b from-blue-100/75 via-sky-50/50 to-transparent dark:from-blue-950/45 dark:via-sky-950/20 dark:to-transparent border-b border-blue-100/70 dark:border-slate-800/80 flex items-center justify-center p-3">
+          <article class="service-card glass-pane tint-blue flex flex-col">
+            <div class="relative h-28 flex items-center justify-center p-3">
               <svg class="w-24 h-20 drop-shadow-md" viewBox="0 0 140 110" fill="none">
                 <rect x="98" y="34" width="12" height="44" rx="3" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
                 <path d="M74 68 L98 58 L98 66 L76 76 Z" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
@@ -705,6 +826,7 @@
                 </g>
               </svg>
             </div>
+            <div class="glass-rule mx-4"></div>
             <div class="p-4 flex flex-col flex-1">
               <div class="flex items-center justify-between mb-3">
                 <div class="w-9 h-9 rounded-xl bg-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/25">
@@ -715,7 +837,7 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-blue-50/90 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 text-[11px] font-semibold" data-i18n="badge_fast">Tezkor</span>
               </div>
               <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3" data-i18n="s3_title">Videokuzatuv kameralari</h3>
-              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-4 flex-1">
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-4 flex-1">
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s3_i1">Kameralarni o'rnatish va sozlash</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s3_i2">DVR/NVR yozuv tizimi</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s3_i3">Telefondan masofadan ko'rish</span></li>
@@ -723,22 +845,23 @@
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s3_i5">Yong'in xavfsizligi tizimi</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-blue-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s3_i6">Aqlli uy (Smart Home)</span></li>
               </ul>
-              <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('Videokuzatuv kameralari')" class="liquid-btn px-3.5 py-2 rounded-xl text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
+              <div class="glass-rule mb-3"></div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="openOrderModal('Videokuzatuv kameralari')" class="liquid-btn px-4 py-2 rounded-full text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
                   <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <span class="font-bold text-slate-900 dark:text-white">4.8</span>
-                  <span class="text-slate-400">(142)</span>
+                  <span class="text-slate-600 dark:text-slate-300">(142)</span>
                 </div>
               </div>
             </div>
           </article>
 
           <!-- Card 4: Elektrik -->
-          <article class="service-card flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border border-white/75 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
-            <div class="relative h-28 bg-gradient-to-b from-purple-100/75 via-violet-50/50 to-transparent dark:from-purple-950/45 dark:via-violet-950/20 dark:to-transparent border-b border-purple-100/70 dark:border-slate-800/80 flex items-center justify-center p-3">
+          <article class="service-card glass-pane tint-purple flex flex-col">
+            <div class="relative h-28 flex items-center justify-center p-3">
               <svg class="w-20 h-20 drop-shadow-md" viewBox="0 0 120 120" fill="none">
                 <rect x="24" y="18" width="72" height="84" rx="8" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
                 <rect x="34" y="28" width="52" height="64" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
@@ -751,6 +874,7 @@
                 <path d="M62 66L52 80H59L57 90L67 76H60L62 66Z" fill="#9333EA"/>
               </svg>
             </div>
+            <div class="glass-rule mx-4"></div>
             <div class="p-4 flex flex-col flex-1">
               <div class="flex items-center justify-between mb-3">
                 <div class="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-500/25">
@@ -761,24 +885,26 @@
                 <span class="px-2.5 py-0.5 rounded-full bg-purple-50/90 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 text-[11px] font-semibold" data-i18n="badge_reliable">Ishonchli</span>
               </div>
               <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3" data-i18n="s4_title">Elektrik</h3>
-              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-4 flex-1">
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 mb-4 flex-1">
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s4_i1">Montaj va o'rnatish ishlari</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s4_i2">Ta'mirlash va diagnostika</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s4_i3">Himoya va xavfsizlik tizimlari</span></li>
                 <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-purple-600 dark:text-purple-400 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s4_i4">Sanoat va tijorat obyektlari</span></li>
               </ul>
-              <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-                <button type="button" onclick="openOrderModal('Elektrik')" class="liquid-btn px-3.5 py-2 rounded-xl text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
+              <div class="glass-rule mb-3"></div>
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="openOrderModal('Elektrik')" class="liquid-btn px-4 py-2 rounded-full text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
                 </button>
                 <div class="flex items-center gap-1 text-xs">
                   <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   <span class="font-bold text-slate-900 dark:text-white">4.9</span>
-                  <span class="text-slate-400">(108)</span>
+                  <span class="text-slate-600 dark:text-slate-300">(108)</span>
                 </div>
               </div>
             </div>
           </article>
+        </div>
         </div>
       </div>
     </section>
@@ -826,9 +952,10 @@
   </button>
 
   <!-- Order Modal -->
-  <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
-    <div class="relative w-full max-w-md bg-white dark:bg-navy-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-7">
-      <button type="button" onclick="closeOrderModal()" class="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white" aria-label="Yopish">
+  <div id="order-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/40 dark:bg-navy-950/70">
+    <div class="glass-pane glass-pane--dialog tint-teal w-full max-w-md">
+      <div class="max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[inherit] p-6 sm:p-7">
+      <button type="button" onclick="closeOrderModal()" class="liquid-btn !absolute z-10 top-4 right-4 w-9 h-9 rounded-full inline-flex items-center justify-center" aria-label="Yopish">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
@@ -836,29 +963,29 @@
 
       <div id="modal-form-view">
         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1" data-i18n="modal_title">Buyurtma qoldirish</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="modal_sub">Ro'yxatdan o'tish shart emas — mutaxassisimiz tez orada bog'lanadi.</p>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mb-5 pr-8" data-i18n="modal_sub">Ro'yxatdan o'tish shart emas — mutaxassisimiz tez orada bog'lanadi.</p>
 
         <form id="order-form" class="space-y-4">
           <div>
             <label for="service-select" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="lbl_service">Xizmat yoki jihoz</label>
-            <input id="service-select" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="service-select" type="text" required class="glass-field" />
           </div>
           <div>
             <label for="client-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="lbl_name">Ismingiz</label>
-            <input id="client-name" type="text" required placeholder="Masalan: Sardor" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="client-name" type="text" required placeholder="Masalan: Sardor" class="glass-field" />
           </div>
           <div>
             <label for="client-phone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="lbl_phone">Telefon raqamingiz</label>
-            <input id="client-phone" type="tel" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="client-phone" type="tel" required placeholder="+998 90 123 45 67" class="glass-field" />
           </div>
           <div>
             <label for="client-msg" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="lbl_msg">Qisqacha izoh (ixtiyoriy)</label>
-            <textarea id="client-msg" rows="2" placeholder="Muammo yoki manzil haqida..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
+            <textarea id="client-msg" rows="2" placeholder="Muammo yoki manzil haqida..." class="glass-field resize-none"></textarea>
           </div>
-          <button id="order-submit-btn" type="submit" class="glass-btn w-full py-3 rounded-xl font-semibold text-sm" data-i18n="btn_send">
+          <button id="order-submit-btn" type="submit" class="glass-btn w-full py-3 rounded-full font-semibold text-sm" data-i18n="btn_send">
             So'rov yuborish
           </button>
-          <p class="flex items-center justify-center gap-1.5 text-[11px] leading-snug text-center text-slate-500 dark:text-slate-400">
+          <p class="flex items-center justify-center gap-1.5 text-[11px] leading-snug text-center text-slate-600 dark:text-slate-300">
             <svg class="w-3.5 h-3.5 shrink-0 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <rect x="5" y="11" width="14" height="9" rx="2" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V8a4 4 0 018 0v3" />
@@ -875,10 +1002,27 @@
           </svg>
         </div>
         <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="success_title">Arizangiz qabul qilindi!</h3>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6" data-i18n="success_sub">Mutaxassisimiz 15 daqiqa ichida siz bilan bog'lanadi.</p>
-        <button type="button" onclick="closeOrderModal()" class="liquid-btn px-6 py-2.5 rounded-xl text-slate-900 dark:text-white text-sm font-semibold" data-i18n="btn_close">
+        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6" data-i18n="success_sub">Mutaxassisimiz 15 daqiqa ichida siz bilan bog'lanadi.</p>
+        <button type="button" onclick="closeOrderModal()" class="liquid-btn px-6 py-2.5 rounded-full text-slate-900 dark:text-white text-sm font-semibold" data-i18n="btn_close">
           Yopish
         </button>
+      </div>
+
+      <div id="modal-error-view" class="hidden text-center py-6" role="alert">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5v5.5M12 16.6v.01" />
+            <circle cx="12" cy="12" r="9.2" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2" data-i18n="error_title">Arizangiz qabul qilinmadi</h3>
+        <p id="order-error-reason" class="text-sm text-balance text-slate-700 dark:text-slate-300 mb-1" data-i18n="error_network">Serverga ulanib bo'lmadi. Internet aloqasini tekshirib, qayta yuboring.</p>
+        <p class="text-sm text-slate-700 dark:text-slate-300 mb-6" data-i18n="error_kept">Yozgan ma'lumotlaringiz saqlanib turibdi.</p>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5">
+          <button id="order-retry-btn" type="button" class="glass-btn px-6 py-2.5 rounded-full text-sm font-semibold" data-i18n="btn_retry">Qayta yuborish</button>
+          <button id="order-back-btn" type="button" class="liquid-btn px-6 py-2.5 rounded-full text-sm font-semibold" data-i18n="btn_back">Formaga qaytish</button>
+        </div>
+      </div>
       </div>
     </div>
   </div>
@@ -886,7 +1030,7 @@
   <!-- Hidden Admin Dashboard Modal -->
   <div id="admin-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md">
     <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-navy-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 p-6 sm:p-8">
-      <button type="button" onclick="closeAdminModal()" class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white">
+      <button type="button" onclick="closeAdminModal()" aria-label="Yopish" class="liquid-btn !absolute z-10 top-4 right-4 w-9 h-9 rounded-full inline-flex items-center justify-center">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div id="admin-login-view" class="max-w-md mx-auto py-4">
@@ -1101,6 +1245,11 @@
         lbl_service: "Xizmat yoki jihoz", lbl_name: "Ismingiz", lbl_phone: "Telefon raqamingiz",
         lbl_msg: "Qisqacha izoh (ixtiyoriy)", btn_send: "So'rov yuborish", btn_sending: "Yuborilmoqda...",
         success_title: "Arizangiz qabul qilindi!", success_sub: "Mutaxassisimiz 15 daqiqa ichida siz bilan bog'lanadi.",
+        error_title: "Arizangiz qabul qilinmadi",
+        error_network: "Serverga ulanib bo'lmadi. Internet aloqasini tekshirib, qayta yuboring.",
+        error_server: "Server arizani qabul qilmadi. Birozdan keyin qayta yuboring.",
+        error_kept: "Yozgan ma'lumotlaringiz saqlanib turibdi.",
+        btn_retry: "Qayta yuborish", btn_back: "Formaga qaytish",
         btn_close: "Yopish", currency: "so'm",
         privacy_note: "Kiritilgan ma'lumotlar qat'iy himoyalanadi va maxfiy saqlanadi."
       },
@@ -1132,6 +1281,11 @@
         lbl_service: "Услуга или товар", lbl_name: "Ваше имя", lbl_phone: "Номер телефона",
         lbl_msg: "Краткий комментарий", btn_send: "Отправить заявку", btn_sending: "Отправка...",
         success_title: "Заявка принята!", success_sub: "Наш специалист свяжется с вами в течение 15 минут.",
+        error_title: "Заявка не принята",
+        error_network: "Не удалось связаться с сервером. Проверьте интернет и отправьте ещё раз.",
+        error_server: "Сервер не принял заявку. Отправьте её ещё раз чуть позже.",
+        error_kept: "Введённые данные сохранены.",
+        btn_retry: "Отправить ещё раз", btn_back: "Вернуться к форме",
         btn_close: "Закрыть", currency: "сум",
         privacy_note: "Введённые данные строго защищены и хранятся конфиденциально."
       },
@@ -1163,6 +1317,11 @@
         lbl_service: "Service or item", lbl_name: "Your Name", lbl_phone: "Phone Number",
         lbl_msg: "Short note (optional)", btn_send: "Send Request", btn_sending: "Sending...",
         success_title: "Request Received!", success_sub: "Our specialist will contact you within 15 minutes.",
+        error_title: "Your request was not received",
+        error_network: "We couldn't reach the server. Check your internet connection and send it again.",
+        error_server: "The server did not accept the request. Try sending it again in a moment.",
+        error_kept: "What you typed is still here.",
+        btn_retry: "Send again", btn_back: "Back to the form",
         btn_close: "Close", currency: "UZS",
         privacy_note: "The information you enter is strictly protected and kept confidential."
       }
@@ -1179,9 +1338,7 @@
 
       langBtns.forEach(b => {
         if (!b.dataset.lang) return;
-        b.classList.toggle('bg-slate-700', b.dataset.lang === currentLang);
-        b.classList.toggle('text-white', b.dataset.lang === currentLang);
-        b.classList.toggle('text-slate-400', b.dataset.lang !== currentLang);
+        b.setAttribute('aria-pressed', String(b.dataset.lang === currentLang));
       });
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1206,12 +1363,92 @@
     }
 
     // ==========================================
-    // 4. Dark / Light Theme Toggle (Liquid Glass)
+    // 4. Kun / tun tugmasi: videodagidek quyosh tutilishi
+    //    u = 0 kunduz, u = 1 tun. Har bir qism shu bitta songa qarab chiziladi,
+    //    shuning uchun animatsiya orqaga ham xuddi shunday yuradi.
     // ==========================================
-    const themeToggle = document.getElementById('theme-toggle');
-    themeToggle.addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-    });
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      const el = id => document.getElementById(id);
+      const rays = el('ec-rays'), body = el('ec-body'), moon = el('ec-moon'), cut = el('ec-cut');
+      const ring = el('ec-ring'), halo = el('ec-halo'), spark = el('ec-spark'), shade = el('eclipse-shade');
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const DURATION = 1600;   // to'liq o'tish vaqti, millisekund
+      const R = 23.5;          // halqa va oy radiusi
+      const ANGLES = [0, 45, 90, 135, 180, 225, 270, 315].map(a => a * Math.PI / 180);
+
+      const mix = (a, b, t) => a + (b - a) * t;
+      const step = (from, to, v) => { const t = Math.min(1, Math.max(0, (v - from) / (to - from))); return t * t * (3 - 2 * t); };
+      const rgb = (a, b, t) => `rgb(${a.map((c, i) => Math.round(mix(c, b[i], t))).join(' ')})`;
+
+      let u = root.classList.contains('dark') ? 1 : 0;
+      let target = u, last = 0, frame = 0;
+
+      function paint() {
+        const dark = step(.12, .38, u);          // atrof qorayadi
+        const cover = step(.04, .38, u);         // quyosh gardishi kattalashadi
+        const reveal = step(.60, .90, u);        // oy ochiladi
+        const css = toggle.style;
+        css.setProperty('--x', (.40 * step(.02, .40, u) + .16 * step(.30, .72, u) + .44 * step(.60, 1, u)).toFixed(4));
+        css.setProperty('--d', dark.toFixed(3));
+        css.setProperty('--hint-moon', (1 - step(.02, .22, u)).toFixed(3));
+        css.setProperty('--hint-sun', step(.80, 1, u).toFixed(3));
+        css.setProperty('--gloss', step(.74, 1, u).toFixed(3));
+
+        // Quyosh nurlari: oltinlanib, halqaga singib ketadi
+        const shrink = step(.26, .42, u);
+        const r1 = mix(mix(21.5, 27, cover), R, shrink), r2 = mix(mix(28.5, 33, cover), R, shrink);
+        rays.setAttribute('d', ANGLES.map(a => `M${(r1 * Math.cos(a)).toFixed(2)} ${(r1 * Math.sin(a)).toFixed(2)}L${(r2 * Math.cos(a)).toFixed(2)} ${(r2 * Math.sin(a)).toFixed(2)}`).join(''));
+        rays.setAttribute('stroke', rgb([28, 23, 19], [255, 232, 190], step(.22, .34, u)));
+        rays.setAttribute('opacity', 1 - step(.38, .44, u));
+
+        // Qora gardish: avval quyosh, keyin oy soyasi bo'lib o'ngga-tepaga siljiydi
+        const dx = 18.3 * reveal, dy = -16.5 * reveal, rc = mix(22, 20.9, reveal);
+        body.setAttribute('r', mix(14, 22.6, cover));
+        body.setAttribute('cx', dx);
+        body.setAttribute('cy', dy);
+        body.setAttribute('fill', rgb([28, 23, 19], [4, 3, 3], dark));
+        body.setAttribute('opacity', 1 - step(.66, .84, u));
+        cut.setAttribute('cx', dx);
+        cut.setAttribute('cy', dy);
+        cut.setAttribute('r', rc);
+        moon.setAttribute('opacity', step(.50, .62, u));
+        moon.setAttribute('fill', rgb([255, 222, 168], [255, 255, 255], step(.62, .80, u)));
+
+        // Oltin halqa va yarqiragan nuqta
+        ring.setAttribute('opacity', step(.33, .42, u) * (1 - step(.62, .76, u)));
+        halo.setAttribute('opacity', step(.34, .46, u) * (1 - step(.64, .84, u)));
+        const flash = step(.42, .50, u) * (1 - step(.52, .62, u));
+        spark.setAttribute('opacity', flash);
+        spark.setAttribute('r', mix(7, 16, flash));
+
+        // Sahifa: soya eng quyuq bo'lgan paytda ranglar almashadi
+        shade.style.opacity = (.78 * step(.10, .44, u) * (1 - step(.50, .86, u))).toFixed(3);
+        const night = u >= .47;
+        if (root.classList.contains('dark') !== night) root.classList.toggle('dark', night);
+      }
+
+      function tick(now) {
+        const move = Math.min(100, now - last) / DURATION;
+        last = now;
+        u = target > u ? Math.min(target, u + move) : Math.max(target, u - move);
+        paint();
+        frame = u === target ? 0 : requestAnimationFrame(tick);
+      }
+
+      toggle.addEventListener('click', () => {
+        target = target ? 0 : 1;
+        toggle.setAttribute('aria-checked', String(target === 1));
+        try { localStorage.setItem('oqimtex_theme', target ? 'dark' : 'light'); } catch (e) {}
+        if (calm.matches) { u = target; paint(); return; }
+        if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+      });
+
+      toggle.setAttribute('aria-checked', String(target === 1));
+      paint();
+    })();
 
     // ==========================================
     // 5. Equipment Shop (Multi-language) & Admin
@@ -1250,6 +1487,8 @@
           <path d="M24 51h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
         </svg>`
     };
+
+    const shopTints = { heating: 'tint-orange', cctv: 'tint-blue', network: 'tint-teal', electrical: 'tint-purple', smart: 'tint-cyan' };
 
     const MARKUP_PERCENT = 5;
 
@@ -1368,16 +1607,17 @@
         const desc = esc(getField(p.desc));
         const iconSvg = shopVisuals[p.visual] || shopVisuals.network;
         return `
-          <div class="shop-card glass-card flex flex-col rounded-2xl p-4">
+          <div class="shop-card glass-pane ${shopTints[p.visual] || 'tint-teal'} flex flex-col p-4">
             <div class="flex items-center justify-between gap-2 mb-3">
               <div class="shop-ico glass-chip w-10 h-10 rounded-xl flex items-center justify-center shrink-0">${iconSvg}</div>
               <span class="glass-chip px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider text-teal-700 dark:text-teal-300">${cat}</span>
             </div>
             <h3 class="text-[15px] font-bold leading-snug text-slate-900 dark:text-white mb-1">${name}</h3>
-            <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300 mb-3 flex-1">${desc}</p>
-            <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/60 dark:border-white/10">
+            <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-300 mb-3 flex-1">${desc}</p>
+            <div class="glass-rule mb-3"></div>
+            <div class="flex items-center justify-between gap-2">
               <span class="text-base font-extrabold text-slate-900 dark:text-white">${priceText(p)}</span>
-              <button type="button" data-service="${name}" class="glass-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap">${btnText}</button>
+              <button type="button" data-service="${name}" class="glass-btn px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">${btnText}</button>
             </div>
           </div>
         `;
@@ -1437,9 +1677,9 @@
         let actions = '';
         if (currentRole === 'admin' || currentRole === 'reviewer') {
           if (p.status !== 'approved') {
-            actions += `<button onclick="approveProduct(${p.id})" class="px-2.5 py-1 rounded bg-emerald-500 text-white text-xs font-semibold mr-1">Tasdiqlash</button>`;
+            actions += `<button onclick="approveProduct(${p.id})" class="glass-btn tint-emerald px-3 py-1 rounded-full text-xs font-semibold mr-1">Tasdiqlash</button>`;
           }
-          actions += `<button onclick="deleteProduct(${p.id})" class="px-2.5 py-1 rounded bg-rose-500 text-white text-xs font-semibold">O'chirish</button>`;
+          actions += `<button onclick="deleteProduct(${p.id})" class="glass-btn tint-rose px-3 py-1 rounded-full text-xs font-semibold">O'chirish</button>`;
         } else {
           actions = '<span class="text-xs text-slate-400">Tekshiruvda</span>';
         }
@@ -1485,36 +1725,73 @@
     // 6. Order Modal + Telegram Worker
     // ==========================================
     const modal = document.getElementById('order-modal');
-    const formView = document.getElementById('modal-form-view');
-    const successView = document.getElementById('modal-success-view');
     const serviceSelect = document.getElementById('service-select');
     const orderForm = document.getElementById('order-form');
+    const orderViews = {
+      form: document.getElementById('modal-form-view'),
+      success: document.getElementById('modal-success-view'),
+      error: document.getElementById('modal-error-view')
+    };
+    const sendBtns = [document.getElementById('order-submit-btn'), document.getElementById('order-retry-btn')];
+    const errorReason = document.getElementById('order-error-reason');
     const WORKER_URL = 'https://oqimtex-bot.bekasad8038.workers.dev';
+    const SEND_TIMEOUT = 15000;   // shu vaqtda javob kelmasa, ariza yuborilmagan hisoblanadi
+    let sending = false;
+
+    function showOrderView(name) {
+      Object.keys(orderViews).forEach(key => orderViews[key].classList.toggle('hidden', key !== name));
+    }
 
     function openOrderModal(serviceName) {
-      formView.classList.remove('hidden');
-      successView.classList.add('hidden');
+      showOrderView('form');
       serviceSelect.value = serviceName || 'Umumiy konsultatsiya';
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function closeOrderModal() {
+      if (sending) return;   // mijoz natijani ko'rmasdan yopib qo'ymasin
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      orderForm.reset();
     }
 
     modal.addEventListener('click', (e) => {
       if (e.target === modal) closeOrderModal();
     });
 
-    orderForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById('order-submit-btn');
-      btn.disabled = true;
-      btn.textContent = i18n[currentLang].btn_sending;
+    function setSending(on) {
+      sending = on;
+      sendBtns.forEach(btn => {
+        btn.disabled = on;
+        btn.textContent = i18n[currentLang][on ? 'btn_sending' : btn.dataset.i18n];
+      });
+    }
 
+    // Ariza yetib borgan bo'lsagina xatosiz tugaydi; aks holda sababini bildiradi
+    async function sendOrder(payload) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT);
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        const reply = await res.json().catch(() => null);
+        const refused = reply && (reply.ok === false || reply.success === false || reply.error);
+        if (!res.ok || refused) {
+          const err = new Error('Server javobi: ' + res.status + ' ' + JSON.stringify(reply));
+          err.fromServer = true;
+          throw err;
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function submitOrder() {
+      if (sending) return;
       const selectedService = serviceSelect.value.trim();
       const nowTime = new Date().toLocaleTimeString('uz-UZ', {
         timeZone: 'Asia/Tashkent',
@@ -1531,21 +1808,24 @@
         time: nowTime
       };
 
+      setSending(true);
       try {
-        await fetch(WORKER_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
+        await sendOrder(payload);
+        orderForm.reset();
+        showOrderView('success');
       } catch (err) {
-        console.log('Ariza lokal qabul qilindi:', err);
+        console.error('Ariza yuborilmadi:', err);
+        errorReason.dataset.i18n = err.fromServer ? 'error_server' : 'error_network';
+        errorReason.textContent = i18n[currentLang][errorReason.dataset.i18n];
+        showOrderView('error');
+      } finally {
+        setSending(false);
       }
+    }
 
-      btn.disabled = false;
-      btn.textContent = i18n[currentLang].btn_send;
-      formView.classList.add('hidden');
-      successView.classList.remove('hidden');
-    });
+    orderForm.addEventListener('submit', (e) => { e.preventDefault(); submitOrder(); });
+    document.getElementById('order-retry-btn').addEventListener('click', submitOrder);
+    document.getElementById('order-back-btn').addEventListener('click', () => showOrderView('form'));
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
