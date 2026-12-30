@@ -113,4 +113,521 @@
     .liquid-btn,
     button:not(#theme-toggle):not(.lang-btn):not(.glass-btn):not(.help-fab),
     a.hero-cta {
-      background: linear-
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.16));
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.10),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -1.5px 2px rgba(15, 23, 42, 0.08);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  background 0.25s ease,
+                  border-color 0.25s ease;
+    }
+    .dark .liquid-btn,
+    .dark button:not(#theme-toggle):not(.lang-btn):not(.glass-btn):not(.help-fab),
+    .dark a.hero-cta {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.35),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1.5px 3px rgba(0, 0, 0, 0.45);
+    }
+    .liquid-btn:hover,
+    button:not(#theme-toggle):not(.lang-btn):not(.glass-btn):not(.help-fab):hover,
+    a.hero-cta:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 14px 32px rgba(15, 23, 42, 0.16),
+        inset 0 2px 2px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    /* === Videodagidek 3D oynali Theme Toggle (Quyosh / Oy) === */
+    .liquid-theme-toggle {
+      position: relative;
+      width: 68px;
+      height: 32px;
+      padding: 3px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(226, 232, 240, 0.32));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, 0.12),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.85),
+        0 4px 14px rgba(15, 23, 42, 0.14);
+      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+    .dark .liquid-theme-toggle {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.65), rgba(30, 41, 59, 0.35));
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.65),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.16),
+        0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .liquid-theme-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 34px;
+      height: 26px;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.28) 60%, rgba(148, 163, 184, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 4px 10px rgba(15, 23, 42, 0.18),
+        inset 0 1.5px 2px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(15, 23, 42, 0.14);
+      transition: transform 0.45s cubic-bezier(0.34, 1.35, 0.64, 1),
+                  background 0.45s ease,
+                  border-color 0.45s ease,
+                  box-shadow 0.45s ease;
+    }
+    .dark .liquid-theme-thumb {
+      transform: translateX(28px);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.28), rgba(15, 23, 42, 0.45) 65%, rgba(255, 255, 255, 0.08));
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.65),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 640px) {
+      .liquid-theme-toggle {
+        width: 56px;
+        height: 28px;
+      }
+      .liquid-theme-thumb {
+        width: 26px;
+        height: 22px;
+      }
+      .dark .liquid-theme-thumb {
+        transform: translateX(24px);
+      }
+    }
+
+    .liquid-theme-icon {
+      position: relative;
+      z-index: 2;
+      width: 28px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* =====================================================
+       iPhone shaffof shisha (liquid glass) — kartochka
+       ===================================================== */
+    .glass-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.16) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.70);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow:
+        0 8px 28px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.55), transparent 55%);
+      opacity: 0.55;
+    }
+    .glass-card > * { position: relative; }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 16px 40px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .dark .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .dark .glass-card::before { opacity: 0.16; }
+    .dark .glass-card:hover {
+      border-color: rgba(255, 255, 255, 0.30);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+
+    /* Kichik shisha elementlar (ikonka, kategoriya yorlig'i) */
+    .glass-chip {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px) saturate(160%);
+      -webkit-backdrop-filter: blur(10px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .dark .glass-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    .shop-ico svg { width: 24px; height: 24px; }
+
+    /* =====================================================
+       iPhone shaffof shisha — tugma
+       ===================================================== */
+    .glass-btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(94, 234, 212, 0.60) 0%, rgba(13, 148, 136, 0.72) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.60);
+      backdrop-filter: blur(12px) saturate(170%);
+      -webkit-backdrop-filter: blur(12px) saturate(170%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.75),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+        0 6px 16px rgba(13, 148, 136, 0.28);
+      text-shadow: 0 1px 1px rgba(4, 47, 46, 0.35);
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 50%;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+    }
+    .glass-btn:hover {
+      background: linear-gradient(180deg, rgba(94, 234, 212, 0.78) 0%, rgba(13, 148, 136, 0.88) 100%);
+      border-color: rgba(255, 255, 255, 0.85);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 10px 22px rgba(13, 148, 136, 0.36);
+    }
+    .glass-btn:active { transform: scale(0.96); }
+    .dark .glass-btn {
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.38) 0%, rgba(13, 148, 136, 0.55) 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.40),
+        0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+    .dark .glass-btn:hover {
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.55) 0%, rgba(13, 148, 136, 0.75) 100%);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Kichik dumaloq yordam tugmasi */
+    .help-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      width: 52px;
+      height: 52px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.68);
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.16);
+      transition: width 0.28s ease, padding 0.28s ease, gap 0.28s ease, background 0.25s ease, transform 0.2s ease;
+    }
+    .dark .help-fab {
+      background: rgba(11, 21, 40, 0.72);
+      color: #ffffff;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+    .help-fab .help-label {
+      max-width: 0;
+      opacity: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      transition: max-width 0.28s ease, opacity 0.2s ease;
+    }
+    .help-fab:hover,
+    .help-fab:focus-visible {
+      width: auto;
+      padding: 0 16px;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.86);
+    }
+    .dark .help-fab:hover,
+    .dark .help-fab:focus-visible {
+      background: rgba(15, 23, 42, 0.9);
+    }
+    .help-fab:hover .help-label,
+    .help-fab:focus-visible .help-label {
+      max-width: 210px;
+      opacity: 1;
+    }
+
+    .service-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 antialiased selection:bg-teal-500 selection:text-white">
+
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-navy-900/85 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#asosiy" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-teal-400 via-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-teal-500/20 group-hover:scale-105 transition">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+            <circle cx="12" cy="20" r="1" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="text-white font-bold tracking-wide text-sm sm:text-base">OQIMTEX</div>
+          <div class="text-[10px] sm:text-[11px] text-slate-400 font-medium" data-i18n="brand_sub">Xizmatlar markazi</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#asosiy" class="hover:text-white transition" data-i18n="nav_home">Asosiy</a>
+        <a href="#xizmatlar" class="hover:text-white transition" data-i18n="nav_services">Xizmatlar</a>
+        <a href="#dokon" class="hover:text-white transition" data-i18n="nav_shop">Do'kon</a>
+        <a href="#aloqa" class="hover:text-white transition" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <div class="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+          <span data-i18n="badge_247">24/7 faol</span>
+        </div>
+
+        <!-- Kompyuterda: UZ | RU | EN, Telefonda: bitta ixcham tugma -->
+        <div class="hidden sm:flex items-center bg-slate-800/60 backdrop-blur-md rounded-full p-0.5 border border-slate-700/70 text-[10px] font-semibold">
+          <button type="button" data-lang="UZ" class="lang-btn px-1.5 py-0.5 rounded-full bg-slate-700 text-white transition">UZ</button>
+          <button type="button" data-lang="RU" class="lang-btn px-1.5 py-0.5 rounded-full text-slate-400 hover:text-white transition">RU</button>
+          <button type="button" data-lang="EN" class="lang-btn px-1.5 py-0.5 rounded-full text-slate-400 hover:text-white transition">EN</button>
+        </div>
+
+        <button id="mobile-lang-btn" type="button" class="sm:hidden lang-btn px-2.5 py-1 rounded-full bg-slate-800/70 border border-slate-700/70 text-[11px] font-bold text-white shrink-0">
+          UZ
+        </button>
+
+        <!-- Videodagidek 3D oynali Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Mavzuni o'zgartirish" class="liquid-theme-toggle">
+          <span id="theme-thumb" class="liquid-theme-thumb"></span>
+          <span class="liquid-theme-icon text-slate-900 dark:text-slate-400">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="4.5"></circle>
+              <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+              </g>
+            </svg>
+          </span>
+          <span class="liquid-theme-icon text-slate-500 dark:text-white">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" onclick="openOrderModal('Umumiy konsultatsiya')" class="liquid-btn px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-white font-semibold text-[11px] sm:text-sm whitespace-nowrap shrink-0">
+          <span class="hidden sm:inline" data-i18n="btn_consult">Konsultatsiya olish</span>
+          <span class="sm:hidden" data-i18n="btn_consult_short">Aloqa</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="asosiy" class="relative overflow-hidden bg-navy-950 text-white py-6 md:py-7 border-b border-slate-800/80">
+    <div class="pointer-events-none absolute -top-20 left-1/4 w-96 h-96 bg-teal-500/25 rounded-full blur-3xl aurora-blob-1"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl aurora-blob-2"></div>
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-indigo-500/15 rounded-full blur-3xl"></div>
+
+    <canvas id="hero-network-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center px-3 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-[10px] font-semibold tracking-widest uppercase mb-2.5" data-i18n="hero_pill">
+        QOZON · TARMOQ · KAMERA · ELEKTRIK
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white mb-2.5" data-i18n="hero_title">
+        Qozon, tarmoq, videokuzatuv va elektrik xizmatlari
+      </h1>
+
+      <p class="max-w-xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed mb-4" data-i18n="hero_sub">
+        To'rtta asosiy yo'nalish. Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 mb-3">
+        <a href="#xizmatlar" class="hero-cta w-full sm:w-auto px-5 py-2 rounded-xl text-white font-semibold text-xs sm:text-sm" data-i18n="btn_choose">
+          Xizmatni tanlash
+        </a>
+        <button type="button" onclick="openOrderModal('Mutaxassis bilan bog\'lanish')" class="liquid-btn w-full sm:w-auto px-5 py-2 rounded-xl text-white font-semibold text-xs sm:text-sm" data-i18n="btn_contact">
+          Mutaxassis bilan bog'lanish
+        </button>
+      </div>
+
+      <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 px-3.5 py-1.5 rounded-full bg-slate-900/60 backdrop-blur-md border border-slate-700/60 text-[11px] text-slate-300">
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span data-i18n="trust_time">45+ daqiqada yetib borish</span>
+        </span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          <strong class="text-white font-semibold">4.9/5</strong> <span data-i18n="trust_rating">mijozlar reytingi</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="relative overflow-hidden bg-spatial-light">
+    <div class="worker-bg-anim" aria-hidden="true">
+      <svg viewBox="0 0 1200 800" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+        <g class="gear-slow" fill="none" stroke="#0f172a" stroke-width="2">
+          <circle cx="180" cy="220" r="54" stroke-dasharray="12 8" />
+          <circle cx="180" cy="220" r="22" />
+        </g>
+        <g class="gear-rev" fill="none" stroke="#0f766e" stroke-width="2">
+          <circle cx="1020" cy="610" r="70" stroke-dasharray="14 10" />
+          <circle cx="1020" cy="610" r="28" />
+        </g>
+        <g fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="600" cy="330" r="26" />
+          <path d="M555 435c0-28 20-48 45-48s45 20 45 48v55h-90z" />
+          <path d="M645 415l52-24 18 16" />
+          <circle cx="722" cy="412" r="10" />
+        </g>
+        <circle class="spark-pulse" cx="728" cy="402" r="6" fill="#0ea5e9" />
+      </svg>
+    </div>
+
+    <div class="pointer-events-none absolute top-10 -left-32 w-[500px] h-[500px] rounded-full bg-cyan-300/30 dark:bg-teal-500/15 blur-[100px] light-blob-1"></div>
+    <div class="pointer-events-none absolute top-1/3 -right-32 w-[520px] h-[520px] rounded-full bg-amber-200/35 dark:bg-indigo-500/15 blur-[110px] light-blob-2"></div>
+    <div class="pointer-events-none absolute bottom-10 left-1/4 w-[480px] h-[480px] rounded-full bg-violet-200/30 dark:bg-cyan-500/10 blur-[100px] light-blob-1"></div>
+
+    <!-- Services Section -->
+    <section id="xizmatlar" class="relative z-10 py-10 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-amber-100/90 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold tracking-wider uppercase mb-2 backdrop-blur-sm" data-i18n="sec_services_pill">
+            XIZMATLAR
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-1.5" data-i18n="sec_services_title">
+            To'rtta asosiy yo'nalish
+          </h2>
+          <p class="text-slate-600 dark:text-slate-400 text-sm" data-i18n="sec_services_sub">
+            Har bir yo'nalish bo'yicha o'z ishining ustasi bilan bevosita bog'laning.
+          </p>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+
+          <!-- Card 1: 2 konturli qozon -->
+          <article class="service-card flex flex-col bg-white/55 dark:bg-navy-900/55 backdrop-blur-xl rounded-2xl border border-white/75 dark:border-slate-700/70 shadow-sm hover:shadow-xl overflow-hidden">
+            <div class="relative h-28 bg-gradient-to-b from-orange-100/75 via-amber-50/50 to-transparent dark:from-orange-950/45 dark:via-amber-950/20 dark:to-transparent border-b border-orange-100/70 dark:border-slate-800/80 flex items-center justify-center p-3">
+              <svg class="w-20 h-20 drop-shadow-md" viewBox="0 0 120 120" fill="none">
+                <rect x="28" y="14" width="64" height="86" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2.5"/>
+                <rect x="36" y="24" width="48" height="44" rx="6" fill="#FFEDD5" stroke="#FB923C" stroke-width="1.5"/>
+                <path d="M60 32C60 32 50 42 50 50C50 55.5228 54.4772 60 60 60C65.5228 60 70 55.5228 70 50C70 42 60 32 60 32Z" fill="#F97316"/>
+                <path d="M60 41C60 41 55 46.5 55 51C55 53.7614 57.2386 56 60 56C62.7614 56 65 53.7614 65 51C65 46.5 60 41 60 41Z" fill="#FDE047"/>
+                <rect x="38" y="76" width="24" height="10" rx="3" fill="#E2E8F0"/>
+                <circle cx="74" cy="81" r="4" fill="#94A3B8"/>
+                <circle cx="84" cy="81" r="3" fill="#F97316"/>
+                <rect x="44" y="100" width="6" height="10" rx="2" fill="#94A3B8"/>
+                <rect x="70" y="100" width="6" height="10" rx="2" fill="#94A3B8"/>
+              </svg>
+            </div>
+            <div class="p-4 flex flex-col flex-1">
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-md shadow-orange-500/25">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                  </svg>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100/90 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[11px] font-semibold" data-i18n="badge_popular">Mashhur</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3" data-i18n="s1_title">2 konturli qozon</h3>
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 mb-4 flex-1">
+                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i1">Gaz qozonlarini o'rnatish</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i2">Qozonlarni tozalash va profilaktika</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i3">Ta'mirlash va sozlash</span></li>
+                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 text-orange-500 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span data-i18n="s1_i4">Isitish va issiq suv tizimlari</span></li>
+              </ul>
+              <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+                <button type="button" onclick="openOrderModal('2 konturli qozon')" class="liquid-btn px-3.5 py-2 rounded-xl text-slate-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <span data-i18n="btn_order">Buyurtma berish</span> <span>→</span>
+                </button>
+                <div class="flex items-center gap-1 text-xs">
+                  <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 1
